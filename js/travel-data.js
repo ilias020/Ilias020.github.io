@@ -14,7 +14,7 @@ export const places = [
     cities: [{ name: "Amsterdam", position: { lat: 52.37, lng: 4.9 } }],
     photos: [
       photo("amsterdam-magere-brug", "Amsterdam"),
-      photo("amsterdam-nemo", "Amsterdam"),
+      photo("amsterdam-centraal", "Amsterdam"),
       photo("amsterdam-sluishuis", "Amsterdam"),
       photo("amsterdam-zuidas", "Amsterdam"),
       photo("amsterdam-rembrandtplein", "Amsterdam"),

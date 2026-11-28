@@ -16,7 +16,7 @@
     "life": "Beyond work",
     "contact": "Contact",
     "cv": "CV",
-    "cvHref": "assets/cv/cv-ilias-merbout-en.pdf"
+    "cvHref": "assets/cv/CV_Ilias_Merbout_EN.pdf"
   },
   "hero": {
     "tags": {
@@ -135,7 +135,7 @@
   "about": {
     "kicker": "About me",
     "title": "Who I am, <span class=\"accent\">beyond the code</span>",
-    "portraitAlt": "Portrait of Ilias Merbout",
+    "portraitAlt": "Ilias as a young footballer in a white club tracksuit, holding a trophy",
     "badgeTitle": "Football",
     "badgeText": "from age 4 to 16",
     "paragraphs": [
@@ -147,15 +147,18 @@
   "hobbies": {
     "football": {
       "title": "Football",
-      "text": "At AVV Zeeburgia, from age 4 to 16"
+      "text": "At AVV Zeeburgia, from age 4 to 16",
+      "alt": "Ilias as a young footballer holding a trophy, from head to toe"
     },
     "fitness": {
       "title": "Fitness",
-      "text": "Strength training, 3 to 4 times a week"
+      "text": "Strength training, 3 to 4 times a week",
+      "alt": "Green sled track with distance markings at the gym"
     },
     "padel": {
       "title": "Padel",
-      "text": "With friends, just for fun"
+      "text": "With friends, just for fun",
+      "alt": "Padel racket in front of the net on an indoor padel court"
     },
     "reading": {
       "title": "Reading",
@@ -181,7 +184,7 @@
         "text": "My city, and the starting point of every trip on this map. Canals and bridges, but also new architecture along the IJ and on the Zuidas.",
         "alts": [
           "The illuminated Magere Brug over the Amstel at night",
-          "Science Center NEMO on the IJ",
+          "Amsterdam Central Station with the square in front of it",
           "The Sluishuis residential building on the IJ",
           "The Valley building on the Zuidas",
           "Rembrandtplein with the statue of Rembrandt"

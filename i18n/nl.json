@@ -16,7 +16,7 @@
     "life": "Buiten werk",
     "contact": "Contact",
     "cv": "Cv",
-    "cvHref": "assets/cv/cv-ilias-merbout-nl.pdf"
+    "cvHref": "assets/cv/CV_Ilias_Merbout_NL.pdf"
   },
   "hero": {
     "tags": {
@@ -135,7 +135,7 @@
   "about": {
     "kicker": "Over mij",
     "title": "Wie ik ben, <span class=\"accent\">buiten de code</span>",
-    "portraitAlt": "Portret van Ilias Merbout",
+    "portraitAlt": "Ilias als jonge voetballer in een wit clubtrainingspak, met een beker in zijn handen",
     "badgeTitle": "Voetbal",
     "badgeText": "van de mini's tot mijn 16e",
     "paragraphs": [
@@ -147,15 +147,18 @@
   "hobbies": {
     "football": {
       "title": "Voetbal",
-      "text": "Bij AVV Zeeburgia, van 4 tot 16 jaar"
+      "text": "Bij AVV Zeeburgia, van 4 tot 16 jaar",
+      "alt": "Ilias als jonge voetballer met een beker, van top tot teen"
     },
     "fitness": {
       "title": "Fitness",
-      "text": "Krachttraining, 3 à 4 keer per week"
+      "text": "Krachttraining, 3 à 4 keer per week",
+      "alt": "Groene sledmat met afstandscijfers in de sportschool"
     },
     "padel": {
       "title": "Padel",
-      "text": "Met vrienden, puur voor de lol"
+      "text": "Met vrienden, puur voor de lol",
+      "alt": "Padelracket voor het net van een overdekte padelbaan"
     },
     "reading": {
       "title": "Lezen",
@@ -181,7 +184,7 @@
         "text": "Mijn stad, en het beginpunt van elke reis op deze kaart. Grachten en bruggen, maar ook nieuwe architectuur aan het IJ en op de Zuidas.",
         "alts": [
           "De verlichte Magere Brug over de Amstel bij nacht",
-          "Science Center NEMO aan het IJ",
+          "Het Centraal Station van Amsterdam met het plein ervoor",
           "Woongebouw Sluishuis aan het IJ",
           "Het gebouw Valley op de Zuidas",
           "Het Rembrandtplein met het standbeeld van Rembrandt"
