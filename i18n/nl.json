@@ -162,7 +162,8 @@
     },
     "reading": {
       "title": "Lezen",
-      "text": "Harry Potter en het nieuws"
+      "text": "Harry Potter en het nieuws",
+      "alt": "Harry Potter en de Steen der Wijzen op een houten tafel"
     }
   },
   "travel": {
@@ -261,10 +262,10 @@
       },
       "kroatie": {
         "name": "Kroatië",
-        "text": "Watervallen in Plitvice, oude stadjes aan zee en zonsondergangen in Zadar.",
+        "text": "De meren van Plitvice, de oude straatjes van Poreč bij avond en zonsondergangen in Zadar.",
         "alts": [
-          "Watervallen en turquoise water in Plitvice",
-          "Uitzicht over de meren van Plitvice",
+          "Uitzicht over de meren en kliffen van Plitvice",
+          "Een straat met glanzende keien in de oude stad van Poreč, 's avonds",
           "De oude stad Rovinj vanaf het water",
           "Zonsondergang boven de zee bij Zadar",
           "De klokkentoren van Split"

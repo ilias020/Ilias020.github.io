@@ -162,7 +162,8 @@
     },
     "reading": {
       "title": "Reading",
-      "text": "Harry Potter and the news"
+      "text": "Harry Potter and the news",
+      "alt": "The Dutch edition of Harry Potter and the Philosopher's Stone on a wooden table"
     }
   },
   "travel": {
@@ -261,10 +262,10 @@
       },
       "kroatie": {
         "name": "Croatia",
-        "text": "Waterfalls in Plitvice, old towns by the sea and sunsets in Zadar.",
+        "text": "The lakes of Plitvice, the old streets of Poreč at night and sunsets in Zadar.",
         "alts": [
-          "Waterfalls and turquoise water in Plitvice",
-          "View over the lakes of Plitvice",
+          "View over the lakes and cliffs of Plitvice",
+          "A street of shiny cobblestones in the old town of Poreč at night",
           "The old town of Rovinj from the water",
           "Sunset over the sea near Zadar",
           "The bell tower of Split"

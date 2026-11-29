@@ -5,6 +5,10 @@ const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 const SWIPE_THRESHOLD = 40;
 const MAP_PADDING = 48;
 const MAX_FOCUS_ZOOM = 6;
+const MAX_CITIES_ZOOM = 9;
+const PIN_CLEARANCE = 24;
+// Centreer de marker op zijn positie, zodat het klikvlak precies over de stip valt.
+const PIN_ANCHOR = "-50%";
 const FLY_DURATION = 1100;
 const ROUTE_SPEED = 0.03;
 
@@ -43,7 +47,7 @@ const pinElement = (variant) => {
   return pin;
 };
 
-function createCarousel(root, dots) {
+function createCarousel(root, dots, { onChange = () => {} } = {}) {
   const viewport = root.querySelector("[data-carousel-viewport]");
   const counter = root.querySelector("[data-carousel-counter]");
   const city = root.querySelector("[data-carousel-city]");
@@ -68,6 +72,7 @@ function createCarousel(root, dots) {
     counter.textContent = `${index + 1} / ${slides.length}`;
     city.textContent = localName(place.photos[index].city);
     [...dots.children].forEach((dot, n) => dot.setAttribute("aria-current", String(n === index)));
+    onChange(place.photos[index].city);
   };
 
   const translate = () => {
@@ -165,25 +170,30 @@ const loadConfig = () =>
     .then(({ mapsConfig }) => mapsConfig)
     .catch(() => ({}));
 
-async function createMap(container, mapsConfig, { onSelect, onCity }) {
+async function createMap(container, mapsConfig, { onSelect, onCity, insetTop = () => 0 }) {
   await loadMapsApi(mapsConfig.apiKey);
   const [{ Map, Polyline }, { AdvancedMarkerElement }] = await Promise.all([
     google.maps.importLibrary("maps"),
     google.maps.importLibrary("marker"),
   ]);
 
-  const cameraFor = (bounds) => {
-    const width = Math.max(container.clientWidth - 2 * MAP_PADDING, 1);
-    const height = Math.max(container.clientHeight - 2 * MAP_PADDING, 1);
+  const cameraFor = (bounds, { maxZoom = MAX_FOCUS_ZOOM, insetTop = 0 } = {}) => {
+    const padding = Math.min(MAP_PADDING, Math.round(Math.min(container.clientWidth, container.clientHeight) * 0.07));
+    const top = Math.max(padding, insetTop + PIN_CLEARANCE);
+    const width = Math.max(container.clientWidth - 2 * padding, 1);
+    const height = Math.max(container.clientHeight - top - padding, 1);
     const lngSpan = Math.max(bounds.east - bounds.west, 1e-4);
     const latSpan = Math.max(mercatorY(bounds.north) - mercatorY(bounds.south), 1e-4);
     const zoom = Math.min(
       Math.log2(((width / 256) * 360) / lngSpan),
       Math.log2(((height / 256) * 2 * Math.PI) / latSpan),
-      MAX_FOCUS_ZOOM,
+      maxZoom,
     );
+    // Houd de pinnen vrij van de knop linksboven door het midden iets naar het noorden te schuiven.
+    const pixelsPerUnit = (256 * 2 ** zoom) / (2 * Math.PI);
+    const centerY = (mercatorY(bounds.north) + mercatorY(bounds.south)) / 2 + (top - padding) / 2 / pixelsPerUnit;
     const center = {
-      lat: inverseMercatorY((mercatorY(bounds.north) + mercatorY(bounds.south)) / 2),
+      lat: inverseMercatorY(centerY),
       lng: (bounds.east + bounds.west) / 2,
     };
     return { center, zoom };
@@ -194,17 +204,22 @@ async function createMap(container, mapsConfig, { onSelect, onCity }) {
     ...cameraFor(OVERVIEW),
     disableDefaultUI: true,
     zoomControl: true,
+    // Rechtsboven, in de strook die al vrij blijft voor de knop "Alle landen", zodat pinnen onderin vrij blijven.
+    zoomControlOptions: { position: google.maps.ControlPosition.RIGHT_TOP },
     clickableIcons: false,
     gestureHandling: "cooperative",
   });
 
   let frame = 0;
+  let flying = false;
   const fly = (target) => {
     cancelAnimationFrame(frame);
+    flying = false;
     if (reducedMotion.matches) {
       map.moveCamera(target);
       return;
     }
+    flying = true;
     const from = { center: map.getCenter().toJSON(), zoom: map.getZoom() };
     const start = performance.now();
     const step = (now) => {
@@ -215,6 +230,7 @@ async function createMap(container, mapsConfig, { onSelect, onCity }) {
         zoom: lerp(from.zoom, target.zoom, eased),
       });
       if (progress < 1) frame = requestAnimationFrame(step);
+      else flying = false;
     };
     frame = requestAnimationFrame(step);
   };
@@ -231,7 +247,7 @@ async function createMap(container, mapsConfig, { onSelect, onCity }) {
   const countryMarkers = places.map((place) => {
     const content = pinElement(pinVariant(place));
     if (place.id === SOON) content.append(soonLabel());
-    const marker = new AdvancedMarkerElement({ map, position: pinPosition(place), content, gmpClickable: true, zIndex: 1 });
+    const marker = new AdvancedMarkerElement({ map, position: pinPosition(place), content, anchorTop: PIN_ANCHOR, gmpClickable: true, zIndex: 1 });
     marker.addEventListener("gmp-click", () => onSelect(place.id, { zoom: true }));
     return { place, marker, content };
   });
@@ -244,6 +260,45 @@ async function createMap(container, mapsConfig, { onSelect, onCity }) {
   };
 
   let cityMarkers = [];
+  let activeCity = null;
+  const sameCity = (a, b) => a !== null && b !== null && localName(a) === localName(b);
+
+  const isInView = (position) => {
+    const bounds = map.getBounds();
+    if (!bounds) return true;
+    const north = bounds.getNorthEast().lat();
+    const east = bounds.getNorthEast().lng();
+    const south = bounds.getSouthWest().lat();
+    const west = bounds.getSouthWest().lng();
+    // Marges in pixels: een halve pin, en bovenaan ook de ruimte onder de knop "Alle landen".
+    const perPixelLat = (north - south) / container.clientHeight;
+    const perPixelLng = (east - west) / container.clientWidth;
+    const edge = PIN_CLEARANCE;
+    return (
+      position.lat < north - Math.max(edge, insetTop()) * perPixelLat &&
+      position.lat > south + edge * perPixelLat &&
+      position.lng < east - edge * perPixelLng &&
+      position.lng > west + edge * perPixelLng
+    );
+  };
+
+  const markCity = () => {
+    cityMarkers.forEach(({ city, marker, content }) => {
+      const active = sameCity(city.name, activeCity);
+      content.classList.toggle("is-selected", active);
+      marker.zIndex = active ? 3 : 2;
+    });
+  };
+
+  const selectCity = (name) => {
+    activeCity = name;
+    markCity();
+    const current = cityMarkers.find(({ city }) => sameCity(city.name, name));
+    if (current && !flying && !isInView(current.city.position)) {
+      fly({ center: current.city.position, zoom: map.getZoom() });
+    }
+  };
+
   const clearCities = () => {
     cityMarkers.forEach(({ marker, content }) => {
       marker.map = null;
@@ -294,11 +349,21 @@ async function createMap(container, mapsConfig, { onSelect, onCity }) {
     cityMarkers = place.cities.map((city) => {
       const content = pinElement(pinVariant(place));
       if (place.id === SOON) content.append(soonLabel());
-      const marker = new AdvancedMarkerElement({ map, position: city.position, content, title: localName(city.name), gmpClickable: true, zIndex: 2 });
-      marker.addEventListener("gmp-click", () => onCity(city.name));
+      else content.classList.add("map-pin--city");
+      const marker = new AdvancedMarkerElement({ map, position: city.position, content, title: localName(city.name), anchorTop: PIN_ANCHOR, gmpClickable: true, zIndex: 2 });
+      marker.addEventListener("gmp-click", () => {
+        selectCity(city.name);
+        onCity(city.name);
+      });
       return { city, marker, content };
     });
-    fly(cameraFor(boundsOf(place.cities)));
+    markCity();
+    fly(
+      cameraFor(boundsOf(place.cities), {
+        maxZoom: place.cities.length > 1 ? MAX_CITIES_ZOOM : MAX_FOCUS_ZOOM,
+        insetTop: insetTop(),
+      }),
+    );
   };
 
   const highlight = (id) => {
@@ -318,7 +383,7 @@ async function createMap(container, mapsConfig, { onSelect, onCity }) {
   };
 
   translate();
-  return { showOverview, focus, highlight, translate };
+  return { showOverview, focus, highlight, selectCity, translate };
 }
 
 export function initTravel() {
@@ -335,7 +400,9 @@ export function initTravel() {
     text: section.querySelector("[data-travel-text]"),
     cities: section.querySelector("[data-travel-cities]"),
   };
-  const carousel = createCarousel(section.querySelector("[data-carousel]"), section.querySelector("[data-carousel-dots]"));
+  const carousel = createCarousel(section.querySelector("[data-carousel]"), section.querySelector("[data-carousel-dots]"), {
+    onChange: (city) => map?.selectCity(city),
+  });
 
   let selected = placesById.get(DEFAULT_PLACE);
   let map = null;
@@ -379,8 +446,8 @@ export function initTravel() {
     carousel.render(selected);
     map?.highlight(id);
     if (map && zoom) {
-      map.focus(selected);
       back.hidden = false;
+      map.focus(selected);
     }
   }
 
@@ -400,7 +467,11 @@ export function initTravel() {
   const startMap = async (mapsConfig) => {
     try {
       window.gm_authFailure = useFallback;
-      map = await createMap(canvas, mapsConfig, { onSelect: select, onCity: (name) => carousel.showCity(name) });
+      map = await createMap(canvas, mapsConfig, {
+        onSelect: select,
+        onCity: (name) => carousel.showCity(name),
+        insetTop: () => (back.hidden ? 0 : back.offsetTop + back.offsetHeight),
+      });
       map.highlight(selected.id);
       frame.classList.add("is-ready");
     } catch (error) {

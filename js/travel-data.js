@@ -102,13 +102,14 @@ export const places = [
     pin: { lat: 44.6, lng: 15.4 },
     cities: [
       { name: "Plitvice", position: { lat: 44.88, lng: 15.62 } },
+      { name: "Poreč", position: { lat: 45.23, lng: 13.59 } },
       { name: "Rovinj", position: { lat: 45.08, lng: 13.64 } },
       { name: "Zadar", position: { lat: 44.12, lng: 15.23 } },
       { name: "Split", position: { lat: 43.51, lng: 16.44 } },
     ],
     photos: [
-      photo("kroatie-plitvice-1", "Plitvice"),
       photo("kroatie-plitvice-2", "Plitvice"),
+      photo("kroatie-porec", "Poreč"),
       photo("kroatie-rovinj-1", "Rovinj"),
       photo("kroatie-zadar-1", "Zadar"),
       photo("kroatie-split-1", "Split"),
