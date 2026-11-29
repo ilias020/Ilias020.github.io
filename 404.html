@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="nl">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Pagina niet gevonden · Ilias Merbout</title>
+    <meta name="description" content="Deze pagina bestaat niet. Ga terug naar het portfolio van Ilias Merbout, full-stack developer uit Amsterdam.">
+    <meta name="theme-color" content="#f1f0eb">
+    <link rel="icon" href="/favicon.ico" sizes="32x32">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link rel="preload" href="/assets/fonts/fraunces-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/css/tokens.css">
+    <link rel="stylesheet" href="/css/base.css">
+    <link rel="stylesheet" href="/css/components.css">
+    <style>
+      .not-found {
+        position: relative;
+        display: grid;
+        place-items: center;
+        min-height: 100vh;
+        padding-block: var(--space-10);
+        overflow: hidden;
+        text-align: center;
+      }
+
+      .not-found__watermark {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        font-family: var(--font-display);
+        font-size: clamp(12rem, 40vw, 30rem);
+        line-height: 0.8;
+        color: var(--color-watermark);
+        white-space: nowrap;
+        pointer-events: none;
+        user-select: none;
+      }
+
+      .not-found__inner {
+        position: relative;
+        display: grid;
+        justify-items: center;
+        gap: var(--space-6);
+        max-width: 40rem;
+      }
+
+      .not-found__brand {
+        display: inline-flex;
+        align-items: center;
+        gap: var(--space-3);
+        font-family: var(--font-display);
+        font-size: var(--step-title-sm);
+        line-height: var(--leading-none);
+        text-decoration: none;
+      }
+
+      .not-found__brand img {
+        border-radius: 50%;
+      }
+
+      .not-found__dot {
+        color: var(--color-accent);
+      }
+
+      .not-found__title {
+        font-size: var(--step-h2);
+        letter-spacing: var(--tracking-display);
+      }
+
+      .not-found__text {
+        font-size: var(--step-body-lg);
+        color: var(--color-text);
+      }
+
+      .not-found__en {
+        padding-top: var(--space-6);
+        border-top: var(--border-width) solid var(--color-line);
+        font-size: var(--step-small);
+        color: var(--color-text-subtle);
+      }
+    </style>
+  </head>
+  <body>
+    <main class="not-found">
+      <p class="not-found__watermark" aria-hidden="true">404</p>
+      <div class="container not-found__inner">
+        <a class="not-found__brand" href="/">
+          <img src="/assets/portret/avatar.webp" alt="" width="44" height="44">
+          <span>Ilias Merbout<span class="not-found__dot">.</span></span>
+        </a>
+        <p class="kicker">Fout 404</p>
+        <h1 class="not-found__title">Deze pagina <span class="accent">bestaat niet.</span></h1>
+        <p class="not-found__text">De link is misschien verouderd of er zit een typfout in het adres. Op de homepage vind je mijn werk, wie ik ben en hoe je contact met me opneemt.</p>
+        <a class="btn btn--primary" href="/">Terug naar de homepage</a>
+        <p class="not-found__en" lang="en">This page does not exist. <a href="/">Go back to the homepage</a> to see my work and get in touch.</p>
+      </div>
+    </main>
+  </body>
+</html>

@@ -1,4 +1,4 @@
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 
 const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), "utf8");
 
@@ -42,6 +42,14 @@ for (const [, key, text] of html.matchAll(/data-i18n="([^"]+)"[^>]*>([^<]*)</g))
   const expected = dictionaries.nl.get(key);
   if (typeof expected === "string" && text.trim() !== expected) {
     errors.push(`index.html wijkt af van nl.json bij "${key}"`);
+  }
+}
+
+for (const lang of languages) {
+  for (const [key, value] of dictionaries[lang]) {
+    if (typeof value === "string" && value.startsWith("assets/") && !existsSync(new URL(`../${value}`, import.meta.url))) {
+      errors.push(`${lang}.json "${key}" verwijst naar ${value}, maar dat bestand bestaat niet`);
+    }
   }
 }
 

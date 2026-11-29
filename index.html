@@ -6,6 +6,23 @@
     <title data-i18n="meta.title">Ilias Merbout · Full-stack developer</title>
     <meta name="description" content="Full-stack developer uit Amsterdam. Backends met Node.js, Express en FastAPI, frontends met React, Next.js en Angular, met interesse in AI en cloud." data-i18n-attr="content:meta.description">
     <meta name="theme-color" content="#f1f0eb">
+    <link rel="canonical" href="https://ilias020.github.io/">
+    <link rel="icon" href="favicon.ico" sizes="32x32">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Ilias Merbout">
+    <meta property="og:url" content="https://ilias020.github.io/">
+    <meta property="og:title" content="Ilias Merbout · Full-stack developer">
+    <meta property="og:description" content="Full-stack developer uit Amsterdam. Backends met Node.js, Express en FastAPI, frontends met React, Next.js en Angular, met interesse in AI en cloud.">
+    <meta property="og:image" content="https://ilias020.github.io/assets/og/og-image.png">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Ilias Merbout, full-stack developer in Amsterdam: ik bouw software van database tot interface.">
+    <meta property="og:locale" content="nl_NL">
+    <meta property="og:locale:alternate" content="en_US">
+    <meta name="twitter:card" content="summary_large_image">
     <script>
       try {
         if (localStorage.getItem("lang") === "en") {
@@ -102,7 +119,7 @@
             <button class="project-card" data-reveal type="button" role="tab" id="tab-nimbus" aria-selected="true" aria-controls="panel-nimbus">
               <span class="project-card__stage">
                 <span class="device laptop">
-                  <span class="laptop__screen"><img src="assets/projecten/nimbus-laptop.webp" alt="" width="1800" height="1125" loading="lazy" decoding="async"></span>
+                  <span class="laptop__screen"><img src="assets/projecten/nimbus-laptop-960.webp" srcset="assets/projecten/nimbus-laptop-480.webp 480w, assets/projecten/nimbus-laptop-960.webp 960w" sizes="(max-width: 47.99rem) 180px, (max-width: 68.5rem) 31vw, 190px" alt="" width="960" height="600" loading="lazy" decoding="async"></span>
                   <span class="laptop__base"></span>
                 </span>
               </span>
@@ -118,7 +135,7 @@
             <button class="project-card" data-reveal type="button" role="tab" id="tab-pipeline" aria-selected="false" aria-controls="panel-pipeline" tabindex="-1">
               <span class="project-card__stage">
                 <span class="device laptop">
-                  <span class="laptop__screen"><img src="assets/projecten/pipeline-laptop.webp" alt="" width="1580" height="988" loading="lazy" decoding="async"></span>
+                  <span class="laptop__screen"><img src="assets/projecten/pipeline-laptop-960.webp" srcset="assets/projecten/pipeline-laptop-480.webp 480w, assets/projecten/pipeline-laptop-960.webp 960w" sizes="(max-width: 47.99rem) 180px, (max-width: 68.5rem) 31vw, 190px" alt="" width="960" height="600" loading="lazy" decoding="async"></span>
                   <span class="laptop__base"></span>
                 </span>
               </span>
@@ -149,7 +166,7 @@
             <button class="project-card" data-reveal type="button" role="tab" id="tab-avennex" aria-selected="false" aria-controls="panel-avennex" tabindex="-1">
               <span class="project-card__stage">
                 <span class="device laptop">
-                  <span class="laptop__screen laptop__screen--center"><img src="assets/projecten/avennex.webp" alt="" width="1600" height="1000" loading="lazy" decoding="async"></span>
+                  <span class="laptop__screen laptop__screen--center"><img src="assets/projecten/avennex-960.webp" srcset="assets/projecten/avennex-480.webp 480w, assets/projecten/avennex-960.webp 960w" sizes="(max-width: 47.99rem) 180px, (max-width: 68.5rem) 31vw, 190px" alt="" width="960" height="600" loading="lazy" decoding="async"></span>
                   <span class="laptop__base"></span>
                 </span>
               </span>
@@ -323,7 +340,7 @@
 
           <div class="travel__layout" data-reveal>
             <div class="travel__map" data-travel-map>
-              <div class="travel__canvas" role="region" aria-label="Kaart met mijn reizen" data-i18n-attr="aria-label:travel.map" data-travel-canvas></div>
+              <section class="travel__canvas" aria-label="Kaart met mijn reizen" data-i18n-attr="aria-label:travel.map" data-travel-canvas></section>
               <button class="travel__back" type="button" hidden data-travel-back><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg> <span data-i18n="travel.back">Alle landen</span></button>
               <ul class="travel__list" role="list" aria-label="Landen" hidden data-i18n-attr="aria-label:travel.countries" data-travel-list></ul>
             </div>
@@ -331,7 +348,7 @@
             <article class="travel-card">
               <div class="travel-card__head" aria-live="polite">
                 <p class="kicker" data-travel-tag></p>
-                <h3 class="travel-card__title" data-travel-name></h3>
+                <h3 class="travel-card__title" data-travel-name>Kroatië</h3>
               </div>
               <p class="travel-card__text" data-travel-text></p>
               <p class="travel-card__cities" data-travel-cities></p>

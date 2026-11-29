@@ -1,0 +1,6 @@
+exclude = ['^https://ilias020\.github\.io']
+accept = ["200..=299", "429", "999"]
+max_retries = 2
+retry_wait_time = 3
+timeout = 20
+include_mail = false

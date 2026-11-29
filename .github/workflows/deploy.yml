@@ -15,7 +15,11 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  controles:
+    uses: ./.github/workflows/controles.yml
+
   deploy:
+    needs: controles
     runs-on: ubuntu-latest
     environment:
       name: github-pages
@@ -41,7 +45,7 @@ jobs:
       - name: Site samenstellen
         run: |
           mkdir _site
-          cp -r index.html css js i18n assets _site/
+          cp -r index.html 404.html favicon.svg favicon.ico apple-touch-icon.png css js i18n assets _site/
           rm _site/js/maps-config.example.js
 
       - uses: actions/configure-pages@v5

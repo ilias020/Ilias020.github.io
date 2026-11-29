@@ -1,0 +1,80 @@
+name: Controles
+
+on:
+  pull_request:
+  push:
+    branches-ignore: [main]
+  workflow_call:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  html:
+    name: HTML valideren
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+
+      - name: html-validate
+        run: npx --yes html-validate@11.21.1 index.html 404.html
+
+  i18n:
+    name: Vertalingen controleren
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+
+      - name: check-i18n
+        run: node scripts/check-i18n.mjs
+
+  links-intern:
+    name: Interne links en assets
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Lychee (offline)
+        uses: lycheeverse/lychee-action@v2.9.0
+        with:
+          args: >-
+            --config lychee.toml
+            --offline
+            --include-fragments
+            --root-dir ${{ github.workspace }}
+            --no-progress
+            --verbose
+            index.html 404.html
+
+  links-extern:
+    name: Externe links
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Lychee (extern)
+        id: lychee
+        uses: lycheeverse/lychee-action@v2.9.0
+        with:
+          fail: false
+          args: >-
+            --config lychee.toml
+            --scheme https
+            --scheme http
+            --root-dir ${{ github.workspace }}
+            --no-progress
+            --verbose
+            index.html 404.html
+
+      - name: Waarschuwing bij kapotte externe links
+        if: steps.lychee.outputs.exit_code != 0
+        run: echo "::warning title=Externe links::Een of meer externe links werken niet. Zie de samenvatting van deze job."

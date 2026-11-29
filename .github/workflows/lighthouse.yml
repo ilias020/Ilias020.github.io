@@ -1,0 +1,42 @@
+name: Lighthouse
+
+on:
+  workflow_run:
+    workflows: ["Uitrollen naar GitHub Pages"]
+    types: [completed]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  lighthouse:
+    name: Lighthouse op de live site
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+
+      - name: Wachten tot de nieuwe versie live staat
+        if: github.event_name == 'workflow_run'
+        run: sleep 60
+
+      - name: Meten
+        run: npx --yes @lhci/cli@0.16.0 autorun
+
+      - name: Samenvatting
+        if: always()
+        run: node scripts/lighthouse-samenvatting.mjs lighthouse-rapport
+
+      - name: Rapporten bewaren
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lighthouse-rapport
+          path: lighthouse-rapport
+          retention-days: 14

@@ -11,3 +11,6 @@ assets/hobby/*.jpg
 assets/reizen/*.jpg
 assets/hobby/*.png
 assets/reizen/*.png
+
+lighthouse-rapport/
+.lighthouseci/

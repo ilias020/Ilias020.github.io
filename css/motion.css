@@ -5,6 +5,12 @@
   }
 }
 
+@keyframes slide-up {
+  from {
+    transform: translateY(24px);
+  }
+}
+
 @keyframes fade {
   from {
     opacity: 0;
@@ -31,17 +37,18 @@
   }
 
   .hero__tags .tag,
-  .hero__title,
-  .hero__intro,
   .hero__actions {
     animation: rise var(--duration-slow) var(--ease-out) backwards;
+  }
+
+  .hero__title,
+  .hero__intro {
+    animation: slide-up var(--duration-slow) var(--ease-out) backwards;
   }
 
   .hero__tags .tag:nth-child(2) { animation-delay: 80ms; }
   .hero__tags .tag:nth-child(3) { animation-delay: 160ms; }
   .hero__tags .tag:nth-child(4) { animation-delay: 240ms; }
-  .hero__title { animation-delay: 200ms; }
-  .hero__intro { animation-delay: 320ms; }
   .hero__actions { animation-delay: 420ms; }
 
   .reveal-ready [data-reveal]:not(.is-visible) {
