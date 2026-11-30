@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Ilias Merbout · Full-stack developer",
-    "description": "Full-stack developer from Amsterdam. Backends with Node.js, Express and FastAPI, frontends with React, Next.js and Angular, with an interest in AI and cloud."
+    "description": "Full-stack developer from Amsterdam. Backends with C# and .NET, Node.js and FastAPI, frontends with React, Next.js and Angular, with an interest in AI and cloud."
   },
   "a11y": {
     "skip": "Skip to content",
@@ -24,11 +24,12 @@
     "tags": {
       "fullstack": "Full-stack",
       "backend": "Backend",
+      "cloud": "Cloud",
       "ai": "AI",
       "data": "Data"
     },
     "title": "I build software from <span class=\"accent\">database</span> to <span class=\"accent\">interface.</span>",
-    "intro": "Full-stack developer from Amsterdam with an Associate Degree in Software Development. Backends with Node.js, Express and FastAPI, frontends with React, Next.js and Angular. I am most interested in AI and cloud.",
+    "intro": "Full-stack developer from Amsterdam with an Associate Degree in Software Development. Backends with C# and .NET, Node.js and FastAPI, frontends with React, Next.js and Angular. I am most interested in AI and cloud.",
     "ctaWork": "See my work",
     "ctaContact": "Get in touch"
   },

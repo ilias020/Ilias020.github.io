@@ -140,7 +140,7 @@
 }
 
 .segmented--compact .segmented__indicator {
-  background: var(--color-accent);
+  background: var(--color-ink);
 }
 
 .segmented--compact .segmented__item {
@@ -153,7 +153,7 @@
 }
 
 .segmented--compact .segmented__item[aria-pressed="true"] {
-  color: var(--color-on-accent);
+  color: var(--color-bg);
 }
 
 .kicker--on-dark {

@@ -11,6 +11,12 @@
   }
 }
 
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+
 @keyframes fade {
   from {
     opacity: 0;
@@ -46,10 +52,19 @@
     animation: slide-up var(--duration-slow) var(--ease-out) backwards;
   }
 
-  .hero__tags .tag:nth-child(2) { animation-delay: 80ms; }
-  .hero__tags .tag:nth-child(3) { animation-delay: 160ms; }
-  .hero__tags .tag:nth-child(4) { animation-delay: 240ms; }
+  .hero__tags .tag { --tag-delay: 0ms; }
+  .hero__tags .tag:nth-child(2) { --tag-delay: 80ms; }
+  .hero__tags .tag:nth-child(3) { --tag-delay: 160ms; }
+  .hero__tags .tag:nth-child(4) { --tag-delay: 240ms; }
+  .hero__tags .tag:nth-child(5) { --tag-delay: 320ms; }
+  .hero__tags .tag { animation-delay: var(--tag-delay); }
   .hero__actions { animation-delay: 420ms; }
+
+  .tag__icon > * {
+    stroke-dasharray: 1;
+    animation: draw 900ms var(--ease-in-out) backwards;
+    animation-delay: calc(var(--tag-delay) + 250ms);
+  }
 
   .reveal-ready [data-reveal]:not(.is-visible) {
     opacity: 0;
