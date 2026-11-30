@@ -2,6 +2,14 @@
 
 [![Uitrollen naar GitHub Pages](https://github.com/ilias020/ilias020.github.io/actions/workflows/deploy.yml/badge.svg)](https://github.com/ilias020/ilias020.github.io/actions/workflows/deploy.yml)
 
+<p>
+<img src="https://img.shields.io/badge/HTML5-E34F26?logo=html5&logoColor=white" alt="HTML5">
+<img src="https://img.shields.io/badge/CSS3-1572B6?logo=css&logoColor=white" alt="CSS3">
+<img src="https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&logoColor=black" alt="JavaScript">
+<img src="https://img.shields.io/badge/Google_Maps-4285F4?logo=googlemaps&logoColor=white" alt="Google Maps">
+<img src="https://img.shields.io/badge/GitHub_Actions-2088FF?logo=githubactions&logoColor=white" alt="GitHub Actions">
+</p>
+
 Mijn portfoliosite voor werkgevers en recruiters: uitgelicht werk, wie ik ben buiten werk, mijn reizen op een kaart en contact. Live op [ilias020.github.io](https://ilias020.github.io/), in het Nederlands en het Engels.
 
 Gebouwd met HTML, CSS en JavaScript, zonder framework en zonder build-stap. De fonts staan in de repo zelf, zodat de site geen externe fontdiensten nodig heeft.
