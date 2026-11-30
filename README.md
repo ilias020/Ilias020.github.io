@@ -23,7 +23,7 @@ Gebouwd met HTML, CSS en JavaScript, zonder framework en zonder build-stap. De f
 | `css/` | Tokens (kleuren, typografie, ruimte), basisstijl, componenten, secties en animaties |
 | `js/` | Taalschakelaar, navigatie, projectkaarten, reveal-animaties en de reiskaart |
 | `i18n/` | Alle teksten in `nl.json` en `en.json` |
-| `assets/` | Fonts, foto's, projectbeelden, cv's en de deelafbeelding |
+| `assets/` | Fonts, foto's, projectbeelden, logo's van technieken, cv's en de deelafbeelding |
 | `scripts/` | Controles voor de vertalingen en de samenvatting van Lighthouse |
 | `.github/workflows/` | Controles, uitrol en Lighthouse |
 

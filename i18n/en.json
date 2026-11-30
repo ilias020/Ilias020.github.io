@@ -132,6 +132,22 @@
       "role": "Cloud engineer in the team. I manage the Azure environment as code: terraform plan on every change, and deployment only after the client approves."
     }
   },
+  "skills": {
+    "kicker": "Skills",
+    "title": "What I <span class=\"accent\">build</span> with",
+    "groups": {
+      "backend": "Backend",
+      "frontend": "Frontend",
+      "cloud": "Cloud",
+      "data": "Data",
+      "ai": "AI",
+      "testing": "Testing"
+    },
+    "items": {
+      "cicd": "CI/CD (GitHub and GitLab)",
+      "rag": "RAG pipelines"
+    }
+  },
   "about": {
     "kicker": "About me",
     "title": "Who I am, <span class=\"accent\">beyond the code</span>",

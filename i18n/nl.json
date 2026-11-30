@@ -132,6 +132,22 @@
       "role": "Cloud engineer in het team. Ik beheer de Azure-omgeving als code: terraform plan bij elke wijziging, en uitrol pas na akkoord van de opdrachtgever."
     }
   },
+  "skills": {
+    "kicker": "Skills",
+    "title": "Waar ik mee <span class=\"accent\">bouw</span>",
+    "groups": {
+      "backend": "Backend",
+      "frontend": "Frontend",
+      "cloud": "Cloud",
+      "data": "Data",
+      "ai": "AI",
+      "testing": "Testen"
+    },
+    "items": {
+      "cicd": "CI/CD (GitHub en GitLab)",
+      "rag": "RAG-pipelines"
+    }
+  },
   "about": {
     "kicker": "Over mij",
     "title": "Wie ik ben, <span class=\"accent\">buiten de code</span>",
