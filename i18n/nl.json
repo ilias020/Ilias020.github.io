@@ -145,7 +145,10 @@
     },
     "items": {
       "cicd": "CI/CD (GitHub en GitLab)",
-      "rag": "RAG-pipelines"
+      "rag": "RAG-pipelines",
+      "llms": "LLM's",
+      "llmsNote": "OpenAI, Anthropic, Google Gemini en Gemma 3 (via Ollama)",
+      "assistedNote": "GitHub Copilot, Claude Code en ChatGPT"
     }
   },
   "about": {

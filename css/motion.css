@@ -60,6 +60,26 @@
     animation-delay: calc(var(--reveal-index, 0) * 80ms);
   }
 
+  .reveal-ready .skills__group.is-visible .skill {
+    animation: rise 500ms var(--ease-out) backwards;
+    animation-delay: calc(var(--reveal-index, 0) * 80ms + var(--skill-index, 1) * 45ms);
+  }
+
+  .skill:nth-child(2) { --skill-index: 2; }
+  .skill:nth-child(3) { --skill-index: 3; }
+  .skill:nth-child(4) { --skill-index: 4; }
+  .skill:nth-child(5) { --skill-index: 5; }
+
+  .skill__logo {
+    transition: transform var(--duration-fast) var(--ease-out);
+  }
+
+  @media (hover: hover) {
+    .skill:hover .skill__logo {
+      transform: translateY(-2px);
+    }
+  }
+
   .project-panel > * {
     animation: rise 500ms var(--ease-out) backwards;
   }

@@ -11,6 +11,8 @@
   --color-accent-on-dark: #8fc9b4;
   --color-on-accent: #ffffff;
   --color-on-accent-subtle: #cfe6dd;
+  --color-accent-line: rgb(241 240 235 / 0.22);
+  --color-accent-line-strong: rgb(241 240 235 / 0.45);
 
   --color-dark: #15171a;
   --color-dark-raised: #2a2d31;
