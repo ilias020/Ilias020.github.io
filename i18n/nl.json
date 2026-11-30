@@ -13,9 +13,11 @@
   },
   "nav": {
     "work": "Werk",
-    "life": "Buiten werk",
+    "about": "Over mij",
+    "skills": "Skills",
     "contact": "Contact",
     "cv": "Cv",
+    "cvLabel": "Download cv (pdf)",
     "cvHref": "assets/cv/CV_Ilias_Merbout_NL.pdf"
   },
   "hero": {
