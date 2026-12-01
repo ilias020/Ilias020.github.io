@@ -297,6 +297,10 @@
   },
   "footer": {
     "title": "Shall we <span class=\"accent\">meet?</span>",
+    "lead": "I am looking for a job as a backend developer or software developer in the Netherlands, specialising in C# and .NET, available from [month year].",
+    "copy": "Copy email address",
+    "copied": "Email address copied",
+    "copyFailed": "Copying did not work. My email address is {email}",
     "email": "Email",
     "source": "Source code on GitHub"
   }

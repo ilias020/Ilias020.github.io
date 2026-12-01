@@ -297,6 +297,10 @@
   },
   "footer": {
     "title": "Zullen we <span class=\"accent\">kennismaken?</span>",
+    "lead": "Ik zoek een baan als backend developer of software developer in Nederland, met C# en .NET als specialisatie, beschikbaar vanaf [maand jaar].",
+    "copy": "Kopieer e-mailadres",
+    "copied": "E-mailadres gekopieerd",
+    "copyFailed": "Kopiëren lukte niet. Mijn e-mailadres is {email}",
     "email": "E-mail",
     "source": "Broncode op GitHub"
   }

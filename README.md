@@ -21,7 +21,7 @@ Gebouwd met HTML, CSS en JavaScript, zonder framework en zonder build-stap. De f
 | `index.html` | De hele site op één pagina |
 | `404.html` | Foutpagina voor adressen die niet bestaan |
 | `css/` | Tokens (kleuren, typografie, ruimte), basisstijl, componenten, secties en animaties |
-| `js/` | Taalschakelaar, navigatie, projectkaarten, reveal-animaties en de reiskaart |
+| `js/` | Taalschakelaar, navigatie, projectkaarten, reveal-animaties, de reiskaart en de knop om het e-mailadres te kopiëren |
 | `i18n/` | Alle teksten in `nl.json` en `en.json` |
 | `assets/` | Fonts, foto's, projectbeelden, logo's van technieken, cv's en de deelafbeelding |
 | `scripts/` | Controles voor de vertalingen en de samenvatting van Lighthouse |
@@ -47,7 +47,7 @@ De sleutel werkt alleen op dit domein en alleen voor de Maps JavaScript API.
 Bij een push naar `main` draaien eerst de controles, en alleen als die slagen gaat de site live:
 
 - **html-validate** controleert `index.html` en `404.html`.
-- **check-i18n** controleert of `nl.json` en `en.json` dezelfde sleutels hebben, of de HTML overeenkomt met de Nederlandse teksten en of de assetpaden bestaan.
+- **check-i18n** controleert of `nl.json` en `en.json` dezelfde sleutels hebben, of de HTML overeenkomt met de Nederlandse teksten, of de assetpaden bestaan en of er nergens op de site een lang gedachtestreepje staat.
 - **lychee** controleert interne links, ankers en assets. Externe links worden ook gecontroleerd, maar geven alleen een waarschuwing.
 
 Na elke uitrol meet Lighthouse de live site. Een score onder 90 geeft een waarschuwing en houdt niets tegen.

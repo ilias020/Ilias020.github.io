@@ -1,4 +1,4 @@
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 
 const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), "utf8");
 
@@ -53,8 +53,20 @@ for (const lang of languages) {
   }
 }
 
+const DASH = new RegExp("[\\u2013\\u2014]");
+for (const lang of languages) {
+  for (const [key, value] of dictionaries[lang]) {
+    if (typeof value === "string" && DASH.test(value)) errors.push(`${lang}.json "${key}" bevat een lang gedachtestreepje`);
+  }
+}
+const siteFiles = ["index.html", "404.html", ...["css", "js"].flatMap((dir) => readdirSync(new URL(`../${dir}`, import.meta.url)).map((file) => `${dir}/${file}`))];
+for (const file of siteFiles) {
+  read(file).split("\n").forEach((line, index) => {
+    if (DASH.test(line)) errors.push(`${file}:${index + 1} bevat een lang gedachtestreepje`);
+  });
+}
+
 const checkDutch = (key, value) => {
-  if (/[–—]/.test(value)) errors.push(`nl.json "${key}" bevat een lang gedachtestreepje`);
   if (/\p{L}- (en|of|tot)\s/u.test(value)) errors.push(`nl.json "${key}" bevat een afgebroken opsomming`);
 };
 for (const [key, value] of dictionaries.nl) if (typeof value === "string") checkDutch(key, value);

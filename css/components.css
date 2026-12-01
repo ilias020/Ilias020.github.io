@@ -206,7 +206,7 @@
 .stack {
   --chip-line: var(--color-line);
   --chip-text: var(--color-ink);
-  --chip-logo: var(--color-ink);
+  --chip-tile: var(--color-card);
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-2);
@@ -215,14 +215,15 @@
 .on-dark .stack {
   --chip-line: var(--color-dark-line);
   --chip-text: var(--color-dark-text);
-  --chip-logo: var(--color-dark-heading);
+  --chip-tile: var(--color-bg);
 }
 
 .chip {
+  --logo: var(--brand, var(--color-accent));
   display: inline-flex;
   align-items: center;
-  gap: 0.4375rem;
-  padding: 0.3125rem 0.625rem 0.3125rem 0.5rem;
+  gap: 0.5rem;
+  padding: 0.25rem 0.625rem 0.25rem 0.25rem;
   border: var(--border-width) solid var(--chip-line);
   border-radius: var(--radius-chip);
   color: var(--chip-text);
@@ -230,12 +231,24 @@
   line-height: 1.3;
 }
 
+.chip[style*="61DAFB"] {
+  --logo: #1a8fb0;
+}
+
+.chip[style*="06B6D4"] {
+  --logo: #0e8fa6;
+}
+
 .chip__logo {
   flex: none;
-  width: 0.9375rem;
-  height: 0.9375rem;
+  box-sizing: border-box;
+  width: 1.375rem;
+  height: 1.375rem;
+  padding: 0.25rem;
+  border-radius: 0.25rem;
+  background: var(--chip-tile);
   fill: currentColor;
-  color: var(--chip-logo);
+  color: var(--logo);
 }
 
 .device {
@@ -573,24 +586,12 @@
 }
 
 .modal__subhead {
-  display: flex;
-  align-items: center;
-  gap: var(--space-3);
   margin-bottom: var(--space-3);
   font-family: var(--font-body);
   font-size: var(--step-body);
   font-weight: var(--weight-semibold);
   line-height: var(--leading-body);
   color: var(--color-accent);
-}
-
-.modal__subhead::before {
-  content: "";
-  flex: none;
-  width: 1.5rem;
-  height: 2px;
-  border-radius: 1px;
-  background: currentColor;
 }
 
 .modal__list li::marker {
