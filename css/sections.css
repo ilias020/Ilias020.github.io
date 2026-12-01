@@ -804,6 +804,35 @@
   inset: 0;
   z-index: 0;
   isolation: isolate;
+  /* Verborgen tot de kaart echt geladen is, zodat een foutmelding van Google nooit te zien is. */
+  visibility: hidden;
+  opacity: 0;
+}
+
+.travel__map.is-ready .travel__canvas {
+  visibility: visible;
+  opacity: 1;
+}
+
+.travel__loading {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  margin: 0;
+  color: var(--color-text-subtle);
+  font-size: var(--step-small);
+}
+
+.travel__map.is-ready .travel__loading,
+.travel__map.is-fallback .travel__loading {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .travel__canvas {
+    transition: opacity var(--duration-slow) var(--ease-out), visibility var(--duration-slow);
+  }
 }
 
 .travel__back {

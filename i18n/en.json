@@ -196,6 +196,7 @@
     "soon": "Coming soon",
     "back": "All countries",
     "map": "Map of my travels",
+    "loading": "Loading map…",
     "countries": "Countries",
     "prev": "Previous photo",
     "next": "Next photo",
@@ -297,7 +298,7 @@
   },
   "footer": {
     "title": "Shall we <span class=\"accent\">meet?</span>",
-    "lead": "I am looking for a job as a backend developer or software developer in the Netherlands, specialising in C# and .NET, available from [month year].",
+    "lead": "I'm looking for a role as a full-stack, backend or software developer in the Netherlands, specialising in C# and .NET. Available immediately.",
     "copy": "Copy email address",
     "copied": "Email address copied",
     "copyFailed": "Copying did not work. My email address is {email}",

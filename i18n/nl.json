@@ -196,6 +196,7 @@
     "soon": "Binnenkort",
     "back": "Alle landen",
     "map": "Kaart met mijn reizen",
+    "loading": "Kaart laden…",
     "countries": "Landen",
     "prev": "Vorige foto",
     "next": "Volgende foto",
@@ -297,7 +298,7 @@
   },
   "footer": {
     "title": "Zullen we <span class=\"accent\">kennismaken?</span>",
-    "lead": "Ik zoek een baan als backend developer of software developer in Nederland, met C# en .NET als specialisatie, beschikbaar vanaf [maand jaar].",
+    "lead": "Ik zoek een baan als full-stack, backend of software developer in Nederland, met C# en .NET als specialisatie. Per direct beschikbaar.",
     "copy": "Kopieer e-mailadres",
     "copied": "E-mailadres gekopieerd",
     "copyFailed": "Kopiëren lukte niet. Mijn e-mailadres is {email}",

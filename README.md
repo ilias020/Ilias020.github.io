@@ -31,7 +31,7 @@ Gebouwd met HTML, CSS en JavaScript, zonder framework en zonder build-stap. De f
 
 Open de map in VS Code en start de extensie Live Server via **Go Live**. Een server is nodig omdat de site JavaScript-modules en JSON laadt, en dat werkt niet als je `index.html` gewoon opent.
 
-Zonder Maps-configuratie toont de reissectie een lijst met landen in plaats van de kaart. De rest van de site werkt gewoon.
+Zonder Maps-configuratie toont de reissectie een lijst met landen in plaats van de kaart. Dat gebeurt ook als Google de sleutel weigert, het script geblokkeerd wordt of de kaart na 10 seconden nog niet geladen is. De rest van de site werkt gewoon.
 
 ## Google Maps-sleutel
 

@@ -11,6 +11,11 @@ const PIN_CLEARANCE = 24;
 const PIN_ANCHOR = "-50%";
 const FLY_DURATION = 1100;
 const ROUTE_SPEED = 0.03;
+// Na zoveel tijd zonder geladen kaart tonen we de lijst met landen.
+const MAP_TIMEOUT = 10000;
+// Begin ruim voordat de reissectie in beeld komt met laden.
+const MAP_ROOT_MARGIN = "1200px 0px";
+const MAPS_ORIGINS = ["https://maps.googleapis.com", "https://maps.gstatic.com"];
 
 const placesById = new Map(places.map((place) => [place.id, place]));
 
@@ -165,6 +170,15 @@ const inverseMercatorY = (y) => ((2 * Math.atan(Math.exp(y)) - Math.PI / 2) * 18
 const lerp = (from, to, progress) => from + (to - from) * progress;
 const easeInOut = (progress) => (progress < 0.5 ? 4 * progress ** 3 : 1 - (-2 * progress + 2) ** 3 / 2);
 
+const preconnect = () => {
+  for (const href of MAPS_ORIGINS) {
+    const link = document.createElement("link");
+    link.rel = "preconnect";
+    link.href = href;
+    document.head.append(link);
+  }
+};
+
 const loadConfig = () =>
   import("./maps-config.js")
     .then(({ mapsConfig }) => mapsConfig)
@@ -209,6 +223,7 @@ async function createMap(container, mapsConfig, { onSelect, onCity, insetTop = (
     clickableIcons: false,
     gestureHandling: "cooperative",
   });
+  const loaded = new Promise((resolve) => google.maps.event.addListenerOnce(map, "tilesloaded", resolve));
 
   let frame = 0;
   let flying = false;
@@ -383,6 +398,7 @@ async function createMap(container, mapsConfig, { onSelect, onCity, insetTop = (
   };
 
   translate();
+  await loaded;
   return { showOverview, focus, highlight, selectCity, translate };
 }
 
@@ -464,19 +480,33 @@ export function initTravel() {
     frame.classList.add("is-fallback");
   };
 
+  // De kaart blijft onzichtbaar tot de tegels geladen zijn. Weigert Google de sleutel, faalt het script
+  // of duurt het te lang, dan verschijnt de lijst met landen en is de foutmelding van Google nooit te zien.
   const startMap = async (mapsConfig) => {
+    let settled = false;
+    const fail = (reason) => {
+      if (settled) return;
+      settled = true;
+      clearTimeout(timer);
+      console.warn(reason);
+      useFallback();
+    };
+    const timer = setTimeout(() => fail(new Error("Google Maps laadde niet op tijd")), MAP_TIMEOUT);
+    window.gm_authFailure = () => fail(new Error("Google Maps weigerde de sleutel"));
     try {
-      window.gm_authFailure = useFallback;
-      map = await createMap(canvas, mapsConfig, {
+      const created = await createMap(canvas, mapsConfig, {
         onSelect: select,
         onCity: (name) => carousel.showCity(name),
         insetTop: () => (back.hidden ? 0 : back.offsetTop + back.offsetHeight),
       });
+      if (settled) return;
+      settled = true;
+      clearTimeout(timer);
+      map = created;
       map.highlight(selected.id);
       frame.classList.add("is-ready");
     } catch (error) {
-      console.error(error);
-      useFallback();
+      fail(error);
     }
   };
 
@@ -487,13 +517,14 @@ export function initTravel() {
       useFallback();
       return;
     }
+    preconnect();
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (!entry.isIntersecting) return;
         observer.disconnect();
         startMap(mapsConfig);
       },
-      { rootMargin: "600px 0px" },
+      { rootMargin: MAP_ROOT_MARGIN },
     );
     observer.observe(section);
   });
