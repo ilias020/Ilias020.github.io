@@ -1,20 +1,22 @@
 :root {
+  /* Kleuren */
   --color-bg: #f1f0eb;
   --color-ink: #15171a;
   --color-text: #45474d;
   --color-text-subtle: #5e6066;
   --color-line: #d9d7d0;
-  --color-card: #ffffff;
+  --color-card: #fff;
   --color-surface-muted: #e9e8e2;
   --color-watermark: #e4e2db;
   --color-accent: #0f5b45;
   --color-accent-strong: #0b4636;
   --color-accent-on-dark: #8fc9b4;
-  --color-on-accent: #ffffff;
+  --color-on-accent: #fff;
   --color-on-accent-subtle: #cfe6dd;
-  --color-accent-line: rgb(241 240 235 / 0.22);
-  --color-accent-line-strong: rgb(241 240 235 / 0.45);
+  --color-accent-line: rgb(241 240 235 / 22%);
+  --color-accent-line-strong: rgb(241 240 235 / 45%);
 
+  /* Donkere vlakken */
   --color-dark: #15171a;
   --color-dark-raised: #2a2d31;
   --color-dark-raised-strong: #3a3d42;
@@ -22,20 +24,23 @@
   --color-dark-text: #c5c6c2;
   --color-dark-heading: #f1f0eb;
 
+  /* Apparaten, kaart en overlays */
   --color-device-frame: #15171a;
   --color-device-base: #c9c7bf;
   --color-device-notch: #b3b1a9;
   --color-device-screen: #f7f7f4;
   --color-phone-screen: #f1f1f1;
-  --color-backdrop: rgb(21 23 26 / 0.55);
+  --color-backdrop: rgb(21 23 26 / 55%);
   --color-map: #eeede8;
   --color-pin-past: #6b6d73;
-  --color-badge-dark: rgb(21 23 26 / 0.72);
+  --color-badge-dark: rgb(21 23 26 / 72%);
 
+  /* Lettertypes */
   --font-display: "Fraunces", "Fraunces Fallback", Georgia, serif;
   --font-body: "Hanken Grotesk", "Hanken Grotesk Fallback", Arial, system-ui, sans-serif;
   --font-mono: "IBM Plex Mono", "IBM Plex Mono Fallback", ui-monospace, Consolas, monospace;
 
+  /* Lettergroottes */
   --step-label: 0.75rem;
   --step-caption: 0.8125rem;
   --step-small: 0.875rem;
@@ -49,23 +54,28 @@
   --step-h2: clamp(2.25rem, 1.5rem + 3vw, 3.75rem);
   --step-footer: clamp(2.5rem, 1.6rem + 3.6vw, 4.25rem);
   --step-display: clamp(3rem, 1.6rem + 5.6vw, 6.75rem);
+
   /* Het hele woord past altijd binnen de marges: de breedte is ongeveer 4 keer de lettergrootte. */
   --step-watermark: min(clamp(8.75rem, 24vw, 21.25rem), calc((100vw - 2 * var(--gutter)) / 4));
 
+  /* Regelhoogte */
   --leading-none: 1;
   --leading-tight: 1.05;
   --leading-body: 1.6;
   --leading-relaxed: 1.65;
 
+  /* Letterafstand */
   --tracking-display: -0.02em;
   --tracking-chip: 0.08em;
   --tracking-label: 0.16em;
   --tracking-kicker: 0.16em;
 
+  /* Gewicht */
   --weight-regular: 400;
   --weight-medium: 500;
   --weight-semibold: 600;
 
+  /* Ruimte */
   --space-1: 0.25rem;
   --space-2: 0.5rem;
   --space-3: 0.75rem;
@@ -79,30 +89,36 @@
   --space-11: 5rem;
   --space-12: 6rem;
 
+  /* Layout */
   --gutter: clamp(1.25rem, 4vw, 3rem);
   --container-max: 77.5rem;
   --section-space: clamp(4rem, 2.5rem + 5vw, 6rem);
   --header-offset: 6rem;
 
+  /* Afronding */
   --radius-chip: 0.375rem;
   --radius-sm: 0.875rem;
   --radius-md: 1.125rem;
   --radius-lg: 1.375rem;
   --radius-pill: 999px;
 
+  /* Randen en klikvlakken */
   --border-width: 1px;
   --target-min: 2.75rem;
   --header-control: 3rem;
 
-  --shadow-float: 0 18px 40px -20px rgb(15 91 69 / 0.6);
-  --shadow-device: 0 20px 40px -16px rgb(0 0 0 / 0.6);
+  /* Schaduwen */
+  --shadow-float: 0 18px 40px -20px rgb(15 91 69 / 60%);
+  --shadow-device: 0 20px 40px -16px rgb(0 0 0 / 60%);
 
+  /* Beweging */
   --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
   --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
   --duration-fast: 200ms;
   --duration-base: 350ms;
   --duration-slow: 600ms;
 
+  /* Lagen */
   --z-header: 10;
   --z-modal: 50;
 }

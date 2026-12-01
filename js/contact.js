@@ -22,8 +22,7 @@ export function initContact() {
       await navigator.clipboard.writeText(address);
       show(t("footer.copied") ?? "E-mailadres gekopieerd");
     } catch {
-      const message = t("footer.copyFailed") ?? "Kopiëren lukte niet. Mijn e-mailadres is {email}";
-      show(message.replace("{email}", address));
+      show(t("footer.copyFailed", { email: address }) ?? `Kopiëren lukte niet. Mijn e-mailadres is ${address}`);
     }
   });
 

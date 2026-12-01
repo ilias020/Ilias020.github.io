@@ -3,7 +3,7 @@
   height: 1.125rem;
   flex: none;
   fill: none;
-  stroke: currentColor;
+  stroke: currentcolor;
   stroke-width: 2;
   stroke-linecap: round;
   stroke-linejoin: round;
@@ -78,6 +78,7 @@
 .segmented {
   --segmented-pad: 0.3125rem;
   --segmented-active: 0;
+
   position: relative;
   display: inline-block;
   padding: var(--segmented-pad);
@@ -206,6 +207,7 @@
   --chip-line: var(--color-line);
   --chip-text: var(--color-ink);
   --chip-tile: var(--color-card);
+
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-2);
@@ -219,6 +221,7 @@
 
 .chip {
   --logo: var(--brand, var(--color-accent));
+
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
@@ -264,7 +267,7 @@
   padding: 0.25rem;
   border-radius: 0.25rem;
   background: var(--chip-tile);
-  fill: currentColor;
+  fill: currentcolor;
   color: var(--logo);
 }
 
@@ -322,6 +325,7 @@
 
 .phone {
   --radius: 22px;
+
   position: relative;
   display: block;
   aspect-ratio: 47 / 100;
@@ -364,12 +368,14 @@
 .phone--large {
   --bezel: 9px;
   --radius: 38px;
+
   width: min(14.375rem, 70%);
   aspect-ratio: 230 / 479;
 }
 
 .phone--overlay {
   --bezel: 6px;
+
   position: absolute;
   right: -6px;
   bottom: -18px;
@@ -488,6 +494,8 @@
 
 .modal {
   --modal-margin: clamp(0.75rem, 3vw, 2.5rem);
+  --modal-pad: clamp(1.25rem, 3.5vw, 3rem);
+
   width: min(100% - 2 * var(--modal-margin), 73.75rem);
   max-width: none;
   max-height: calc(100dvh - 2 * var(--modal-margin));
@@ -503,10 +511,6 @@
 
 .modal::backdrop {
   background: var(--color-backdrop);
-}
-
-.modal {
-  --modal-pad: clamp(1.25rem, 3.5vw, 3rem);
 }
 
 .modal__band {

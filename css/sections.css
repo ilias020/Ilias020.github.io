@@ -295,7 +295,7 @@
 }
 
 .footer-link:hover {
-  text-decoration-color: currentColor;
+  text-decoration-color: currentcolor;
 }
 
 .footer-link .icon,
@@ -306,7 +306,7 @@
 
 .footer-link__logo {
   flex: none;
-  fill: currentColor;
+  fill: currentcolor;
 }
 
 .copy-email {
@@ -351,7 +351,7 @@
 
 .site-footer__meta a:hover {
   color: var(--color-accent-on-dark);
-  text-decoration-color: currentColor;
+  text-decoration-color: currentcolor;
 }
 
 .hero {
@@ -610,6 +610,7 @@
 
 .skill {
   --logo: var(--brand, var(--color-accent));
+
   display: grid;
   grid-template-columns: 2.5rem minmax(0, 1fr);
   column-gap: var(--space-3);
@@ -635,7 +636,7 @@
   padding: 0.5625rem;
   border-radius: 0.625rem;
   background: var(--color-bg);
-  fill: currentColor;
+  fill: currentcolor;
   color: var(--logo);
 }
 
@@ -830,6 +831,7 @@
   aspect-ratio: 1200 / 760;
   overflow: hidden;
   border: var(--border-width) solid var(--color-line);
+
   /* Rechtsonder staat de bronvermelding van Google; een kleinere hoek knipt "Voorwaarden" niet af. */
   border-radius: var(--radius-lg) var(--radius-lg) var(--radius-chip) var(--radius-lg);
   background: var(--color-map);
@@ -845,6 +847,7 @@
   inset: 0;
   z-index: 0;
   isolation: isolate;
+
   /* Verborgen tot de kaart echt geladen is, zodat een foutmelding van Google nooit te zien is. */
   visibility: hidden;
   opacity: 0;

@@ -1,5 +1,5 @@
 @font-face {
-  font-family: "Fraunces";
+  font-family: Fraunces;
   src: url("../assets/fonts/fraunces-latin-opsz-normal.woff2") format("woff2");
   font-style: normal;
   font-weight: 100 900;
@@ -7,7 +7,7 @@
 }
 
 @font-face {
-  font-family: "Fraunces";
+  font-family: Fraunces;
   src: url("../assets/fonts/fraunces-latin-opsz-italic.woff2") format("woff2");
   font-style: italic;
   font-weight: 100 900;
@@ -72,6 +72,8 @@
 }
 
 html {
+  /* Safari op iOS kent alleen de versie met prefix. */
+  /* stylelint-disable-next-line property-no-vendor-prefix */
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
   scroll-padding-top: var(--header-offset);
@@ -93,7 +95,7 @@ body {
   line-height: var(--leading-body);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  text-rendering: optimizeLegibility;
+  text-rendering: optimizelegibility;
 }
 
 h1,

@@ -1,3 +1,5 @@
+import { translate as translateKey } from "./format.js";
+
 const STORAGE_KEY = "lang";
 const SUPPORTED = ["nl", "en"];
 const DEFAULT_LANG = "nl";
@@ -22,7 +24,9 @@ const readStoredLang = () => {
 const storeLang = (lang) => {
   try {
     localStorage.setItem(STORAGE_KEY, lang);
-  } catch {}
+  } catch {
+    // Opslaan mag mislukken, bijvoorbeeld in een privévenster; de taal geldt dan alleen voor deze pagina.
+  }
 };
 
 const load = (lang) => {
@@ -37,14 +41,9 @@ const load = (lang) => {
   return dictionaries.get(lang);
 };
 
-const lookup = (dict, key) => key.split(".").reduce((node, part) => node?.[part], dict);
-
-const translate = (dict, key) => {
-  const value = lookup(dict, key);
-  if (typeof value !== "string") {
-    console.warn(`i18n: ontbrekende sleutel "${key}"`);
-    return null;
-  }
+const translate = (dict, key, params) => {
+  const value = translateKey(dict, key, params);
+  if (value === null) console.warn(`i18n: ontbrekende sleutel "${key}"`);
   return value;
 };
 
@@ -78,7 +77,8 @@ const syncSwitch = (lang) => {
 
 export const getLang = () => currentLang;
 
-export const t = (key) => (currentDict ? translate(currentDict, key) : null);
+// t("travel.photo", { n: 1, total: 5 }) vult {n} en {total} in.
+export const t = (key, params) => (currentDict ? translate(currentDict, key, params) : null);
 
 export async function setLang(lang, { persist = true } = {}) {
   if (!SUPPORTED.includes(lang)) lang = DEFAULT_LANG;

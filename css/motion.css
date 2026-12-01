@@ -52,12 +52,16 @@
     animation: slide-up var(--duration-slow) var(--ease-out) backwards;
   }
 
-  .hero__tags .tag { --tag-delay: 0ms; }
+  .hero__tags .tag {
+    --tag-delay: 0ms;
+
+    animation-delay: var(--tag-delay);
+  }
+
   .hero__tags .tag:nth-child(2) { --tag-delay: 80ms; }
   .hero__tags .tag:nth-child(3) { --tag-delay: 160ms; }
   .hero__tags .tag:nth-child(4) { --tag-delay: 240ms; }
   .hero__tags .tag:nth-child(5) { --tag-delay: 320ms; }
-  .hero__tags .tag { animation-delay: var(--tag-delay); }
   .hero__actions { animation-delay: 420ms; }
 
   .tag__icon > * {
@@ -117,6 +121,7 @@
     opacity: 0.5;
     transform: scale(1);
   }
+
   to {
     opacity: 0;
     transform: scale(3.2);

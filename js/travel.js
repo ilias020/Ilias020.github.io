@@ -1,12 +1,11 @@
+import { formatYears, wrapIndex } from "./format.js";
 import { getLang, ready, t } from "./i18n.js";
+import { MAX_FOCUS_ZOOM, PIN_CLEARANCE, cameraFor as cameraForSize } from "./map-camera.js";
 import { CURRENT_YEAR, DEFAULT_PLACE, HOME, OVERVIEW, SOON, places } from "./travel-data.js";
 
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 const SWIPE_THRESHOLD = 40;
-const MAP_PADDING = 48;
-const MAX_FOCUS_ZOOM = 6;
 const MAX_CITIES_ZOOM = 9;
-const PIN_CLEARANCE = 24;
 // Centreer de marker op zijn positie, zodat het klikvlak precies over de stip valt.
 const PIN_ANCHOR = "-50%";
 const FLY_DURATION = 1100;
@@ -19,14 +18,13 @@ const MAPS_ORIGINS = ["https://maps.googleapis.com", "https://maps.gstatic.com"]
 
 const placesById = new Map(places.map((place) => [place.id, place]));
 
-const text = (key) => t(key) ?? "";
+const text = (key, params) => t(key, params) ?? "";
 const localName = (name) => (typeof name === "string" ? name : name[getLang()] ?? name.nl);
 const placeName = (place) => text(`travel.places.${place.id}.name`);
 const placeTag = (place) => {
   if (place.kind === "home") return text("travel.home");
   if (place.kind === "soon") return text("travel.soon");
-  const locale = getLang() === "en" ? "en-GB" : "nl";
-  return new Intl.ListFormat(locale, { type: "conjunction" }).format(place.years.map(String));
+  return formatYears(place.years, getLang());
 };
 const placeLabel = (place) => `${placeName(place)}, ${placeTag(place)}`;
 const pinVariant = (place) => place.kind ?? (place.years.includes(CURRENT_YEAR) ? "recent" : "past");
@@ -61,13 +59,13 @@ function createCarousel(root, dots, { onChange = () => {} } = {}) {
   let index = 0;
 
   const load = (position) => {
-    const img = slides[(position + slides.length) % slides.length];
+    const img = slides[wrapIndex(position, slides.length)];
     if (!img.getAttribute("src")) img.src = img.dataset.src;
   };
 
   const show = (position) => {
     if (!slides.length) return;
-    index = (position + slides.length) % slides.length;
+    index = wrapIndex(position, slides.length);
     slides.forEach((img, n) => {
       img.classList.toggle("is-active", n === index);
       img.setAttribute("aria-hidden", String(n !== index));
@@ -87,7 +85,7 @@ function createCarousel(root, dots, { onChange = () => {} } = {}) {
       img.alt = text(`travel.places.${place.id}.alts.${n}`);
     });
     [...dots.children].forEach((dot, n) => {
-      dot.setAttribute("aria-label", text("travel.photo").replace("{n}", n + 1).replace("{total}", slides.length));
+      dot.setAttribute("aria-label", text("travel.photo", { n: n + 1, total: slides.length }));
     });
     if (slides.length) city.textContent = localName(place.photos[index].city);
   };
@@ -165,8 +163,6 @@ const loadMapsApi = (apiKey) =>
     document.head.append(script);
   });
 
-const mercatorY = (lat) => Math.log(Math.tan(Math.PI / 4 + (lat * Math.PI) / 360));
-const inverseMercatorY = (y) => ((2 * Math.atan(Math.exp(y)) - Math.PI / 2) * 180) / Math.PI;
 const lerp = (from, to, progress) => from + (to - from) * progress;
 const easeInOut = (progress) => (progress < 0.5 ? 4 * progress ** 3 : 1 - (-2 * progress + 2) ** 3 / 2);
 
@@ -191,27 +187,8 @@ async function createMap(container, mapsConfig, { onSelect, onCity, insetTop = (
     google.maps.importLibrary("marker"),
   ]);
 
-  const cameraFor = (bounds, { maxZoom = MAX_FOCUS_ZOOM, insetTop = 0 } = {}) => {
-    const padding = Math.min(MAP_PADDING, Math.round(Math.min(container.clientWidth, container.clientHeight) * 0.07));
-    const top = Math.max(padding, insetTop + PIN_CLEARANCE);
-    const width = Math.max(container.clientWidth - 2 * padding, 1);
-    const height = Math.max(container.clientHeight - top - padding, 1);
-    const lngSpan = Math.max(bounds.east - bounds.west, 1e-4);
-    const latSpan = Math.max(mercatorY(bounds.north) - mercatorY(bounds.south), 1e-4);
-    const zoom = Math.min(
-      Math.log2(((width / 256) * 360) / lngSpan),
-      Math.log2(((height / 256) * 2 * Math.PI) / latSpan),
-      maxZoom,
-    );
-    // Houd de pinnen vrij van de knop linksboven door het midden iets naar het noorden te schuiven.
-    const pixelsPerUnit = (256 * 2 ** zoom) / (2 * Math.PI);
-    const centerY = (mercatorY(bounds.north) + mercatorY(bounds.south)) / 2 + (top - padding) / 2 / pixelsPerUnit;
-    const center = {
-      lat: inverseMercatorY(centerY),
-      lng: (bounds.east + bounds.west) / 2,
-    };
-    return { center, zoom };
-  };
+  const cameraFor = (bounds, options) =>
+    cameraForSize({ width: container.clientWidth, height: container.clientHeight }, bounds, options);
 
   const map = new Map(container, {
     mapId: mapsConfig.mapId,

@@ -37,6 +37,98 @@ jobs:
       - name: check-i18n
         run: node scripts/check-i18n.mjs
 
+  lint:
+    name: Lint (ESLint en Stylelint)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: npm ci
+
+      - name: Lint
+        run: npm run lint
+
+  unit:
+    name: Unittests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: npm ci
+
+      - name: Vitest
+        run: npm test
+
+  e2e:
+    name: End-to-end-tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: npm ci
+
+      - name: Chromium installeren
+        run: npx playwright install --with-deps chromium
+
+      - name: Playwright
+        run: npm run e2e
+
+      - name: Rapport bewaren bij een fout
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-rapport
+          path: playwright-report/
+          retention-days: 7
+
+  monkey:
+    name: Monkey-test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: npm ci
+
+      - name: Chromium installeren
+        run: npx playwright install --with-deps chromium
+
+      - name: Gremlins.js
+        id: monkey
+        continue-on-error: true
+        run: npm run monkey
+
+      - name: Waarschuwing bij een fout
+        if: steps.monkey.outcome == 'failure'
+        run: echo "::warning title=Monkey-test::De monkey-test vond een fout. Zie de log van deze job; met dezelfde seed is de fout lokaal te herhalen."
+
+      - name: Rapport bewaren bij een fout
+        if: steps.monkey.outcome == 'failure'
+        uses: actions/upload-artifact@v4
+        with:
+          name: monkey-rapport
+          path: playwright-report/
+          retention-days: 7
+
   links-intern:
     name: Interne links en assets
     runs-on: ubuntu-latest

@@ -1,0 +1,26 @@
+{
+  "name": "ilias020.github.io",
+  "private": true,
+  "type": "module",
+  "description": "Portfoliosite zonder framework en zonder build-stap. Deze tools zijn alleen voor linting en tests.",
+  "scripts": {
+    "lint": "npm run lint:js && npm run lint:css",
+    "lint:js": "eslint .",
+    "lint:css": "stylelint \"css/**/*.css\"",
+    "test": "vitest run",
+    "e2e": "playwright test --project=desktop --project=mobiel",
+    "monkey": "playwright test --project=monkey"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@playwright/test": "1.65.2",
+    "eslint": "10.16.0",
+    "fast-check": "4.11.0",
+    "globals": "17.15.0",
+    "gremlins.js": "2.2.0",
+    "http-server": "14.1.1",
+    "stylelint": "17.16.0",
+    "stylelint-config-standard": "40.0.0",
+    "vitest": "5.1.2"
+  }
+}
