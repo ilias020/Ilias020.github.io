@@ -103,7 +103,7 @@
     animation-delay: 80ms;
   }
 
-  .modal[open] .modal__inner {
+  .modal[open] {
     animation: rise 400ms var(--ease-out) backwards;
   }
 
