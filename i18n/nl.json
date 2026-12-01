@@ -95,7 +95,7 @@
     "pbn": {
       "cardTitle": "PBN Voorraad",
       "title": "PBN Voorraadbeheer",
-      "subtitle": "Afstudeerstage · mobiel",
+      "subtitle": "Voorraad doorgeven en inzien",
       "kicker": "Afstudeerstage · mobiel",
       "text": "Mobiele app waarmee medewerkers per locatie voorraad doorgeven, met QR-scanner, productdatabase, statusoverzicht en adminpanel. Met z'n tweeën vanaf nul gebouwd.",
       "alt": {
@@ -114,7 +114,7 @@
       "role": "Afstudeerstage van tien weken. Samen met één andere developer vanaf nul gebouwd: eerst ontworpen in Figma, daarna frontend en backend. De overdracht is gedocumenteerd, zodat een opvolger verder kan."
     },
     "avennex": {
-      "subtitle": "Cloud · in ontwikkeling",
+      "subtitle": "Brandrisico van batterijen signaleren",
       "kicker": "Teamproject · in ontwikkeling",
       "text": "Cloudplatform op Azure dat sensordata van batterijen verwerkt om brandrisico vroeg te signaleren. Als cloud engineer beheer ik de infrastructuur als code met Terraform.",
       "alt": {

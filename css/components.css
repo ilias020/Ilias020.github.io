@@ -158,7 +158,6 @@
 
 .kicker--on-dark {
   color: var(--color-accent-on-dark);
-  letter-spacing: var(--tracking-label);
 }
 
 .tag {
@@ -237,6 +236,24 @@
 
 .chip[style*="06B6D4"] {
   --logo: #0e8fa6;
+}
+
+@media (max-width: 30rem) {
+  .stack {
+    gap: 0.375rem;
+  }
+
+  .chip {
+    gap: 0.375rem;
+    padding: 0.1875rem 0.5rem 0.1875rem 0.1875rem;
+    font-size: var(--step-caption);
+  }
+
+  .chip .chip__logo {
+    width: 1.25rem;
+    height: 1.25rem;
+    padding: 0.1875rem;
+  }
 }
 
 .chip__logo {
@@ -454,11 +471,10 @@
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .project-card:hover {
     transform: translateY(-6px);
-    box-shadow: var(--shadow-card-hover);
   }
 
-  .project-card[aria-selected="true"]:hover {
-    box-shadow: inset 0 0 0 1px var(--color-accent), var(--shadow-card-hover);
+  .project-card:not([aria-selected="true"]):hover {
+    border-color: var(--color-text-subtle);
   }
 
   .project-card:hover .device {

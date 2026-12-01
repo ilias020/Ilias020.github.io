@@ -29,7 +29,7 @@ export const places = [
   {
     id: "marokko",
     years: [2023, 2024, 2025],
-    pin: { lat: 32.2, lng: -6.6 },
+    pin: { lat: 30.9, lng: -7.3 },
     cities: [
       { name: "Marrakech", position: { lat: 31.63, lng: -8.0 } },
       { name: "Tetouan", position: { lat: 35.57, lng: -5.37 } },
@@ -86,7 +86,7 @@ export const places = [
   {
     id: "italie",
     years: [2026],
-    pin: { lat: 45.6, lng: 12.6 },
+    pin: { lat: 45.3, lng: 11.7 },
     cities: [
       { name: { nl: "Venetië", en: "Venice" }, position: { lat: 45.44, lng: 12.33 } },
       { name: { nl: "Triëst", en: "Trieste" }, position: { lat: 45.65, lng: 13.77 } },
@@ -99,7 +99,7 @@ export const places = [
   {
     id: "kroatie",
     years: [2026],
-    pin: { lat: 44.6, lng: 15.4 },
+    pin: { lat: 43.9, lng: 16.0 },
     cities: [
       { name: "Plitvice", position: { lat: 44.88, lng: 15.62 } },
       { name: "Poreč", position: { lat: 45.23, lng: 13.59 } },

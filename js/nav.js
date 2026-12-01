@@ -113,9 +113,48 @@ function initHeaderDivider(header) {
   sync();
 }
 
+// Op smalle schermen neemt de header twee rijen in. Hij schuift weg bij naar beneden scrollen en
+// komt terug zodra je omhoog scrolt, bovenaan de pagina of als er iets in de header focus krijgt.
+function initHeaderAutoHide(header) {
+  const compact = window.matchMedia("(max-width: 64rem)");
+  const THRESHOLD = 6;
+  let lastY = window.scrollY;
+  let ticking = false;
+
+  const show = () => header.classList.remove("is-hidden");
+  const sync = () => {
+    ticking = false;
+    const y = window.scrollY;
+    const delta = y - lastY;
+    if (!compact.matches || y <= header.offsetHeight || header.contains(document.activeElement)) {
+      show();
+      lastY = y;
+      return;
+    }
+    if (Math.abs(delta) < THRESHOLD) return;
+    header.classList.toggle("is-hidden", delta > 0);
+    lastY = y;
+  };
+
+  window.addEventListener(
+    "scroll",
+    () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(sync);
+    },
+    { passive: true },
+  );
+  header.addEventListener("focusin", show);
+  compact.addEventListener("change", show);
+}
+
 export function initNav() {
   const nav = document.querySelector("[data-site-nav]");
   const header = document.querySelector("[data-site-header]");
   if (nav) initIndicator(nav);
-  if (header) initHeaderDivider(header);
+  if (header) {
+    initHeaderDivider(header);
+    initHeaderAutoHide(header);
+  }
 }

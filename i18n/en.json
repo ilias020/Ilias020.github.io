@@ -95,7 +95,7 @@
     "pbn": {
       "cardTitle": "PBN Inventory",
       "title": "PBN Inventory Management",
-      "subtitle": "Graduation internship · mobile",
+      "subtitle": "Report and track inventory",
       "kicker": "Graduation internship · mobile",
       "text": "Mobile app that lets employees report stock per location, with a QR scanner, product database, status overview and admin panel. Built from scratch by a team of two.",
       "alt": {
@@ -114,7 +114,7 @@
       "role": "Ten-week graduation internship. Built from scratch together with one other developer: designed in Figma first, then frontend and backend. The handover is documented, so a successor can pick it up."
     },
     "avennex": {
-      "subtitle": "Cloud · in development",
+      "subtitle": "Early warning for battery fire risk",
       "kicker": "Team project · in development",
       "text": "Cloud platform on Azure that processes battery sensor data to detect fire risk early. As cloud engineer, I manage the infrastructure as code with Terraform.",
       "alt": {
