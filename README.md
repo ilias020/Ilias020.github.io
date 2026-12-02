@@ -12,7 +12,7 @@
 
 Mijn portfoliosite voor werkgevers en recruiters: uitgelicht werk, wie ik ben buiten werk, mijn reizen op een kaart en contact. Live op [ilias020.github.io](https://ilias020.github.io/), in het Nederlands en het Engels.
 
-Gebouwd met HTML, CSS en JavaScript, zonder framework en zonder build-stap. De fonts staan in de repo zelf, zodat de site geen externe fontdiensten nodig heeft.
+Gebouwd met HTML, CSS en JavaScript, zonder framework en zonder build-stap. De site zelf laadt geen externe fonts, alleen de kaart van Google laadt Roboto.
 
 ## Opbouw
 
@@ -28,11 +28,11 @@ Gebouwd met HTML, CSS en JavaScript, zonder framework en zonder build-stap. De f
 | `tests/` | Unittests (`unit/`), end-to-end-tests (`e2e/`) en de monkey-test (`monkey/`) |
 | `.github/workflows/` | Controles, uitrol en Lighthouse |
 
-De site zelf heeft geen dependencies. `package.json` bevat alleen ontwikkeltools voor linting en tests; die komen niet op de live site.
+De site zelf heeft geen dependencies. `package.json` bevat alleen ontwikkeltools voor controles, linting en tests, die komen niet op de live site.
 
 ## Lokaal bekijken
 
-Open de map in VS Code en start de extensie Live Server via **Go Live**. Een server is nodig omdat de site JavaScript-modules en JSON laadt, en dat werkt niet als je `index.html` gewoon opent.
+Open de map in VS Code en start de extensie Live Server via **Go Live**. Een server is nodig omdat de site JavaScript-modules en JSON laadt, en dat werkt niet als je `index.html` gewoon opent. De Content-Security-Policy blokkeert het script waarmee Live Server de pagina vanzelf herlaadt, dus ververs zelf met F5.
 
 Zonder Maps-configuratie toont de reissectie een lijst met landen in plaats van de kaart. Dat gebeurt ook als Google de sleutel weigert, het script geblokkeerd wordt of de kaart na 10 seconden nog niet geladen is. De rest van de site werkt gewoon.
 
@@ -49,12 +49,13 @@ Daarna:
 
 | Opdracht | Wat het doet |
 | --- | --- |
+| `npm run check` | html-validate voor de HTML en check-i18n voor de vertalingen, paden en de hash in de Content-Security-Policy |
 | `npm run lint` | ESLint voor `js/`, `scripts/` en `tests/`, en Stylelint voor `css/` |
 | `npm test` | Unittests met Vitest en property-based tests met fast-check voor de pure functies in `js/format.js` en `js/map-camera.js` |
 | `npm run e2e` | End-to-end-tests met Playwright in Chromium, op desktop en mobiel: taal wisselen, projecten, de modal, de cv-link, de kopieerknop en de landenlijst |
 | `npm run monkey` | Een minuut willekeurige interactie met gremlins.js. De test faalt bij een fout in de console |
 
-Playwright start zelf een lokale server. De tests gebruiken een nepconfiguratie voor Maps en blokkeren al het verkeer naar buiten, dus er is geen sleutel nodig. De monkey-test gebruikt een vaste seed; een fout herhaal je met `MONKEY_SEED=<seed> npm run monkey` (in PowerShell: `$env:MONKEY_SEED=<seed>; npm run monkey`).
+Playwright start zelf een lokale server. De tests gebruiken een nepconfiguratie voor Maps en blokkeren al het verkeer naar buiten, dus er is geen sleutel nodig. De monkey-test gebruikt een vaste seed, een fout herhaal je met `MONKEY_SEED=<seed> npm run monkey` (in PowerShell: `$env:MONKEY_SEED=<seed>; npm run monkey`).
 
 ## Google Maps-sleutel
 
@@ -70,7 +71,7 @@ De sleutel werkt alleen op dit domein en alleen voor de Maps JavaScript API.
 Bij een push naar `main` draaien eerst de controles, en alleen als die slagen gaat de site live:
 
 - **html-validate** controleert `index.html` en `404.html`.
-- **check-i18n** controleert of `nl.json` en `en.json` dezelfde sleutels hebben, of de HTML overeenkomt met de Nederlandse teksten, of de assetpaden bestaan en of er nergens op de site een lang gedachtestreepje staat.
+- **check-i18n** controleert of `nl.json` en `en.json` dezelfde sleutels hebben, of de HTML overeenkomt met de Nederlandse teksten, of de assetpaden bestaan, of de hash in de Content-Security-Policy bij het inline script past en of er nergens op de site een lang gedachtestreepje staat.
 - **lychee** controleert interne links, ankers en assets. Externe links worden ook gecontroleerd, maar geven alleen een waarschuwing.
 - **Lint**, **unittests** en **end-to-end-tests** draaien als aparte jobs. Bij een fout in de end-to-end-tests wordt het Playwright-rapport bewaard.
 - De **monkey-test** geeft bij een fout alleen een waarschuwing en houdt de uitrol niet tegen.

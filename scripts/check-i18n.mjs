@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 
 const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), "utf8");
@@ -50,6 +51,22 @@ for (const lang of languages) {
     if (typeof value === "string" && value.startsWith("assets/") && !existsSync(new URL(`../${value}`, import.meta.url))) {
       errors.push(`${lang}.json "${key}" verwijst naar ${value}, maar dat bestand bestaat niet`);
     }
+  }
+}
+
+// De browser rekent de hash met Unix-regeleinden, ook als het bestand Windows-regeleinden gebruikt.
+const inlineScripts = [...html.matchAll(/<script(?![^>]*\ssrc=)[^>]*>([\s\S]*?)<\/script>/g)].map(([, code]) => code.replaceAll("\r\n", "\n"));
+const scriptHashes = inlineScripts.map((code) => `'sha256-${createHash("sha256").update(code).digest("base64")}'`);
+const csp = html.match(/http-equiv="Content-Security-Policy" content="([^"]+)"/)?.[1];
+if (!csp) {
+  errors.push("index.html heeft geen Content-Security-Policy");
+} else {
+  const allowedHashes = csp.match(/'sha256-[^']+'/g) ?? [];
+  for (const hash of scriptHashes) {
+    if (!allowedHashes.includes(hash)) errors.push(`index.html: de Content-Security-Policy mist ${hash} voor een inline script`);
+  }
+  for (const hash of allowedHashes) {
+    if (!scriptHashes.includes(hash)) errors.push(`index.html: ${hash} in de Content-Security-Policy hoort bij geen enkel inline script`);
   }
 }
 

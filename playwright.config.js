@@ -18,6 +18,7 @@ export default defineConfig({
   projects: [
     { name: "desktop", testDir: "tests/e2e", use: { ...devices["Desktop Chrome"] } },
     { name: "mobiel", testDir: "tests/e2e", use: { ...devices["Pixel 7"] } },
-    { name: "monkey", testDir: "tests/monkey", timeout: 180_000, use: { ...devices["Desktop Chrome"] } },
+    // De CSP blokkeert het injecteren van gremlins.js, dus alleen deze test slaat hem over.
+    { name: "monkey", testDir: "tests/monkey", timeout: 180_000, use: { ...devices["Desktop Chrome"], bypassCSP: true } },
   ],
 });
