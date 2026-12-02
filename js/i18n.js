@@ -6,6 +6,9 @@ const DEFAULT_LANG = "nl";
 
 const dictionaries = new Map();
 let currentLang = DEFAULT_LANG;
+// De taal van het laatste verzoek. Die kan nog laden terwijl currentLang nog de oude taal is.
+let requestedLang = DEFAULT_LANG;
+let lastRequest = 0;
 let currentDict = null;
 let markReady;
 
@@ -27,6 +30,21 @@ const storeLang = (lang) => {
   } catch {
     // Opslaan mag mislukken, bijvoorbeeld in een privévenster; de taal geldt dan alleen voor deze pagina.
   }
+};
+
+const readUrlLang = () => new URLSearchParams(window.location.search).get("lang");
+
+// Na een eigen keuze mag ?lang= niet meer gelden, anders springt de taal na verversen terug.
+const clearUrlLang = () => {
+  const url = new URL(window.location.href);
+  if (!url.searchParams.has("lang")) return;
+  url.searchParams.delete("lang");
+  window.history.replaceState(window.history.state, "", url);
+};
+
+const remember = (lang) => {
+  storeLang(lang);
+  clearUrlLang();
 };
 
 const load = (lang) => {
@@ -82,33 +100,45 @@ export const t = (key, params) => (currentDict ? translate(currentDict, key, par
 
 export async function setLang(lang, { persist = true } = {}) {
   if (!SUPPORTED.includes(lang)) lang = DEFAULT_LANG;
+  // Bij een trage verbinding kan een eerder verzoek later binnenkomen. Alleen het laatste telt.
+  const request = ++lastRequest;
+  const isLatest = () => request === lastRequest;
+  requestedLang = lang;
   try {
     const dict = await load(lang);
+    if (!isLatest()) return;
     apply(dict);
     currentLang = lang;
     currentDict = dict;
     document.documentElement.lang = lang;
     syncSwitch(lang);
-    if (persist) storeLang(lang);
+    if (persist) remember(lang);
     document.dispatchEvent(new CustomEvent("languagechange", { detail: { lang } }));
   } catch (error) {
     console.error(error);
-    syncSwitch(currentLang);
+    if (isLatest()) {
+      requestedLang = currentLang;
+      syncSwitch(currentLang);
+    }
   } finally {
-    document.documentElement.classList.remove("i18n-pending");
-    markReady();
+    if (isLatest()) {
+      document.documentElement.classList.remove("i18n-pending");
+      markReady();
+    }
   }
 }
 
 export async function initI18n() {
   const group = document.querySelector("[data-lang-switch]");
   group?.addEventListener("click", (event) => {
-    const button = event.target.closest("[data-lang]");
-    if (button && button.dataset.lang !== currentLang) setLang(button.dataset.lang);
+    const lang = event.target.closest("[data-lang]")?.dataset.lang;
+    if (!lang) return;
+    if (lang === requestedLang) remember(lang);
+    else setLang(lang);
   });
 
-  const stored = readStoredLang();
-  const initial = SUPPORTED.includes(stored) ? stored : DEFAULT_LANG;
+  // Een gedeelde link met ?lang=en gaat voor de opgeslagen keuze, maar verandert die niet.
+  const initial = [readUrlLang(), readStoredLang()].find((lang) => SUPPORTED.includes(lang)) ?? DEFAULT_LANG;
   if (initial === DEFAULT_LANG) {
     document.documentElement.classList.remove("i18n-pending");
     syncSwitch(DEFAULT_LANG);

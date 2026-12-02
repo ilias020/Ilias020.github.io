@@ -2,7 +2,7 @@
 <html lang="nl">
   <head>
     <meta charset="utf-8">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-9QT4oV3q0tykQ+ld4RvV1NmnNHsCY6+awY/IfMplupA=' 'wasm-unsafe-eval' https://maps.googleapis.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://*.googleapis.com https://*.gstatic.com https://*.google.com; connect-src 'self' https://*.googleapis.com https://*.gstatic.com https://*.google.com; worker-src blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Ffwz+rdCqBGQqEhkuYuaKprn6rqFYs0SLsd6R6yzhLE=' 'wasm-unsafe-eval' https://maps.googleapis.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://*.googleapis.com https://*.gstatic.com https://*.google.com; connect-src 'self' https://*.googleapis.com https://*.gstatic.com https://*.google.com; worker-src blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
     <meta name="referrer" content="strict-origin-when-cross-origin">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title data-i18n="meta.title">Ilias Merbout · Full-stack developer</title>
@@ -28,19 +28,34 @@
     <meta name="twitter:card" content="summary_large_image">
     <script>
       try {
-        if (localStorage.getItem("lang") === "en") {
+        var lang = new URLSearchParams(location.search).get("lang");
+        if (lang !== "nl" && lang !== "en") lang = localStorage.getItem("lang");
+        if (lang === "en") {
           document.documentElement.lang = "en";
           document.documentElement.classList.add("i18n-pending");
         }
       } catch (error) {}
     </script>
     <link rel="preload" href="assets/fonts/fraunces-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="assets/fonts/fraunces-latin-opsz-italic.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="assets/fonts/hanken-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="css/tokens.css">
     <link rel="stylesheet" href="css/base.css">
     <link rel="stylesheet" href="css/components.css">
     <link rel="stylesheet" href="css/sections.css">
     <link rel="stylesheet" href="css/motion.css">
+    <link rel="modulepreload" href="js/carousel.js">
+    <link rel="modulepreload" href="js/contact.js">
+    <link rel="modulepreload" href="js/format.js">
+    <link rel="modulepreload" href="js/i18n.js">
+    <link rel="modulepreload" href="js/map-camera.js">
+    <link rel="modulepreload" href="js/nav.js">
+    <link rel="modulepreload" href="js/projects.js">
+    <link rel="modulepreload" href="js/reveal.js">
+    <link rel="modulepreload" href="js/travel.js">
+    <link rel="modulepreload" href="js/travel-data.js">
+    <link rel="modulepreload" href="js/travel-map.js">
+    <link rel="modulepreload" href="js/travel-places.js">
     <script type="module" src="js/main.js"></script>
   </head>
   <body>
@@ -212,8 +227,8 @@
                   <li class="chip" style="--brand: #06B6D4"><svg class="chip__logo" aria-hidden="true"><use href="assets/icons/tech.svg#tailwindcss"/></svg>Tailwind CSS</li>
                   <li class="chip" style="--brand: #6172FF"><svg class="chip__logo" aria-hidden="true"><use href="assets/icons/tech.svg#docker"/></svg>Docker</li>
                   <li class="chip" style="--brand: #4169E1"><svg class="chip__logo" aria-hidden="true"><use href="assets/icons/tech.svg#postgresql"/></svg>PostgreSQL</li>
-                  <li class="chip"><svg class="chip__logo" aria-hidden="true"><use href="assets/icons/tech.svg#lijn-vector"/></svg>pgvector</li>
-                  <li class="chip"><svg class="chip__logo" aria-hidden="true"><use href="assets/icons/tech.svg#lijn-migratie"/></svg>Alembic</li>
+                  <li class="chip"><svg class="chip__logo" aria-hidden="true"><use href="assets/icons/tech.svg#line-vector"/></svg>pgvector</li>
+                  <li class="chip"><svg class="chip__logo" aria-hidden="true"><use href="assets/icons/tech.svg#line-migration"/></svg>Alembic</li>
                   <li class="chip" style="--brand: #D97757"><svg class="chip__logo" aria-hidden="true"><use href="assets/icons/tech.svg#claude"/></svg>Claude API</li>
                 </ul>
                 <div class="project-panel__actions">
@@ -241,10 +256,10 @@
                   <li class="chip" style="--brand: #61DAFB"><svg class="chip__logo" aria-hidden="true"><use href="assets/icons/tech.svg#react"/></svg>React</li>
                   <li class="chip" style="--brand: #9135FF"><svg class="chip__logo" aria-hidden="true"><use href="assets/icons/tech.svg#vite"/></svg>Vite</li>
                   <li class="chip" style="--brand: #003B57"><svg class="chip__logo" aria-hidden="true"><use href="assets/icons/tech.svg#sqlite"/></svg>SQLite</li>
-                  <li class="chip"><svg class="chip__logo" aria-hidden="true"><use href="assets/icons/tech.svg#lijn-database"/></svg>ChromaDB</li>
-                  <li class="chip"><svg class="chip__logo" aria-hidden="true"><use href="assets/icons/tech.svg#lijn-scan"/></svg>Tesseract</li>
+                  <li class="chip"><svg class="chip__logo" aria-hidden="true"><use href="assets/icons/tech.svg#line-database"/></svg>ChromaDB</li>
+                  <li class="chip"><svg class="chip__logo" aria-hidden="true"><use href="assets/icons/tech.svg#line-scan"/></svg>Tesseract</li>
                   <li class="chip" style="--brand: #000000"><svg class="chip__logo" aria-hidden="true"><use href="assets/icons/tech.svg#ollama"/></svg>Ollama</li>
-                  <li class="chip"><svg class="chip__logo" aria-hidden="true"><use href="assets/icons/tech.svg#lijn-chat"/></svg>Gemma 3</li>
+                  <li class="chip"><svg class="chip__logo" aria-hidden="true"><use href="assets/icons/tech.svg#line-chat"/></svg>Gemma 3</li>
                 </ul>
                 <div class="project-panel__actions">
                   <p class="project-panel__status" data-i18n="work.private">Privérepository</p>
@@ -292,11 +307,11 @@
                 <p class="project-panel__text" data-i18n="projects.avennex.text">Cloudplatform op Azure dat sensordata van batterijen verwerkt om brandrisico vroeg te signaleren. Als cloud engineer beheer ik de infrastructuur als code met Terraform.</p>
                 <ul class="stack" role="list" aria-label="Gebruikte technieken" data-i18n-attr="aria-label:a11y.stack">
                   <li class="chip" style="--brand: #3776AB"><svg class="chip__logo" aria-hidden="true"><use href="assets/icons/tech.svg#python"/></svg>Python</li>
-                  <li class="chip"><svg class="chip__logo" aria-hidden="true"><use href="assets/icons/tech.svg#lijn-chip"/></svg>Azure IoT Hub</li>
-                  <li class="chip"><svg class="chip__logo" aria-hidden="true"><use href="assets/icons/tech.svg#lijn-functie"/></svg>Azure Functions</li>
-                  <li class="chip"><svg class="chip__logo" aria-hidden="true"><use href="assets/icons/tech.svg#lijn-sleutel"/></svg>Key Vault</li>
+                  <li class="chip"><svg class="chip__logo" aria-hidden="true"><use href="assets/icons/tech.svg#line-chip"/></svg>Azure IoT Hub</li>
+                  <li class="chip"><svg class="chip__logo" aria-hidden="true"><use href="assets/icons/tech.svg#line-function"/></svg>Azure Functions</li>
+                  <li class="chip"><svg class="chip__logo" aria-hidden="true"><use href="assets/icons/tech.svg#line-key"/></svg>Key Vault</li>
                   <li class="chip" style="--brand: #844FBA"><svg class="chip__logo" aria-hidden="true"><use href="assets/icons/tech.svg#terraform"/></svg>Terraform</li>
-                  <li class="chip"><svg class="chip__logo" aria-hidden="true"><use href="assets/icons/tech.svg#lijn-pijplijn"/></svg>CI/CD</li>
+                  <li class="chip"><svg class="chip__logo" aria-hidden="true"><use href="assets/icons/tech.svg#line-pipeline"/></svg>CI/CD</li>
                   <li class="chip" style="--brand: #4169E1"><svg class="chip__logo" aria-hidden="true"><use href="assets/icons/tech.svg#postgresql"/></svg>PostgreSQL</li>
                 </ul>
                 <div class="project-panel__actions">
@@ -343,10 +358,10 @@
             <div class="skills__group" data-reveal>
               <h3 class="skills__title" data-i18n="skills.groups.cloud">Cloud</h3>
               <ul class="skills__list" role="list">
-                <li class="skill skill--generic"><svg class="skill__logo" aria-hidden="true"><use href="assets/icons/tech.svg#lijn-wolk"/></svg><span class="skill__name">Microsoft Azure</span><span class="skill__note">IoT Hub, Functions, Key Vault</span></li>
+                <li class="skill skill--generic"><svg class="skill__logo" aria-hidden="true"><use href="assets/icons/tech.svg#line-cloud"/></svg><span class="skill__name">Microsoft Azure</span><span class="skill__note">IoT Hub, Functions, Key Vault</span></li>
                 <li class="skill" style="--brand: #6172FF"><svg class="skill__logo" aria-hidden="true"><use href="assets/icons/tech.svg#docker"/></svg><span class="skill__name">Docker</span></li>
                 <li class="skill" style="--brand: #844FBA"><svg class="skill__logo" aria-hidden="true"><use href="assets/icons/tech.svg#terraform"/></svg><span class="skill__name">Terraform</span></li>
-                <li class="skill skill--generic"><svg class="skill__logo" aria-hidden="true"><use href="assets/icons/tech.svg#lijn-pijplijn"/></svg><span class="skill__name" data-i18n="skills.items.cicd">CI/CD (GitHub en GitLab)</span></li>
+                <li class="skill skill--generic"><svg class="skill__logo" aria-hidden="true"><use href="assets/icons/tech.svg#line-pipeline"/></svg><span class="skill__name" data-i18n="skills.items.cicd">CI/CD (GitHub en GitLab)</span></li>
                 <li class="skill" style="--brand: #F03C2E"><svg class="skill__logo" aria-hidden="true"><use href="assets/icons/tech.svg#git"/></svg><span class="skill__name">Git</span></li>
               </ul>
             </div>
@@ -356,17 +371,17 @@
                 <li class="skill" style="--brand: #4169E1"><svg class="skill__logo" aria-hidden="true"><use href="assets/icons/tech.svg#postgresql"/></svg><span class="skill__name">PostgreSQL</span></li>
                 <li class="skill" style="--brand: #4479A1"><svg class="skill__logo" aria-hidden="true"><use href="assets/icons/tech.svg#mysql"/></svg><span class="skill__name">MySQL</span></li>
                 <li class="skill" style="--brand: #003B57"><svg class="skill__logo" aria-hidden="true"><use href="assets/icons/tech.svg#sqlite"/></svg><span class="skill__name">SQLite</span></li>
-                <li class="skill skill--generic"><svg class="skill__logo" aria-hidden="true"><use href="assets/icons/tech.svg#lijn-database"/></svg><span class="skill__name">ChromaDB</span></li>
+                <li class="skill skill--generic"><svg class="skill__logo" aria-hidden="true"><use href="assets/icons/tech.svg#line-database"/></svg><span class="skill__name">ChromaDB</span></li>
               </ul>
             </div>
             <div class="skills__group" data-reveal>
               <h3 class="skills__title" data-i18n="skills.groups.ai">AI</h3>
               <ul class="skills__list" role="list">
-                <li class="skill skill--generic"><svg class="skill__logo" aria-hidden="true"><use href="assets/icons/tech.svg#lijn-chat"/></svg><span class="skill__name" data-i18n="skills.items.llms">LLM's</span><span class="skill__note" data-i18n="skills.items.llmsNote">OpenAI, Anthropic, Google Gemini en Gemma 3 (via Ollama)</span></li>
-                <li class="skill skill--generic"><svg class="skill__logo" aria-hidden="true"><use href="assets/icons/tech.svg#lijn-code"/></svg><span class="skill__name">AI-assisted development</span><span class="skill__note" data-i18n="skills.items.assistedNote">GitHub Copilot, Claude Code en ChatGPT</span></li>
+                <li class="skill skill--generic"><svg class="skill__logo" aria-hidden="true"><use href="assets/icons/tech.svg#line-chat"/></svg><span class="skill__name" data-i18n="skills.items.llms">LLM's</span><span class="skill__note" data-i18n="skills.items.llmsNote">OpenAI, Anthropic, Google Gemini en Gemma 3 (via Ollama)</span></li>
+                <li class="skill skill--generic"><svg class="skill__logo" aria-hidden="true"><use href="assets/icons/tech.svg#line-code"/></svg><span class="skill__name">AI-assisted development</span><span class="skill__note" data-i18n="skills.items.assistedNote">GitHub Copilot, Claude Code en ChatGPT</span></li>
                 <li class="skill" style="--brand: #000000"><svg class="skill__logo" aria-hidden="true"><use href="assets/icons/tech.svg#ollama"/></svg><span class="skill__name">Ollama</span></li>
-                <li class="skill skill--generic"><svg class="skill__logo" aria-hidden="true"><use href="assets/icons/tech.svg#lijn-scan"/></svg><span class="skill__name">Tesseract (OCR)</span></li>
-                <li class="skill skill--generic"><svg class="skill__logo" aria-hidden="true"><use href="assets/icons/tech.svg#lijn-document-zoeken"/></svg><span class="skill__name" data-i18n="skills.items.rag">RAG-pipelines</span></li>
+                <li class="skill skill--generic"><svg class="skill__logo" aria-hidden="true"><use href="assets/icons/tech.svg#line-scan"/></svg><span class="skill__name">Tesseract (OCR)</span></li>
+                <li class="skill skill--generic"><svg class="skill__logo" aria-hidden="true"><use href="assets/icons/tech.svg#line-document-search"/></svg><span class="skill__name" data-i18n="skills.items.rag">RAG-pipelines</span></li>
               </ul>
             </div>
             <div class="skills__group" data-reveal>
@@ -375,7 +390,7 @@
                 <li class="skill" style="--brand: #0A9EDC"><svg class="skill__logo" aria-hidden="true"><use href="assets/icons/tech.svg#pytest"/></svg><span class="skill__name">Pytest</span></li>
                 <li class="skill" style="--brand: #00FF74"><svg class="skill__logo" aria-hidden="true"><use href="assets/icons/tech.svg#vitest"/></svg><span class="skill__name">Vitest</span></li>
                 <li class="skill" style="--brand: #C21325"><svg class="skill__logo" aria-hidden="true"><use href="assets/icons/tech.svg#jest"/></svg><span class="skill__name">Jest</span></li>
-                <li class="skill skill--generic"><svg class="skill__logo" aria-hidden="true"><use href="assets/icons/tech.svg#lijn-test"/></svg><span class="skill__name">Playwright</span></li>
+                <li class="skill skill--generic"><svg class="skill__logo" aria-hidden="true"><use href="assets/icons/tech.svg#line-test"/></svg><span class="skill__name">Playwright</span></li>
                 <li class="skill" style="--brand: #4B32C3"><svg class="skill__logo" aria-hidden="true"><use href="assets/icons/tech.svg#eslint"/></svg><span class="skill__name">ESLint</span></li>
               </ul>
             </div>
@@ -492,8 +507,8 @@
           <li class="chip" style="--brand: #06B6D4"><svg class="chip__logo" aria-hidden="true"><use href="assets/icons/tech.svg#tailwindcss"/></svg>Tailwind CSS</li>
           <li class="chip" style="--brand: #6172FF"><svg class="chip__logo" aria-hidden="true"><use href="assets/icons/tech.svg#docker"/></svg>Docker</li>
           <li class="chip" style="--brand: #4169E1"><svg class="chip__logo" aria-hidden="true"><use href="assets/icons/tech.svg#postgresql"/></svg>PostgreSQL</li>
-          <li class="chip"><svg class="chip__logo" aria-hidden="true"><use href="assets/icons/tech.svg#lijn-vector"/></svg>pgvector</li>
-          <li class="chip"><svg class="chip__logo" aria-hidden="true"><use href="assets/icons/tech.svg#lijn-migratie"/></svg>Alembic</li>
+          <li class="chip"><svg class="chip__logo" aria-hidden="true"><use href="assets/icons/tech.svg#line-vector"/></svg>pgvector</li>
+          <li class="chip"><svg class="chip__logo" aria-hidden="true"><use href="assets/icons/tech.svg#line-migration"/></svg>Alembic</li>
           <li class="chip" style="--brand: #D97757"><svg class="chip__logo" aria-hidden="true"><use href="assets/icons/tech.svg#claude"/></svg>Claude API</li>
         </ul>
         <figure class="shot">
@@ -539,10 +554,10 @@
           <li class="chip" style="--brand: #61DAFB"><svg class="chip__logo" aria-hidden="true"><use href="assets/icons/tech.svg#react"/></svg>React</li>
           <li class="chip" style="--brand: #9135FF"><svg class="chip__logo" aria-hidden="true"><use href="assets/icons/tech.svg#vite"/></svg>Vite</li>
           <li class="chip" style="--brand: #003B57"><svg class="chip__logo" aria-hidden="true"><use href="assets/icons/tech.svg#sqlite"/></svg>SQLite</li>
-          <li class="chip"><svg class="chip__logo" aria-hidden="true"><use href="assets/icons/tech.svg#lijn-database"/></svg>ChromaDB</li>
-          <li class="chip"><svg class="chip__logo" aria-hidden="true"><use href="assets/icons/tech.svg#lijn-scan"/></svg>Tesseract</li>
+          <li class="chip"><svg class="chip__logo" aria-hidden="true"><use href="assets/icons/tech.svg#line-database"/></svg>ChromaDB</li>
+          <li class="chip"><svg class="chip__logo" aria-hidden="true"><use href="assets/icons/tech.svg#line-scan"/></svg>Tesseract</li>
           <li class="chip" style="--brand: #000000"><svg class="chip__logo" aria-hidden="true"><use href="assets/icons/tech.svg#ollama"/></svg>Ollama</li>
-          <li class="chip"><svg class="chip__logo" aria-hidden="true"><use href="assets/icons/tech.svg#lijn-chat"/></svg>Gemma 3</li>
+          <li class="chip"><svg class="chip__logo" aria-hidden="true"><use href="assets/icons/tech.svg#line-chat"/></svg>Gemma 3</li>
         </ul>
         <figure class="shot">
           <img src="assets/projecten/pipeline-summary.webp" alt="Samenvatting van een liftinspectierapport met de acht stappen van de pipeline" width="1901" height="910" loading="lazy" decoding="async" data-i18n-attr="alt:projects.pipeline.alt.summary">
@@ -631,11 +646,11 @@
       <div class="modal__inner">
         <ul class="stack" role="list" aria-label="Gebruikte technieken" data-i18n-attr="aria-label:a11y.stack">
           <li class="chip" style="--brand: #3776AB"><svg class="chip__logo" aria-hidden="true"><use href="assets/icons/tech.svg#python"/></svg>Python</li>
-          <li class="chip"><svg class="chip__logo" aria-hidden="true"><use href="assets/icons/tech.svg#lijn-chip"/></svg>Azure IoT Hub</li>
-          <li class="chip"><svg class="chip__logo" aria-hidden="true"><use href="assets/icons/tech.svg#lijn-functie"/></svg>Azure Functions</li>
-          <li class="chip"><svg class="chip__logo" aria-hidden="true"><use href="assets/icons/tech.svg#lijn-sleutel"/></svg>Key Vault</li>
+          <li class="chip"><svg class="chip__logo" aria-hidden="true"><use href="assets/icons/tech.svg#line-chip"/></svg>Azure IoT Hub</li>
+          <li class="chip"><svg class="chip__logo" aria-hidden="true"><use href="assets/icons/tech.svg#line-function"/></svg>Azure Functions</li>
+          <li class="chip"><svg class="chip__logo" aria-hidden="true"><use href="assets/icons/tech.svg#line-key"/></svg>Key Vault</li>
           <li class="chip" style="--brand: #844FBA"><svg class="chip__logo" aria-hidden="true"><use href="assets/icons/tech.svg#terraform"/></svg>Terraform</li>
-          <li class="chip"><svg class="chip__logo" aria-hidden="true"><use href="assets/icons/tech.svg#lijn-pijplijn"/></svg>CI/CD</li>
+          <li class="chip"><svg class="chip__logo" aria-hidden="true"><use href="assets/icons/tech.svg#line-pipeline"/></svg>CI/CD</li>
           <li class="chip" style="--brand: #4169E1"><svg class="chip__logo" aria-hidden="true"><use href="assets/icons/tech.svg#postgresql"/></svg>PostgreSQL</li>
         </ul>
         <figure class="shot">

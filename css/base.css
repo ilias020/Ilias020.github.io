@@ -38,12 +38,24 @@
   font-display: swap;
 }
 
+/* De vervangfonts zijn even breed als de echte fonts, zodat koppen bij het laden niet verspringen.
+   Fraunces wordt smaller naarmate de tekst groter is; deze maat zit tussen kleine koppen en de hero in. */
 @font-face {
   font-family: "Fraunces Fallback";
   src: local("Georgia");
-  size-adjust: 115.2%;
-  ascent-override: 84.9%;
-  descent-override: 22.1%;
+  size-adjust: 100%;
+  ascent-override: 97.8%;
+  descent-override: 25.5%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Fraunces Fallback";
+  src: local("Georgia Italic"), local("Georgia-Italic");
+  font-style: italic;
+  size-adjust: 93%;
+  ascent-override: 105.2%;
+  descent-override: 27.4%;
   line-gap-override: 0%;
 }
 

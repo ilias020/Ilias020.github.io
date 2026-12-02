@@ -94,36 +94,24 @@ function initIndicator(nav) {
   }
 }
 
-function initHeaderDivider(header) {
-  if (CSS.supports("animation-timeline: scroll()")) return;
-  let ticking = false;
-  const sync = () => {
-    header.classList.toggle("is-scrolled", window.scrollY > 8);
-    ticking = false;
-  };
-  window.addEventListener(
-    "scroll",
-    () => {
-      if (ticking) return;
-      ticking = true;
-      requestAnimationFrame(sync);
-    },
-    { passive: true },
-  );
-  sync();
+// Toont een lijn onder de header zodra je scrolt. De meeste browsers doen dat met alleen CSS.
+function createDivider(header) {
+  if (CSS.supports("animation-timeline: scroll()")) return () => {};
+  return () => header.classList.toggle("is-scrolled", window.scrollY > 8);
 }
 
 // Op smalle schermen neemt de header twee rijen in. Hij schuift weg bij naar beneden scrollen en
 // komt terug zodra je omhoog scrolt, bovenaan de pagina of als er iets in de header focus krijgt.
-function initHeaderAutoHide(header) {
+function createAutoHide(header) {
   const compact = window.matchMedia("(max-width: 64rem)");
   const THRESHOLD = 6;
   let lastY = window.scrollY;
-  let ticking = false;
 
   const show = () => header.classList.remove("is-hidden");
-  const sync = () => {
-    ticking = false;
+  header.addEventListener("focusin", show);
+  compact.addEventListener("change", show);
+
+  return () => {
     const y = window.scrollY;
     const delta = y - lastY;
     if (!compact.matches || y <= header.offsetHeight || header.contains(document.activeElement)) {
@@ -135,26 +123,31 @@ function initHeaderAutoHide(header) {
     header.classList.toggle("is-hidden", delta > 0);
     lastY = y;
   };
+}
 
+function initHeader(header) {
+  const syncDivider = createDivider(header);
+  const syncAutoHide = createAutoHide(header);
+  let ticking = false;
   window.addEventListener(
     "scroll",
     () => {
       if (ticking) return;
       ticking = true;
-      requestAnimationFrame(sync);
+      requestAnimationFrame(() => {
+        ticking = false;
+        syncDivider();
+        syncAutoHide();
+      });
     },
     { passive: true },
   );
-  header.addEventListener("focusin", show);
-  compact.addEventListener("change", show);
+  syncDivider();
 }
 
 export function initNav() {
   const nav = document.querySelector("[data-site-nav]");
   const header = document.querySelector("[data-site-header]");
   if (nav) initIndicator(nav);
-  if (header) {
-    initHeaderDivider(header);
-    initHeaderAutoHide(header);
-  }
+  if (header) initHeader(header);
 }

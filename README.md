@@ -10,7 +10,7 @@
 <img src="https://img.shields.io/badge/GitHub_Actions-2088FF?logo=githubactions&logoColor=white" alt="GitHub Actions">
 </p>
 
-Mijn portfoliosite voor werkgevers en recruiters: uitgelicht werk, wie ik ben buiten werk, mijn reizen op een kaart en contact. Live op [ilias020.github.io](https://ilias020.github.io/), in het Nederlands en het Engels.
+Mijn portfoliosite voor werkgevers en recruiters: uitgelicht werk, wie ik ben buiten werk, mijn reizen op een kaart en contact. Live op [ilias020.github.io](https://ilias020.github.io/), in het Nederlands en het Engels. Met [`?lang=en`](https://ilias020.github.io/?lang=en) deel je meteen de Engelse versie.
 
 Gebouwd met HTML, CSS en JavaScript, zonder framework en zonder build-stap. De site zelf laadt geen externe fonts, alleen de kaart van Google laadt Roboto.
 
@@ -21,7 +21,7 @@ Gebouwd met HTML, CSS en JavaScript, zonder framework en zonder build-stap. De s
 | `index.html` | De hele site op één pagina |
 | `404.html` | Foutpagina voor adressen die niet bestaan |
 | `css/` | Tokens (kleuren, typografie, ruimte), basisstijl, componenten, secties en animaties |
-| `js/` | Taalschakelaar, navigatie, projectkaarten, reveal-animaties, de reiskaart en de knop om het e-mailadres te kopiëren |
+| `js/` | Taalschakelaar, navigatie, projectkaarten, reveal-animaties, de reizen (kaart, fotocarrousel en landenlijst) en de knop om het e-mailadres te kopiëren |
 | `i18n/` | Alle teksten in `nl.json` en `en.json` |
 | `assets/` | Fonts, foto's, projectbeelden, logo's van technieken, cv's en de deelafbeelding |
 | `scripts/` | Controles voor de vertalingen en de samenvatting van Lighthouse |

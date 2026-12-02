@@ -16,6 +16,59 @@ test.describe("taal", () => {
     await expect(page.locator('[data-lang="en"]')).toHaveAttribute("aria-pressed", "true");
     await expect(page.locator("#hero-title")).not.toContainText("Ik bouw software");
   });
+
+  test("gebruikt alleen de laatste keuze bij snel wisselen op een trage verbinding", async ({ page }) => {
+    let release;
+    const held = new Promise((resolve) => {
+      release = resolve;
+    });
+    await page.route("**/i18n/en.json", async (route) => {
+      await held;
+      await route.continue();
+    });
+    await page.goto("/");
+    const english = page.waitForResponse("**/i18n/en.json");
+    await page.locator('[data-lang="en"]').click();
+    await page.locator('[data-lang="nl"]').click();
+    await expect(page.locator("html")).toHaveAttribute("lang", "nl");
+
+    release();
+    await (await english).finished();
+    await page.evaluate(() => new Promise((resolve) => setTimeout(resolve, 100)));
+    await expect(page.locator("html")).toHaveAttribute("lang", "nl");
+    await expect(page.locator("#hero-title")).toContainText("Ik bouw software");
+    expect(await page.evaluate(() => localStorage.getItem("lang"))).toBe("nl");
+  });
+
+  test("opent in het Engels met ?lang=en zonder de opgeslagen keuze te veranderen", async ({ page }) => {
+    await page.goto("/");
+    await page.evaluate(() => localStorage.setItem("lang", "nl"));
+    await page.goto("/?lang=en");
+    await expect(page.locator("html")).toHaveAttribute("lang", "en");
+    await expect(page.locator("#hero-title")).not.toContainText("Ik bouw software");
+    expect(await page.evaluate(() => localStorage.getItem("lang"))).toBe("nl");
+  });
+
+  test("onthoudt een klik op de taal die al via ?lang=en openstaat", async ({ page }) => {
+    await page.goto("/?lang=en#contact");
+    await expect(page.locator("html")).toHaveAttribute("lang", "en");
+    await page.locator('[data-lang="en"]').click();
+    await expect(page).toHaveURL(/localhost:\d+\/#contact$/);
+    expect(await page.evaluate(() => localStorage.getItem("lang"))).toBe("en");
+  });
+
+  test("haalt ?lang= weg na een wissel en negeert een onbekende taal", async ({ page }) => {
+    await page.goto("/?lang=en");
+    await expect(page.locator("#hero-title")).not.toContainText("Ik bouw software");
+    await page.locator('[data-lang="nl"]').click();
+    await expect(page.locator("html")).toHaveAttribute("lang", "nl");
+    await expect(page).toHaveURL(/localhost:\d+\/$/);
+    await page.reload();
+    await expect(page.locator("#hero-title")).toContainText("Ik bouw software");
+
+    await page.goto("/?lang=de");
+    await expect(page.locator("html")).toHaveAttribute("lang", "nl");
+  });
 });
 
 test.describe("projecten", () => {
@@ -79,6 +132,14 @@ test.describe("cv", () => {
 });
 
 test.describe("kopieerknop", () => {
+  // De landenlijst is op mobiel hoger dan de kaart. Verschijnt hij tijdens de klik, dan verschuift de knop
+  // en mist de klik. Wacht dus tot hij er staat.
+  const openSettled = async (page) => {
+    await page.goto("/");
+    await page.locator("#reizen").scrollIntoViewIfNeeded();
+    await expect(page.locator("[data-travel-map]")).toHaveClass(/is-fallback/);
+  };
+
   // Niet elke browser laat een test het klembord lezen, dus de test vangt de aanroep af.
   test("zet het e-mailadres op het klembord", async ({ page }) => {
     await page.addInitScript(() => {
@@ -88,7 +149,7 @@ test.describe("kopieerknop", () => {
         value: { writeText: async (text) => void window.copied.push(text) },
       });
     });
-    await page.goto("/");
+    await openSettled(page);
     await page.locator("[data-copy-email]").click();
     await expect(page.locator("[data-copy-status]")).toHaveText("E-mailadres gekopieerd");
     expect(await page.evaluate(() => window.copied)).toEqual([EMAIL]);
@@ -101,7 +162,7 @@ test.describe("kopieerknop", () => {
         value: { writeText: () => Promise.reject(new Error("geweigerd")) },
       });
     });
-    await page.goto("/");
+    await openSettled(page);
     await page.locator("[data-copy-email]").click();
     await expect(page.locator("[data-copy-status]")).toHaveText(`Kopiëren lukte niet. Mijn e-mailadres is ${EMAIL}`);
   });
@@ -125,6 +186,11 @@ test.describe("reizen zonder kaart", () => {
     await expect(spain).toHaveAttribute("aria-pressed", "true");
     await expect(page.locator("[data-travel-name]")).toHaveText("Spanje");
     await expect(page.locator("[data-carousel-counter]")).toHaveText(/^1 \/ \d+$/);
+
+    // De browser kiest zelf een van de twee formaten, en die foto moet echt laden.
+    const slide = page.locator(".carousel__slide.is-active");
+    await expect.poll(() => slide.evaluate((img) => img.naturalWidth)).toBeGreaterThan(0);
+    await expect(slide).toHaveAttribute("srcset", /-480\.webp 480w, .+\.webp \d+w$/);
   });
 });
 

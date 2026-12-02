@@ -1,3 +1,5 @@
+import { wrapIndex } from "./format.js";
+
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
 function initTabs(tablist) {
@@ -43,11 +45,13 @@ function initTabs(tablist) {
   tablist.addEventListener("keydown", (event) => {
     const index = tabs.indexOf(document.activeElement);
     if (index === -1) return;
+    const following = tabs[wrapIndex(index + 1, tabs.length)];
+    const previous = tabs[wrapIndex(index - 1, tabs.length)];
     const targets = {
-      ArrowRight: tabs[(index + 1) % tabs.length],
-      ArrowDown: tabs[(index + 1) % tabs.length],
-      ArrowLeft: tabs[(index - 1 + tabs.length) % tabs.length],
-      ArrowUp: tabs[(index - 1 + tabs.length) % tabs.length],
+      ArrowRight: following,
+      ArrowDown: following,
+      ArrowLeft: previous,
+      ArrowUp: previous,
       Home: tabs[0],
       End: tabs[tabs.length - 1],
     };

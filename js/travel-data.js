@@ -1,4 +1,52 @@
-const photo = (file, city) => ({ src: `assets/reizen/${file}.webp`, city });
+// Breedte en hoogte van elke foto. De browser kiest daarmee tussen de volle en de kleine versie.
+const PHOTO_SIZES = {
+  "amsterdam-centraal": [900, 736],
+  "amsterdam-magere-brug": [1152, 900],
+  "amsterdam-rembrandtplein": [1152, 1000],
+  "amsterdam-sluishuis": [1152, 1500],
+  "amsterdam-zuidas": [1030, 1300],
+  "duitsland-dusseldorf-1": [1200, 1600],
+  "duitsland-dusseldorf-2": [1200, 1600],
+  "duitsland-dusseldorf-3": [1200, 1600],
+  "duitsland-dusseldorf-4": [1200, 1600],
+  "duitsland-keulen": [1200, 1600],
+  "gran-canaria-1": [1200, 1600],
+  "gran-canaria-2": [1200, 1600],
+  "gran-canaria-3": [1039, 1600],
+  "gran-canaria-4": [900, 1600],
+  "gran-canaria-5": [1200, 1600],
+  "italie-triest-1": [768, 1024],
+  "italie-triest-2": [768, 1024],
+  "italie-venetie-1": [768, 1024],
+  "italie-venetie-2": [768, 1024],
+  "italie-venetie-3": [768, 1024],
+  "kroatie-plitvice-2": [768, 1024],
+  "kroatie-porec": [768, 1024],
+  "kroatie-rovinj-1": [768, 1024],
+  "kroatie-split-1": [768, 1024],
+  "kroatie-zadar-1": [768, 1024],
+  "marokko-marrakech-jemaa": [1152, 890],
+  "marokko-marrakech-mural": [1152, 1180],
+  "marokko-ouarzazate": [1152, 1500],
+  "marokko-tetouan-2": [1152, 830],
+  "marokko-tetouan": [1200, 1600],
+  "spanje-manilva-1": [902, 1600],
+  "spanje-manilva-2": [1154, 1474],
+  "spanje-manilva-3": [1152, 1550],
+  "turkije-konakli-1": [900, 1600],
+  "turkije-konakli-2": [900, 1600],
+  "turkije-konakli-3": [1152, 1433],
+  "turkije-konakli-4": [950, 1430],
+  "turkije-konakli-5": [1074, 1380],
+};
+
+// De breedte van de kleine versies (*-480.webp).
+export const SMALL_WIDTH = 480;
+
+const photo = (file, city) => {
+  const [width, height] = PHOTO_SIZES[file];
+  return { src: `assets/reizen/${file}.webp`, srcSmall: `assets/reizen/${file}-${SMALL_WIDTH}.webp`, width, height, city };
+};
 
 export const HOME = "amsterdam";
 export const SOON = "london";

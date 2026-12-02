@@ -33,7 +33,7 @@ jobs:
 
       - name: Samenvatting
         if: always()
-        run: node scripts/lighthouse-samenvatting.mjs lighthouse-rapport
+        run: node scripts/lighthouse-summary.mjs lighthouse-rapport
 
       - name: Rapporten bewaren
         if: always()
