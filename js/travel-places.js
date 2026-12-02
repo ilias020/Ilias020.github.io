@@ -6,7 +6,7 @@ import { CURRENT_YEAR, places } from "./travel-data.js";
 export const placesById = new Map(places.map((place) => [place.id, place]));
 
 export const text = (key, params) => t(key, params) ?? "";
-export const localName = (name) => (typeof name === "string" ? name : name[getLang()] ?? name.nl);
+export const localName = (name) => (typeof name === "string" ? name : (name[getLang()] ?? name.nl));
 export const placeName = (place) => text(`travel.places.${place.id}.name`);
 export const placeTag = (place) => {
   if (place.kind === "home") return text("travel.home");

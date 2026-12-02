@@ -16,7 +16,12 @@ describe("bladeren in de carrousel (wrapIndex)", () => {
   });
 
   it("laat een positie binnen de rij ongemoeid", () => {
-    fc.assert(fc.property(length.chain((n) => fc.tuple(fc.constant(n), fc.nat({ max: n - 1 }))), ([n, p]) => wrapIndex(p, n) === p));
+    fc.assert(
+      fc.property(
+        length.chain((n) => fc.tuple(fc.constant(n), fc.nat({ max: n - 1 }))),
+        ([n, p]) => wrapIndex(p, n) === p,
+      ),
+    );
   });
 
   it("gaat na de laatste foto naar de eerste en vóór de eerste naar de laatste", () => {
@@ -41,15 +46,20 @@ describe("bladeren in de carrousel (wrapIndex)", () => {
   });
 
   it("komt na een volledige ronde op dezelfde foto uit", () => {
-    fc.assert(fc.property(position, length, fc.integer({ min: -20, max: 20 }), (p, n, rounds) => wrapIndex(p + rounds * n, n) === wrapIndex(p, n)));
+    fc.assert(
+      fc.property(position, length, fc.integer({ min: -20, max: 20 }), (p, n, rounds) => wrapIndex(p + rounds * n, n) === wrapIndex(p, n)),
+    );
   });
 
   it("geeft voor één stap hetzelfde als de oude formule", () => {
     fc.assert(
-      fc.property(length.chain((n) => fc.tuple(fc.constant(n), fc.nat({ max: n - 1 }), fc.constantFrom(-1, 1))), ([n, index, step]) => {
-        const position = index + step;
-        return wrapIndex(position, n) === (position + n) % n;
-      }),
+      fc.property(
+        length.chain((n) => fc.tuple(fc.constant(n), fc.nat({ max: n - 1 }), fc.constantFrom(-1, 1))),
+        ([n, index, step]) => {
+          const position = index + step;
+          return wrapIndex(position, n) === (position + n) % n;
+        },
+      ),
     );
   });
 });

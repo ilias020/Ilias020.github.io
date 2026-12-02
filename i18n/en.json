@@ -54,10 +54,7 @@
         "phone": "Mobile view of the Nimbus dashboard",
         "full": "Full Nimbus dashboard"
       },
-      "captions": [
-        "Desktop dashboard, designed in Figma and built to match it exactly",
-        "The same dashboard on mobile"
-      ],
+      "captions": ["Desktop dashboard, designed in Figma and built to match it exactly", "The same dashboard on mobile"],
       "built": [
         "Product vision, requirements, roadmap and complete project documentation: architecture, API design, database design and security",
         "A custom design system and every screen in Figma, for desktop, tablet and mobile",
@@ -101,9 +98,7 @@
       "alt": {
         "home": "Home screen of the PBN inventory app"
       },
-      "captions": [
-        "Home screen of the app"
-      ],
+      "captions": ["Home screen of the app"],
       "built": [
         "Reporting stock per location and project, with quantities per product",
         "A QR scanner to recognize products quickly, with manual search as an alternative",
@@ -121,10 +116,7 @@
         "architecture": "Cloud architecture of AvenNex Ember on Azure",
         "c4": "C4 container diagram of the Ember DEV environment in Azure"
       },
-      "captions": [
-        "The cloud architecture at a glance",
-        "C4 container diagram, including management with Terraform"
-      ],
+      "captions": ["The cloud architecture at a glance", "C4 container diagram, including management with Terraform"],
       "built": [
         "A sensor (ESP32) sends measurements over MQTT/TLS to Azure IoT Hub",
         "A Function App processes new measurements every minute and stores them in PostgreSQL",
@@ -233,11 +225,7 @@
       "spanje": {
         "name": "Spain",
         "text": "Sun, palm trees and the beach on the Costa del Sol.",
-        "alts": [
-          "Palm trees near Manilva",
-          "Beach near Manilva",
-          "Swimming pool with palm trees and a view of the mountains"
-        ]
+        "alts": ["Palm trees near Manilva", "Beach near Manilva", "Swimming pool with palm trees and a view of the mountains"]
       },
       "turkije": {
         "name": "Turkey",

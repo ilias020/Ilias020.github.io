@@ -59,8 +59,7 @@ export async function createMap(container, mapsConfig, { onSelect, onCity, inset
     google.maps.importLibrary("marker"),
   ]);
 
-  const cameraFor = (bounds, options) =>
-    cameraForSize({ width: container.clientWidth, height: container.clientHeight }, bounds, options);
+  const cameraFor = (bounds, options) => cameraForSize({ width: container.clientWidth, height: container.clientHeight }, bounds, options);
 
   const map = new Map(container, {
     mapId: mapsConfig.mapId,
@@ -111,7 +110,14 @@ export async function createMap(container, mapsConfig, { onSelect, onCity, inset
   const countryMarkers = places.map((place) => {
     const content = pinElement(pinVariant(place));
     if (place.id === SOON) content.append(soonLabel());
-    const marker = new AdvancedMarkerElement({ map, position: pinPosition(place), content, anchorTop: PIN_ANCHOR, gmpClickable: true, zIndex: 1 });
+    const marker = new AdvancedMarkerElement({
+      map,
+      position: pinPosition(place),
+      content,
+      anchorTop: PIN_ANCHOR,
+      gmpClickable: true,
+      zIndex: 1,
+    });
     marker.addEventListener("gmp-click", () => onSelect(place.id, { zoom: true }));
     return { place, marker, content };
   });
@@ -214,7 +220,15 @@ export async function createMap(container, mapsConfig, { onSelect, onCity, inset
       const content = pinElement(pinVariant(place));
       if (place.id === SOON) content.append(soonLabel());
       else content.classList.add("map-pin--city");
-      const marker = new AdvancedMarkerElement({ map, position: city.position, content, title: localName(city.name), anchorTop: PIN_ANCHOR, gmpClickable: true, zIndex: 2 });
+      const marker = new AdvancedMarkerElement({
+        map,
+        position: city.position,
+        content,
+        title: localName(city.name),
+        anchorTop: PIN_ANCHOR,
+        gmpClickable: true,
+        zIndex: 2,
+      });
       marker.addEventListener("gmp-click", () => {
         selectCity(city.name);
         onCity(city.name);

@@ -875,7 +875,9 @@
 
 @media (prefers-reduced-motion: no-preference) {
   .travel__canvas {
-    transition: opacity var(--duration-slow) var(--ease-out), visibility var(--duration-slow);
+    transition:
+      opacity var(--duration-slow) var(--ease-out),
+      visibility var(--duration-slow);
   }
 }
 

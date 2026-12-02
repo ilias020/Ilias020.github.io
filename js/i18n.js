@@ -142,9 +142,12 @@ export async function initI18n() {
   if (initial === DEFAULT_LANG) {
     document.documentElement.classList.remove("i18n-pending");
     syncSwitch(DEFAULT_LANG);
-    load(DEFAULT_LANG).then((dict) => {
-      if (currentLang === DEFAULT_LANG) currentDict = dict;
-    }).catch(() => {}).finally(markReady);
+    load(DEFAULT_LANG)
+      .then((dict) => {
+        if (currentLang === DEFAULT_LANG) currentDict = dict;
+      })
+      .catch(() => {})
+      .finally(markReady);
     return;
   }
   await setLang(initial, { persist: false });

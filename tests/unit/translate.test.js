@@ -51,20 +51,30 @@ describe("vertaalfunctie (translate, de basis van t())", () => {
 
   it("vindt elke tekst in een geneste vertaling terug via zijn sleutel", () => {
     fc.assert(
-      fc.property(fc.uniqueArray(fc.array(segment, { minLength: 1, maxLength: 4 }), { selector: (p) => p[0], minLength: 1, maxLength: 6 }), plain, (paths, text) => {
-        const dict = {};
-        for (const path of paths) {
-          let node = dict;
-          path.slice(0, -1).forEach((part) => (node = node[part] ??= {}));
-          node[path.at(-1)] = `${text}:${path.join(".")}`;
-        }
-        return paths.every((path) => translate(dict, path.join(".")) === `${text}:${path.join(".")}`);
-      }),
+      fc.property(
+        fc.uniqueArray(fc.array(segment, { minLength: 1, maxLength: 4 }), { selector: (p) => p[0], minLength: 1, maxLength: 6 }),
+        plain,
+        (paths, text) => {
+          const dict = {};
+          for (const path of paths) {
+            let node = dict;
+            path.slice(0, -1).forEach((part) => (node = node[part] ??= {}));
+            node[path.at(-1)] = `${text}:${path.join(".")}`;
+          }
+          return paths.every((path) => translate(dict, path.join(".")) === `${text}:${path.join(".")}`);
+        },
+      ),
     );
   });
 
   it("geeft null voor een ontbrekende sleutel of een groep zonder tekst", () => {
-    fc.assert(fc.property(segment, segment, (a, b) => translate({ [a]: { x: "tekst" } }, `${a}.${b}x`) === null && translate({ [a]: { x: "tekst" } }, a) === null));
+    fc.assert(
+      fc.property(
+        segment,
+        segment,
+        (a, b) => translate({ [a]: { x: "tekst" } }, `${a}.${b}x`) === null && translate({ [a]: { x: "tekst" } }, a) === null,
+      ),
+    );
   });
 
   it("vult placeholders in de echte vertalingen in", () => {

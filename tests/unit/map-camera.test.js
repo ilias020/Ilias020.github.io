@@ -17,7 +17,7 @@ const options = fc.record({ maxZoom: fc.integer({ min: 2, max: 12 }), insetTop: 
 // Pixels per eenheid op zoomniveau z (wereld van 256 px breed op zoom 0).
 const scale = (zoom) => (256 * 2 ** zoom) / (2 * Math.PI);
 const toPixel = (camera, s, point) => ({
-  x: ((point.lng - camera.center.lng) * Math.PI) / 180 * scale(camera.zoom) + s.width / 2,
+  x: (((point.lng - camera.center.lng) * Math.PI) / 180) * scale(camera.zoom) + s.width / 2,
   y: (mercatorY(camera.center.lat) - mercatorY(point.lat)) * scale(camera.zoom) + s.height / 2,
 });
 // De beschikbare ruimte zoals de site die bedoelt: marges rondom, bovenin ruimte voor de knop.
@@ -69,20 +69,34 @@ describe("zoomberekening van de kaart (cameraFor)", () => {
 
   it("schuift het midden naar het noorden als er bovenin meer ruimte nodig is", () => {
     fc.assert(
-      fc.property(size, bounds, fc.integer({ min: 2, max: 12 }), fc.integer({ min: 0, max: 60 }), fc.integer({ min: 1, max: 40 }), (s, b, maxZoom, inset, extra) => {
-        const low = cameraFor(s, b, { maxZoom, insetTop: inset });
-        const high = cameraFor(s, b, { maxZoom, insetTop: inset + extra });
-        return high.center.lat >= low.center.lat - 1e-9;
-      }),
+      fc.property(
+        size,
+        bounds,
+        fc.integer({ min: 2, max: 12 }),
+        fc.integer({ min: 0, max: 60 }),
+        fc.integer({ min: 1, max: 40 }),
+        (s, b, maxZoom, inset, extra) => {
+          const low = cameraFor(s, b, { maxZoom, insetTop: inset });
+          const high = cameraFor(s, b, { maxZoom, insetTop: inset + extra });
+          return high.center.lat >= low.center.lat - 1e-9;
+        },
+      ),
     );
   });
 
   it("zoomt bij een groter gebied nooit verder in", () => {
     fc.assert(
-      fc.property(size, bounds, options, fc.double({ min: 0, max: 5, noNaN: true }), fc.double({ min: 0, max: 5, noNaN: true }), (s, b, o, grow, shift) => {
-        const larger = { north: b.north + grow, south: b.south - shift, east: b.east + shift, west: b.west - grow };
-        return cameraFor(s, larger, o).zoom <= cameraFor(s, b, o).zoom + EPS;
-      }),
+      fc.property(
+        size,
+        bounds,
+        options,
+        fc.double({ min: 0, max: 5, noNaN: true }),
+        fc.double({ min: 0, max: 5, noNaN: true }),
+        (s, b, o, grow, shift) => {
+          const larger = { north: b.north + grow, south: b.south - shift, east: b.east + shift, west: b.west - grow };
+          return cameraFor(s, larger, o).zoom <= cameraFor(s, b, o).zoom + EPS;
+        },
+      ),
     );
   });
 });

@@ -102,7 +102,7 @@ test.describe("projecten", () => {
 
   test("opent en sluit de modal met het toetsenbord", async ({ page }) => {
     await page.goto("/");
-    const opener = page.locator('#panel-nimbus [data-modal-open]');
+    const opener = page.locator("#panel-nimbus [data-modal-open]");
     const dialog = page.locator("#modal-nimbus");
 
     await opener.focus();

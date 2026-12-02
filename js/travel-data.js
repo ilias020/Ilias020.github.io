@@ -95,11 +95,7 @@ export const places = [
     id: "spanje",
     years: [2023],
     cities: [{ name: "Manilva", position: { lat: 36.38, lng: -5.25 } }],
-    photos: [
-      photo("spanje-manilva-1", "Manilva"),
-      photo("spanje-manilva-2", "Manilva"),
-      photo("spanje-manilva-3", "Manilva"),
-    ],
+    photos: [photo("spanje-manilva-1", "Manilva"), photo("spanje-manilva-2", "Manilva"), photo("spanje-manilva-3", "Manilva")],
   },
   {
     id: "turkije",
@@ -111,10 +107,7 @@ export const places = [
     id: "grancanaria",
     years: [2026],
     cities: [{ name: "Maspalomas", position: { lat: 27.76, lng: -15.6 } }],
-    photos: [
-      photo("gran-canaria-1", "Maspalomas"),
-      ...[2, 3, 4, 5].map((n) => photo(`gran-canaria-${n}`, "Gran Canaria")),
-    ],
+    photos: [photo("gran-canaria-1", "Maspalomas"), ...[2, 3, 4, 5].map((n) => photo(`gran-canaria-${n}`, "Gran Canaria"))],
   },
   {
     id: "duitsland",

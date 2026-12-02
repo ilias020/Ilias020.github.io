@@ -9,10 +9,7 @@ const MAP_TIMEOUT = 10000;
 // Begin ruim voordat de reissectie in beeld komt met laden.
 const MAP_ROOT_MARGIN = "1200px 0px";
 
-const loadConfig = () =>
-  import("./maps-config.js")
-    .then(({ mapsConfig }) => mapsConfig)
-    .catch(() => ({}));
+const loadConfig = () => import("./maps-config.js").then(({ mapsConfig }) => mapsConfig).catch(() => ({}));
 
 export function initTravel() {
   const section = document.querySelector("[data-travel]");

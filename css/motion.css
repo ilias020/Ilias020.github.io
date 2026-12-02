@@ -58,11 +58,25 @@
     animation-delay: var(--tag-delay);
   }
 
-  .hero__tags .tag:nth-child(2) { --tag-delay: 80ms; }
-  .hero__tags .tag:nth-child(3) { --tag-delay: 160ms; }
-  .hero__tags .tag:nth-child(4) { --tag-delay: 240ms; }
-  .hero__tags .tag:nth-child(5) { --tag-delay: 320ms; }
-  .hero__actions { animation-delay: 420ms; }
+  .hero__tags .tag:nth-child(2) {
+    --tag-delay: 80ms;
+  }
+
+  .hero__tags .tag:nth-child(3) {
+    --tag-delay: 160ms;
+  }
+
+  .hero__tags .tag:nth-child(4) {
+    --tag-delay: 240ms;
+  }
+
+  .hero__tags .tag:nth-child(5) {
+    --tag-delay: 320ms;
+  }
+
+  .hero__actions {
+    animation-delay: 420ms;
+  }
 
   .tag__icon > * {
     stroke-dasharray: 1;
@@ -84,10 +98,21 @@
     animation-delay: calc(var(--reveal-index, 0) * 80ms + var(--skill-index, 1) * 45ms);
   }
 
-  .skill:nth-child(2) { --skill-index: 2; }
-  .skill:nth-child(3) { --skill-index: 3; }
-  .skill:nth-child(4) { --skill-index: 4; }
-  .skill:nth-child(5) { --skill-index: 5; }
+  .skill:nth-child(2) {
+    --skill-index: 2;
+  }
+
+  .skill:nth-child(3) {
+    --skill-index: 3;
+  }
+
+  .skill:nth-child(4) {
+    --skill-index: 4;
+  }
+
+  .skill:nth-child(5) {
+    --skill-index: 5;
+  }
 
   .skill__logo {
     transition: transform var(--duration-fast) var(--ease-out);

@@ -54,10 +54,7 @@
         "phone": "Mobiele weergave van het Nimbus-dashboard",
         "full": "Volledig dashboard van Nimbus"
       },
-      "captions": [
-        "Dashboard op desktop, ontworpen in Figma en één op één gebouwd",
-        "Hetzelfde dashboard op mobiel"
-      ],
+      "captions": ["Dashboard op desktop, ontworpen in Figma en één op één gebouwd", "Hetzelfde dashboard op mobiel"],
       "built": [
         "Productvisie, requirements, roadmap en een complete projectdocumentatie: architectuur, API-ontwerp, databaseontwerp en security",
         "Een eigen design system en alle schermen in Figma, voor desktop, tablet en mobiel",
@@ -101,9 +98,7 @@
       "alt": {
         "home": "Startscherm van de PBN-voorraadapp"
       },
-      "captions": [
-        "Startscherm van de app"
-      ],
+      "captions": ["Startscherm van de app"],
       "built": [
         "Voorraad doorgeven per locatie en project, met aantallen per product",
         "Een QR-scanner om producten snel te herkennen, en handmatig zoeken als alternatief",
@@ -121,10 +116,7 @@
         "architecture": "Cloudarchitectuur van AvenNex Ember op Azure",
         "c4": "C4-containerdiagram van de DEV-omgeving van Ember in Azure"
       },
-      "captions": [
-        "De cloudarchitectuur in één oogopslag",
-        "C4-containerdiagram, inclusief het beheer met Terraform"
-      ],
+      "captions": ["De cloudarchitectuur in één oogopslag", "C4-containerdiagram, inclusief het beheer met Terraform"],
       "built": [
         "Een sensor (ESP32) stuurt metingen via MQTT/TLS naar Azure IoT Hub",
         "Een Function App verwerkt elke minuut de nieuwe metingen en slaat ze op in PostgreSQL",
@@ -233,11 +225,7 @@
       "spanje": {
         "name": "Spanje",
         "text": "Zon, palmbomen en het strand aan de Costa del Sol.",
-        "alts": [
-          "Palmbomen bij Manilva",
-          "Strand bij Manilva",
-          "Zwembad met palmbomen en uitzicht op de bergen"
-        ]
+        "alts": ["Palmbomen bij Manilva", "Strand bij Manilva", "Zwembad met palmbomen en uitzicht op de bergen"]
       },
       "turkije": {
         "name": "Turkije",
