@@ -3,11 +3,14 @@ import { t } from "./i18n.js";
 const MESSAGE_TIME = 4000;
 
 export function initContact() {
+  /** @type {HTMLElement | null} */
   const button = document.querySelector("[data-copy-email]");
   const status = document.querySelector("[data-copy-status]");
   if (!button || !status) return;
 
+  /** @type {number | undefined} */
   let timer;
+  /** @type {(message: string) => void} */
   const show = (message) => {
     status.textContent = message;
     clearTimeout(timer);
@@ -17,7 +20,7 @@ export function initContact() {
   };
 
   button.addEventListener("click", async () => {
-    const address = button.dataset.copyEmail;
+    const address = button.dataset.copyEmail ?? "";
     try {
       await navigator.clipboard.writeText(address);
       show(t("footer.copied") ?? "E-mailadres gekopieerd");

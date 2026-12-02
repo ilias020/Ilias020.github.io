@@ -1,15 +1,23 @@
 // Berekening van het kaartbeeld, los van Google Maps, zodat ze te testen is (tests/unit).
 
+/** @typedef {{ north: number, south: number, east: number, west: number }} Bounds */
+/** @typedef {{ lat: number, lng: number }} Position */
+/** @typedef {{ center: Position, zoom: number }} Camera */
+/** @typedef {{ maxZoom?: number, insetTop?: number }} CameraOptions */
+
 export const MAP_PADDING = 48;
 export const MAX_FOCUS_ZOOM = 6;
 export const PIN_CLEARANCE = 24;
 const TILE_SIZE = 256;
 
+/** @type {(lat: number) => number} */
 export const mercatorY = (lat) => Math.log(Math.tan(Math.PI / 4 + (lat * Math.PI) / 360));
+/** @type {(y: number) => number} */
 export const inverseMercatorY = (y) => ((2 * Math.atan(Math.exp(y)) - Math.PI / 2) * 180) / Math.PI;
 
 // Midden en zoom waarbij bounds ({ north, south, east, west }) past in een kaart van size ({ width, height })
 // pixels, met marges rondom en bovenin extra ruimte voor de knop "Alle landen" (insetTop).
+/** @type {(size: { width: number, height: number }, bounds: Bounds, options?: CameraOptions) => Camera} */
 export const cameraFor = (size, bounds, { maxZoom = MAX_FOCUS_ZOOM, insetTop = 0 } = {}) => {
   const padding = Math.min(MAP_PADDING, Math.round(Math.min(size.width, size.height) * 0.07));
   const top = Math.max(padding, insetTop + PIN_CLEARANCE);

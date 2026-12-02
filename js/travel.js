@@ -1,35 +1,41 @@
 import { createCarousel } from "./carousel.js";
+import { find } from "./dom.js";
 import { ready } from "./i18n.js";
 import { DEFAULT_PLACE, places } from "./travel-data.js";
 import { createMap, preconnect } from "./travel-map.js";
-import { localName, pinElement, pinVariant, placeName, placeTag, placesById, text } from "./travel-places.js";
+import { findPlace, localName, pinElement, pinVariant, placeName, placeTag, text } from "./travel-places.js";
+
+/** @import { MapsConfig, TravelMap } from "./travel-map.js" */
 
 // Na zoveel tijd zonder geladen kaart tonen we de lijst met landen.
 const MAP_TIMEOUT = 10000;
 // Begin ruim voordat de reissectie in beeld komt met laden.
 const MAP_ROOT_MARGIN = "1200px 0px";
 
+/** @type {() => Promise<Partial<MapsConfig>>} */
 const loadConfig = () => import("./maps-config.js").then(({ mapsConfig }) => mapsConfig).catch(() => ({}));
 
 export function initTravel() {
+  /** @type {HTMLElement | null} */
   const section = document.querySelector("[data-travel]");
   if (!section) return;
 
-  const frame = section.querySelector("[data-travel-map]");
-  const canvas = section.querySelector("[data-travel-canvas]");
-  const list = section.querySelector("[data-travel-list]");
-  const back = section.querySelector("[data-travel-back]");
+  const frame = find(section, "[data-travel-map]");
+  const canvas = find(section, "[data-travel-canvas]");
+  const list = find(section, "[data-travel-list]");
+  const back = find(section, "[data-travel-back]");
   const card = {
-    tag: section.querySelector("[data-travel-tag]"),
-    name: section.querySelector("[data-travel-name]"),
-    text: section.querySelector("[data-travel-text]"),
-    cities: section.querySelector("[data-travel-cities]"),
+    tag: find(section, "[data-travel-tag]"),
+    name: find(section, "[data-travel-name]"),
+    text: find(section, "[data-travel-text]"),
+    cities: find(section, "[data-travel-cities]"),
   };
-  const carousel = createCarousel(section.querySelector("[data-carousel]"), section.querySelector("[data-carousel-dots]"), {
+  const carousel = createCarousel(find(section, "[data-carousel]"), find(section, "[data-carousel-dots]"), {
     onChange: (city) => map?.selectCity(city),
   });
 
-  let selected = placesById.get(DEFAULT_PLACE);
+  let selected = findPlace(DEFAULT_PLACE);
+  /** @type {TravelMap | null} */
   let map = null;
 
   const buttons = places.map((place) => {
@@ -64,8 +70,12 @@ export function initTravel() {
     });
   };
 
+  /**
+   * @param {string} id
+   * @param {{ zoom?: boolean }} [options]
+   */
   function select(id, { zoom = false } = {}) {
-    selected = placesById.get(id);
+    selected = findPlace(id);
     renderCard();
     renderList();
     carousel.render(selected);
@@ -91,8 +101,10 @@ export function initTravel() {
 
   // De kaart blijft onzichtbaar tot de tegels geladen zijn. Weigert Google de sleutel, faalt het script
   // of duurt het te lang, dan verschijnt de lijst met landen en is de foutmelding van Google nooit te zien.
+  /** @type {(mapsConfig: MapsConfig) => Promise<void>} */
   const startMap = async (mapsConfig) => {
     let settled = false;
+    /** @type {(reason: unknown) => void} */
     const fail = (reason) => {
       if (settled) return;
       settled = true;
@@ -119,10 +131,10 @@ export function initTravel() {
     }
   };
 
-  Promise.all([ready, loadConfig()]).then(([, mapsConfig]) => {
+  Promise.all([ready, loadConfig()]).then(([, { apiKey, mapId }]) => {
     select(selected.id);
 
-    if (!mapsConfig.apiKey || !mapsConfig.mapId || !("IntersectionObserver" in window)) {
+    if (!apiKey || !mapId || !("IntersectionObserver" in window)) {
       useFallback();
       return;
     }
@@ -131,7 +143,7 @@ export function initTravel() {
       ([entry]) => {
         if (!entry.isIntersecting) return;
         observer.disconnect();
-        startMap(mapsConfig);
+        startMap({ apiKey, mapId });
       },
       { rootMargin: MAP_ROOT_MARGIN },
     );

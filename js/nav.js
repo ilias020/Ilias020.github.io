@@ -1,13 +1,18 @@
+import { find } from "./dom.js";
+
 const NONE = -1;
 
+/** @param {HTMLElement} nav */
 function initIndicator(nav) {
-  const pill = nav.querySelector(".segmented");
-  const indicator = pill.querySelector(".segmented__indicator");
-  const links = [...nav.querySelectorAll('a[href^="#"]')];
+  const pill = find(nav, ".segmented");
+  const indicator = find(pill, ".segmented__indicator");
+  /** @type {HTMLAnchorElement[]} */
+  const links = [...nav.querySelectorAll('a[href^="#"]')].filter((link) => link instanceof HTMLAnchorElement);
 
+  /** @type {{ element: Element, index: number }[]} */
   const sections = [];
   links.forEach((link, index) => {
-    const targets = [link.getAttribute("href"), ...(link.dataset.navAlso ?? "").split(" ")].filter(Boolean);
+    const targets = [link.getAttribute("href") ?? "", ...(link.dataset.navAlso ?? "").split(" ")].filter(Boolean);
     for (const selector of targets) {
       const element = document.querySelector(selector);
       if (element) sections.push({ element, index });
@@ -18,15 +23,16 @@ function initIndicator(nav) {
   let current = NONE;
   let locked = false;
 
+  /** @type {(index: number) => void} */
   const setActive = (index) => {
     if (index === current) return;
     if (current === NONE) {
       indicator.style.transition = "none";
-      pill.style.setProperty("--segmented-active", Math.max(index, 0));
+      pill.style.setProperty("--segmented-active", String(Math.max(index, 0)));
       indicator.getBoundingClientRect();
       indicator.style.transition = "";
     } else if (index !== NONE) {
-      pill.style.setProperty("--segmented-active", index);
+      pill.style.setProperty("--segmented-active", String(index));
     }
     pill.dataset.active = index === NONE ? "none" : String(index);
     links.forEach((link, i) => {
@@ -36,6 +42,7 @@ function initIndicator(nav) {
     current = index;
   };
 
+  /** @type {Set<Element>} */
   const intersecting = new Set();
   let footerRatio = 0;
 
@@ -71,6 +78,7 @@ function initIndicator(nav) {
     ).observe(contact.element);
   }
 
+  /** @type {number | undefined} */
   let unlockTimer;
   const unlock = () => {
     clearTimeout(unlockTimer);
@@ -95,6 +103,7 @@ function initIndicator(nav) {
 }
 
 // Toont een lijn onder de header zodra je scrolt. De meeste browsers doen dat met alleen CSS.
+/** @param {HTMLElement} header */
 function createDivider(header) {
   if (CSS.supports("animation-timeline: scroll()")) return () => {};
   return () => header.classList.toggle("is-scrolled", window.scrollY > 8);
@@ -102,6 +111,7 @@ function createDivider(header) {
 
 // Op smalle schermen neemt de header twee rijen in. Hij schuift weg bij naar beneden scrollen en
 // komt terug zodra je omhoog scrolt, bovenaan de pagina of als er iets in de header focus krijgt.
+/** @param {HTMLElement} header */
 function createAutoHide(header) {
   const compact = window.matchMedia("(max-width: 64rem)");
   const THRESHOLD = 6;
@@ -125,6 +135,7 @@ function createAutoHide(header) {
   };
 }
 
+/** @param {HTMLElement} header */
 function initHeader(header) {
   const syncDivider = createDivider(header);
   const syncAutoHide = createAutoHide(header);
@@ -146,7 +157,9 @@ function initHeader(header) {
 }
 
 export function initNav() {
+  /** @type {HTMLElement | null} */
   const nav = document.querySelector("[data-site-nav]");
+  /** @type {HTMLElement | null} */
   const header = document.querySelector("[data-site-header]");
   if (nav) initIndicator(nav);
   if (header) initHeader(header);

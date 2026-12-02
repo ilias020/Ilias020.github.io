@@ -1,7 +1,18 @@
 import { getLang } from "./i18n.js";
 import { MAX_FOCUS_ZOOM, PIN_CLEARANCE, cameraFor as cameraForSize } from "./map-camera.js";
 import { HOME, OVERVIEW, SOON, places } from "./travel-data.js";
-import { localName, pinElement, pinVariant, placeLabel, placesById, text } from "./travel-places.js";
+import { findPlace, localName, pinElement, pinVariant, placeLabel, text } from "./travel-places.js";
+
+/** @import { Bounds, Camera, CameraOptions, Position } from "./map-camera.js" */
+/** @import { City, Name, Place } from "./travel-data.js" */
+/** @typedef {{ apiKey: string, mapId: string }} MapsConfig */
+/** @typedef {Awaited<ReturnType<typeof createMap>>} TravelMap */
+/**
+ * @typedef {object} MapOptions
+ * @property {(id: string, options: { zoom: boolean }) => void} onSelect
+ * @property {(name: Name) => void} onCity
+ * @property {() => number} [insetTop]
+ */
 
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 const MAX_CITIES_ZOOM = 9;
@@ -11,11 +22,14 @@ const FLY_DURATION = 1100;
 const ROUTE_SPEED = 0.03;
 const MAPS_ORIGINS = ["https://maps.googleapis.com", "https://maps.gstatic.com"];
 
+/** @type {(cities: City[]) => Position} */
 const average = (cities) => ({
   lat: cities.reduce((sum, city) => sum + city.position.lat, 0) / cities.length,
   lng: cities.reduce((sum, city) => sum + city.position.lng, 0) / cities.length,
 });
+/** @type {(place: Place) => Position} */
 const pinPosition = (place) => place.pin ?? average(place.cities);
+/** @type {(cities: City[]) => Bounds} */
 const boundsOf = (cities) => ({
   north: Math.max(...cities.map((city) => city.position.lat)),
   south: Math.min(...cities.map((city) => city.position.lat)),
@@ -34,6 +48,7 @@ export const preconnect = () => {
 
 // Google kiest de taal van de kaartlabels bij het laden van het script en kan die daarna niet wisselen.
 // Na een taalwissel blijven de labels op de kaart dus in de eerste taal; de pinnen wisselen wel mee.
+/** @type {(apiKey: string) => Promise<void>} */
 const loadMapsApi = (apiKey) =>
   new Promise((resolve, reject) => {
     const callback = "__travelMapReady";
@@ -49,9 +64,16 @@ const loadMapsApi = (apiKey) =>
     document.head.append(script);
   });
 
+/** @type {(from: number, to: number, progress: number) => number} */
 const lerp = (from, to, progress) => from + (to - from) * progress;
+/** @type {(progress: number) => number} */
 const easeInOut = (progress) => (progress < 0.5 ? 4 * progress ** 3 : 1 - (-2 * progress + 2) ** 3 / 2);
 
+/**
+ * @param {HTMLElement} container
+ * @param {MapsConfig} mapsConfig
+ * @param {MapOptions} options
+ */
 export async function createMap(container, mapsConfig, { onSelect, onCity, insetTop = () => 0 }) {
   await loadMapsApi(mapsConfig.apiKey);
   const [{ Map, Polyline }, { AdvancedMarkerElement }] = await Promise.all([
@@ -59,6 +81,7 @@ export async function createMap(container, mapsConfig, { onSelect, onCity, inset
     google.maps.importLibrary("marker"),
   ]);
 
+  /** @type {(bounds: Bounds, options?: CameraOptions) => Camera} */
   const cameraFor = (bounds, options) => cameraForSize({ width: container.clientWidth, height: container.clientHeight }, bounds, options);
 
   const map = new Map(container, {
@@ -75,16 +98,20 @@ export async function createMap(container, mapsConfig, { onSelect, onCity, inset
 
   let frame = 0;
   let flying = false;
+  /** @type {(target: Camera) => void} */
   const fly = (target) => {
     cancelAnimationFrame(frame);
     flying = false;
-    if (reducedMotion.matches) {
+    const center = map.getCenter()?.toJSON();
+    const zoom = map.getZoom();
+    if (reducedMotion.matches || !center || zoom === undefined) {
       map.moveCamera(target);
       return;
     }
     flying = true;
-    const from = { center: map.getCenter().toJSON(), zoom: map.getZoom() };
+    const from = { center, zoom };
     const start = performance.now();
+    /** @type {(now: number) => void} */
     const step = (now) => {
       const progress = Math.min((now - start) / FLY_DURATION, 1);
       const eased = easeInOut(progress);
@@ -98,6 +125,7 @@ export async function createMap(container, mapsConfig, { onSelect, onCity, inset
     frame = requestAnimationFrame(step);
   };
 
+  /** @type {HTMLElement[]} */
   const soonLabels = [];
   const soonLabel = () => {
     const label = document.createElement("span");
@@ -122,6 +150,7 @@ export async function createMap(container, mapsConfig, { onSelect, onCity, inset
     return { place, marker, content };
   });
 
+  /** @type {(focused?: Place | null) => void} */
   const showCountries = (focused = null) => {
     countryMarkers.forEach(({ place, marker, content }) => {
       marker.map = place === focused ? null : map;
@@ -129,10 +158,14 @@ export async function createMap(container, mapsConfig, { onSelect, onCity, inset
     });
   };
 
+  /** @type {{ city: City, marker: google.maps.marker.AdvancedMarkerElement, content: HTMLElement }[]} */
   let cityMarkers = [];
+  /** @type {Name | null} */
   let activeCity = null;
+  /** @type {(a: Name | null, b: Name | null) => boolean} */
   const sameCity = (a, b) => a !== null && b !== null && localName(a) === localName(b);
 
+  /** @type {(position: Position) => boolean} */
   const isInView = (position) => {
     const bounds = map.getBounds();
     if (!bounds) return true;
@@ -160,18 +193,20 @@ export async function createMap(container, mapsConfig, { onSelect, onCity, inset
     });
   };
 
+  /** @type {(name: Name) => void} */
   const selectCity = (name) => {
     activeCity = name;
     markCity();
     const current = cityMarkers.find(({ city }) => sameCity(city.name, name));
     if (current && !flying && !isInView(current.city.position)) {
-      fly({ center: current.city.position, zoom: map.getZoom() });
+      fly({ center: current.city.position, zoom: map.getZoom() ?? MAX_FOCUS_ZOOM });
     }
   };
 
   const clearCities = () => {
     cityMarkers.forEach(({ marker, content }) => {
       marker.map = null;
+      /** @type {HTMLElement | null} */
       const label = content.querySelector(".map-pin__label");
       if (label) soonLabels.splice(soonLabels.indexOf(label), 1);
     });
@@ -181,7 +216,7 @@ export async function createMap(container, mapsConfig, { onSelect, onCity, inset
   const accent = getComputedStyle(document.documentElement).getPropertyValue("--color-accent").trim();
   const route = new Polyline({
     map,
-    path: [placesById.get(HOME).cities[0].position, placesById.get(SOON).cities[0].position],
+    path: [findPlace(HOME).cities[0].position, findPlace(SOON).cities[0].position],
     geodesic: true,
     clickable: false,
     strokeOpacity: 0,
@@ -193,6 +228,7 @@ export async function createMap(container, mapsConfig, { onSelect, onCity, inset
   const animateRoute = () => {
     cancelAnimationFrame(routeFrame);
     if (!inView || reducedMotion.matches) return;
+    /** @type {(now: number) => void} */
     const tick = (now) => {
       const icons = route.get("icons");
       icons[0].offset = `${(now * ROUTE_SPEED) % 10}px`;
@@ -213,6 +249,7 @@ export async function createMap(container, mapsConfig, { onSelect, onCity, inset
     fly(cameraFor(OVERVIEW));
   };
 
+  /** @type {(place: Place) => void} */
   const focus = (place) => {
     clearCities();
     showCountries(place);
@@ -244,6 +281,7 @@ export async function createMap(container, mapsConfig, { onSelect, onCity, inset
     );
   };
 
+  /** @type {(id: string) => void} */
   const highlight = (id) => {
     countryMarkers.forEach(({ place, content }) => content.classList.toggle("is-selected", place.id === id));
   };

@@ -1,12 +1,19 @@
+import { find } from "./dom.js";
 import { wrapIndex } from "./format.js";
 
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
+/** @type {(element: Element) => HTMLElement} */
+const controlledBy = (element) => find(document, `#${element.getAttribute("aria-controls")}`);
+
+/** @param {HTMLElement} tablist */
 function initTabs(tablist) {
-  const tabs = [...tablist.querySelectorAll('[role="tab"]')];
+  /** @type {HTMLElement[]} */
+  const tabs = [.../** @type {NodeListOf<HTMLElement>} */ (tablist.querySelectorAll('[role="tab"]'))];
 
   const scrollBehavior = () => (reducedMotion.matches ? "auto" : "smooth");
 
+  /** @type {(tab: HTMLElement) => void} */
   const bringIntoRow = (tab) => {
     if (tablist.scrollWidth <= tablist.clientWidth) return;
     const padding = parseFloat(getComputedStyle(tablist).scrollPaddingInlineStart) || 0;
@@ -16,19 +23,21 @@ function initTabs(tablist) {
     else if (tablist.scrollLeft < end) tablist.scrollTo({ left: end, behavior: scrollBehavior() });
   };
 
+  /** @type {(tab: HTMLElement, options?: { focus?: boolean }) => void} */
   const select = (tab, { focus = false } = {}) => {
     for (const other of tabs) {
       const isActive = other === tab;
       other.setAttribute("aria-selected", String(isActive));
       other.tabIndex = isActive ? 0 : -1;
-      document.getElementById(other.getAttribute("aria-controls")).hidden = !isActive;
+      controlledBy(other).hidden = !isActive;
     }
     if (focus) tab.focus({ preventScroll: true });
     bringIntoRow(tab);
   };
 
+  /** @type {(tab: HTMLElement) => void} */
   const revealPanel = (tab) => {
-    const panel = document.getElementById(tab.getAttribute("aria-controls"));
+    const panel = controlledBy(tab);
     const { top, bottom } = panel.getBoundingClientRect();
     if (top < 0 || bottom > window.innerHeight) {
       panel.scrollIntoView({ block: "nearest", behavior: scrollBehavior() });
@@ -36,17 +45,19 @@ function initTabs(tablist) {
   };
 
   tablist.addEventListener("click", (event) => {
-    const tab = event.target.closest('[role="tab"]');
+    /** @type {HTMLElement | null} */
+    const tab = /** @type {Element} */ (event.target).closest('[role="tab"]');
     if (!tab) return;
     select(tab);
     revealPanel(tab);
   });
 
   tablist.addEventListener("keydown", (event) => {
-    const index = tabs.indexOf(document.activeElement);
+    const index = tabs.findIndex((tab) => tab === document.activeElement);
     if (index === -1) return;
     const following = tabs[wrapIndex(index + 1, tabs.length)];
     const previous = tabs[wrapIndex(index - 1, tabs.length)];
+    /** @type {Record<string, HTMLElement>} */
     const targets = {
       ArrowRight: following,
       ArrowDown: following,
@@ -63,25 +74,28 @@ function initTabs(tablist) {
 }
 
 function initModals() {
+  /** @type {HTMLElement | null} */
   let opener = null;
 
   document.addEventListener("click", (event) => {
-    const openButton = event.target.closest("[data-modal-open]");
+    const target = /** @type {Element} */ (event.target);
+    /** @type {HTMLElement | null} */
+    const openButton = target.closest("[data-modal-open]");
     if (openButton) {
-      const dialog = document.getElementById(openButton.getAttribute("aria-controls"));
+      const dialog = /** @type {HTMLDialogElement} */ (controlledBy(openButton));
       opener = openButton;
       dialog.showModal();
       dialog.scrollTop = 0;
       return;
     }
 
-    if (event.target.closest("[data-modal-close]")) {
-      event.target.closest("dialog").close();
+    if (target.closest("[data-modal-close]")) {
+      target.closest("dialog")?.close();
       return;
     }
 
-    if (event.target instanceof HTMLDialogElement && event.target.open) {
-      event.target.close();
+    if (target instanceof HTMLDialogElement && target.open) {
+      target.close();
     }
   });
 
@@ -94,6 +108,7 @@ function initModals() {
 }
 
 export function initProjects() {
+  /** @type {HTMLElement | null} */
   const tablist = document.querySelector("[data-project-tabs]");
   if (tablist) initTabs(tablist);
   initModals();

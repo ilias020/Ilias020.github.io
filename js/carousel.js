@@ -1,18 +1,30 @@
+import { find } from "./dom.js";
 import { wrapIndex } from "./format.js";
 import { SMALL_WIDTH } from "./travel-data.js";
 import { localName, placeName, text } from "./travel-places.js";
 
+/** @import { Name, Place } from "./travel-data.js" */
+
 const SWIPE_THRESHOLD = 40;
 
-export function createCarousel(root, dots, { onChange = () => {} } = {}) {
-  const viewport = root.querySelector("[data-carousel-viewport]");
-  const counter = root.querySelector("[data-carousel-counter]");
-  const city = root.querySelector("[data-carousel-city]");
+/**
+ * @param {HTMLElement} root
+ * @param {HTMLElement} dots
+ * @param {{ onChange?: (city: Name) => void }} [options]
+ */
+export function createCarousel(root, dots, { onChange } = {}) {
+  const viewport = find(root, "[data-carousel-viewport]");
+  const counter = find(root, "[data-carousel-counter]");
+  const city = find(root, "[data-carousel-city]");
+  /** @type {Place | null} */
   let place = null;
+  /** @type {HTMLImageElement[]} */
   let slides = [];
   let index = 0;
 
+  /** @type {(position: number) => void} */
   const load = (position) => {
+    if (!place) return;
     const img = slides[wrapIndex(position, slides.length)];
     if (img.getAttribute("src")) return;
     const photo = place.photos[wrapIndex(position, slides.length)];
@@ -22,8 +34,9 @@ export function createCarousel(root, dots, { onChange = () => {} } = {}) {
     img.src = photo.src;
   };
 
+  /** @type {(position: number) => void} */
   const show = (position) => {
-    if (!slides.length) return;
+    if (!place || !slides.length) return;
     index = wrapIndex(position, slides.length);
     slides.forEach((img, n) => {
       img.classList.toggle("is-active", n === index);
@@ -34,14 +47,15 @@ export function createCarousel(root, dots, { onChange = () => {} } = {}) {
     counter.textContent = `${index + 1} / ${slides.length}`;
     city.textContent = localName(place.photos[index].city);
     [...dots.children].forEach((dot, n) => dot.setAttribute("aria-current", String(n === index)));
-    onChange(place.photos[index].city);
+    onChange?.(place.photos[index].city);
   };
 
   const translate = () => {
     if (!place) return;
+    const { id } = place;
     root.setAttribute("aria-label", `${text("travel.photos")}: ${placeName(place)}`);
     slides.forEach((img, n) => {
-      img.alt = text(`travel.places.${place.id}.alts.${n}`);
+      img.alt = text(`travel.places.${id}.alts.${n}`);
     });
     [...dots.children].forEach((dot, n) => {
       dot.setAttribute("aria-label", text("travel.photo", { n: n + 1, total: slides.length }));
@@ -49,6 +63,7 @@ export function createCarousel(root, dots, { onChange = () => {} } = {}) {
     if (slides.length) city.textContent = localName(place.photos[index].city);
   };
 
+  /** @type {(nextPlace: Place) => void} */
   const render = (nextPlace) => {
     place = nextPlace;
     index = 0;
@@ -76,19 +91,22 @@ export function createCarousel(root, dots, { onChange = () => {} } = {}) {
     show(0);
   };
 
+  /** @type {(name: Name) => void} */
   const showCity = (name) => {
+    if (!place) return;
     const position = place.photos.findIndex((photo) => localName(photo.city) === localName(name));
     if (position !== -1) show(position);
   };
 
-  root.querySelector("[data-carousel-prev]").addEventListener("click", () => show(index - 1));
-  root.querySelector("[data-carousel-next]").addEventListener("click", () => show(index + 1));
+  find(root, "[data-carousel-prev]").addEventListener("click", () => show(index - 1));
+  find(root, "[data-carousel-next]").addEventListener("click", () => show(index + 1));
 
   root.addEventListener("keydown", (event) => {
     if (event.key === "ArrowLeft") show(index - 1);
     else if (event.key === "ArrowRight") show(index + 1);
   });
 
+  /** @type {number | null} */
   let startX = null;
   root.addEventListener("pointerdown", (event) => {
     if (event.pointerType !== "mouse") startX = event.clientX;

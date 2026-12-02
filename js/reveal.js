@@ -1,10 +1,12 @@
 const MAX_STAGGER = 5;
 
+/** @type {(element: Element) => HTMLElement[]} */
 const revealSiblings = (element) => {
-  const group = [...element.parentElement.children].filter((child) => child.hasAttribute("data-reveal"));
+  const siblings = /** @type {HTMLElement[]} */ ([...(element.parentElement?.children ?? [])]);
+  const group = siblings.filter((child) => child.hasAttribute("data-reveal"));
   group.forEach((item, index) => {
     if (item.classList.contains("is-visible")) return;
-    item.style.setProperty("--reveal-index", Math.min(index, MAX_STAGGER));
+    item.style.setProperty("--reveal-index", String(Math.min(index, MAX_STAGGER)));
     item.classList.add("is-visible");
   });
   return group;

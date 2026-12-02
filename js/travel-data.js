@@ -1,4 +1,11 @@
+/** @import { Bounds, Position } from "./map-camera.js" */
+/** @typedef {string | { nl: string, en: string }} Name */
+/** @typedef {{ name: Name, position: Position }} City */
+/** @typedef {{ src: string, srcSmall: string, width: number, height: number, city: Name }} Photo */
+/** @typedef {{ id: string, kind?: "home" | "soon", years?: number[], pin?: Position, cities: City[], photos: Photo[] }} Place */
+
 // Breedte en hoogte van elke foto. De browser kiest daarmee tussen de volle en de kleine versie.
+/** @type {Record<string, [width: number, height: number]>} */
 const PHOTO_SIZES = {
   "amsterdam-centraal": [900, 736],
   "amsterdam-magere-brug": [1152, 900],
@@ -43,6 +50,7 @@ const PHOTO_SIZES = {
 // De breedte van de kleine versies (*-480.webp).
 export const SMALL_WIDTH = 480;
 
+/** @type {(file: string, city: Name) => Photo} */
 const photo = (file, city) => {
   const [width, height] = PHOTO_SIZES[file];
   return { src: `assets/reizen/${file}.webp`, srcSmall: `assets/reizen/${file}-${SMALL_WIDTH}.webp`, width, height, city };
@@ -53,8 +61,10 @@ export const SOON = "london";
 export const CURRENT_YEAR = 2026;
 export const DEFAULT_PLACE = "kroatie";
 
+/** @type {Bounds} */
 export const OVERVIEW = { north: 57, south: 25, west: -19, east: 34 };
 
+/** @type {Place[]} */
 export const places = [
   {
     id: "amsterdam",

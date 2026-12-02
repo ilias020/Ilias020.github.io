@@ -26,6 +26,7 @@ Gebouwd met HTML, CSS en JavaScript, zonder framework en zonder build-stap. De s
 | `assets/` | Fonts, foto's, projectbeelden, logo's van technieken, cv's en de deelafbeelding |
 | `scripts/` | Controles voor de vertalingen en de samenvatting van Lighthouse |
 | `tests/` | Unittests (`unit/`), end-to-end-tests (`e2e/`) en de monkey-test (`monkey/`) |
+| `types/` | Types voor wat TypeScript niet zelf kan zien, zoals de Maps-configuratie |
 | `.github/workflows/` | Controles, uitrol en Lighthouse |
 
 De site zelf heeft geen dependencies. `package.json` bevat alleen ontwikkeltools voor controles, linting en tests, die komen niet op de live site.
@@ -51,6 +52,7 @@ Daarna:
 | --- | --- |
 | `npm run check` | html-validate voor de HTML en check-i18n voor de vertalingen, paden, chips en de hash in de Content-Security-Policy |
 | `npm run lint` | ESLint voor `js/`, `scripts/` en `tests/`, en Stylelint voor `css/` |
+| `npm run typecheck` | Controleert de types in `js/` met TypeScript en JSDoc. De site zelf blijft gewone JavaScript |
 | `npm run format` | Zet de opmaak van CSS, JavaScript, JSON en YAML goed met Prettier. `npm run format:check` controleert alleen |
 | `npm run knip` | Zoekt ongebruikte bestanden, exports en pakketten |
 | `npm test` | Unittests met Vitest en property-based tests met fast-check voor de pure functies in `js/format.js` en `js/map-camera.js` |
@@ -77,6 +79,7 @@ Bij een push naar `main` draaien eerst de controles, en alleen als die slagen ga
 - **html-validate** controleert `index.html` en `404.html`.
 - **check-i18n** controleert of `nl.json` en `en.json` dezelfde sleutels hebben, of de HTML overeenkomt met de Nederlandse teksten, of de assetpaden bestaan, of de chips van elk project gelijk zijn in het paneel en de modal, of de hash in de Content-Security-Policy bij het inline script past en of er nergens op de site een lang gedachtestreepje staat.
 - **lychee** controleert interne links, ankers en assets. Externe links worden ook gecontroleerd, maar geven alleen een waarschuwing.
+- **Typecheck** controleert de types in `js/` met TypeScript.
 - **Prettier** controleert de opmaak en **Knip** zoekt ongebruikte code.
 - **Commitlint** controleert de commitberichten. Op `main` geeft een fout alleen een waarschuwing. Commits van Dependabot worden overgeslagen.
 - **npm audit** waarschuwt bij kwetsbare pakketten van niveau hoog of kritiek.
