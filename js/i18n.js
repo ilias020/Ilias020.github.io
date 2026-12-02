@@ -98,7 +98,7 @@ export const getLang = () => currentLang;
 // t("travel.photo", { n: 1, total: 5 }) vult {n} en {total} in.
 export const t = (key, params) => (currentDict ? translate(currentDict, key, params) : null);
 
-export async function setLang(lang, { persist = true } = {}) {
+async function setLang(lang, { persist = true } = {}) {
   if (!SUPPORTED.includes(lang)) lang = DEFAULT_LANG;
   // Bij een trage verbinding kan een eerder verzoek later binnenkomen. Alleen het laatste telt.
   const request = ++lastRequest;

@@ -38,7 +38,7 @@ Zonder Maps-configuratie toont de reissectie een lijst met landen in plaats van 
 
 ## Lint en tests
 
-Eenmalig installeren:
+Je hebt Node 26 nodig (zie `.nvmrc`). Eenmalig installeren:
 
 ```sh
 npm install
@@ -51,11 +51,15 @@ Daarna:
 | --- | --- |
 | `npm run check` | html-validate voor de HTML en check-i18n voor de vertalingen, paden, chips en de hash in de Content-Security-Policy |
 | `npm run lint` | ESLint voor `js/`, `scripts/` en `tests/`, en Stylelint voor `css/` |
+| `npm run format` | Zet de opmaak van CSS, JavaScript, JSON en YAML goed met Prettier. `npm run format:check` controleert alleen |
+| `npm run knip` | Zoekt ongebruikte bestanden, exports en pakketten |
 | `npm test` | Unittests met Vitest en property-based tests met fast-check voor de pure functies in `js/format.js` en `js/map-camera.js` |
 | `npm run e2e` | End-to-end-tests met Playwright in Chromium op desktop, WebKit (iPhone 15) en Chromium met Android-emulatie (Pixel 7). Ze testen onder meer de taal, de projecten, de navigatie en de landenlijst, en axe-core controleert de toegankelijkheid (WCAG 2.2 A en AA) |
 | `npm run monkey` | Een minuut willekeurige interactie met gremlins.js. De test faalt bij een fout in de console |
 
 Playwright start zelf een lokale server. De tests gebruiken een nepconfiguratie voor Maps en blokkeren al het verkeer naar buiten, dus er is geen sleutel nodig. De monkey-test gebruikt lokaal een vaste seed en in CI elke run een andere. De seed staat in de testnaam, een fout herhaal je met `MONKEY_SEED=<seed> npm run monkey` (in PowerShell: `$env:MONKEY_SEED=<seed>; npm run monkey`).
+
+`npm install` zet ook een Git-hook klaar die elk commitbericht controleert met Commitlint (Conventional Commits).
 
 ## Google Maps-sleutel
 
@@ -73,7 +77,12 @@ Bij een push naar `main` draaien eerst de controles, en alleen als die slagen ga
 - **html-validate** controleert `index.html` en `404.html`.
 - **check-i18n** controleert of `nl.json` en `en.json` dezelfde sleutels hebben, of de HTML overeenkomt met de Nederlandse teksten, of de assetpaden bestaan, of de chips van elk project gelijk zijn in het paneel en de modal, of de hash in de Content-Security-Policy bij het inline script past en of er nergens op de site een lang gedachtestreepje staat.
 - **lychee** controleert interne links, ankers en assets. Externe links worden ook gecontroleerd, maar geven alleen een waarschuwing.
+- **Prettier** controleert de opmaak en **Knip** zoekt ongebruikte code.
+- **Commitlint** controleert de commitberichten. Op `main` geeft een fout alleen een waarschuwing. Commits van Dependabot worden overgeslagen.
+- **npm audit** waarschuwt bij kwetsbare pakketten van niveau hoog of kritiek.
 - **Lint**, **unittests** en **end-to-end-tests** draaien als aparte jobs. Bij een fout in de end-to-end-tests wordt het Playwright-rapport bewaard.
 - De **monkey-test** geeft bij een fout alleen een waarschuwing en houdt de uitrol niet tegen.
+
+CodeQL zoekt bij elke push naar `main`, bij elke pull request en elke week naar beveiligingsfouten in de JavaScript. Dat houdt de uitrol niet tegen.
 
 Na elke uitrol meet Lighthouse de live site. Een score onder 90 geeft een waarschuwing en houdt niets tegen.

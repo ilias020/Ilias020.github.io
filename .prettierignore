@@ -1,0 +1,4 @@
+# HTML volgt html-validate (dat wil bijvoorbeeld geen <img />), Markdown houdt zijn eigen tabellen.
+*.html
+*.md
+package-lock.json

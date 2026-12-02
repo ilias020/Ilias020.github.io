@@ -1,0 +1,6 @@
+{
+  "$schema": "https://unpkg.com/knip@6/schema.json",
+  "entry": ["tests/**/*.{test,spec}.js"],
+  "project": ["js/**/*.js", "scripts/**/*.mjs", "tests/**/*.js", "*.config.js"],
+  "ignore": ["js/maps-config.example.js"]
+}
