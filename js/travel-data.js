@@ -50,7 +50,10 @@ const PHOTO_SIZES = {
 // De breedte van de kleine versies (*-480.webp).
 export const SMALL_WIDTH = 480;
 
-/** @type {(file: string, city: Name) => Photo} */
+/**
+ * Maakt de paden en maten van een foto, zodat een foto hieronder maar één naam nodig heeft.
+ * @type {(file: string, city: Name) => Photo}
+ */
 const photo = (file, city) => {
   const [width, height] = PHOTO_SIZES[file];
   return { src: `assets/reizen/${file}.webp`, srcSmall: `assets/reizen/${file}-${SMALL_WIDTH}.webp`, width, height, city };

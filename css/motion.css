@@ -1,3 +1,5 @@
+/* Animaties staan bijna allemaal hier, in het laatste stijlblad, en alleen voor wie beweging toestaat. Ze gebruiken vooral
+   transform en opacity, omdat de browser de pagina daarvoor niet opnieuw hoeft in te delen. */
 @keyframes rise {
   from {
     opacity: 0;
@@ -78,12 +80,14 @@
     animation-delay: 420ms;
   }
 
+  /* In de HTML heeft elke lijn pathLength="1", zodat één animatie bij elke lengte past. */
   .tag__icon > * {
     stroke-dasharray: 1;
     animation: draw 900ms var(--ease-in-out) backwards;
     animation-delay: calc(var(--tag-delay) + 250ms);
   }
 
+  /* De class komt uit JavaScript. Zonder script blijft de inhoud dus zichtbaar. */
   .reveal-ready [data-reveal]:not(.is-visible) {
     opacity: 0;
   }

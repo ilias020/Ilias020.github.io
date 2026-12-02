@@ -15,6 +15,7 @@
   min-height: calc(var(--header-control) - 2 * var(--segmented-pad) - 2 * var(--border-width));
 }
 
+/* Zonder JavaScript waar het kan. Andere browsers krijgen de class is-scrolled uit js/nav.js. */
 @supports (animation-timeline: scroll()) {
   .site-header {
     animation: header-divider linear both;
@@ -218,6 +219,7 @@
 }
 
 @media (max-width: 22.5rem) {
+  /* Te weinig ruimte voor de naam, maar de link houdt zo zijn naam voor schermlezers. */
   .brand__name {
     position: absolute;
     width: 1px;
@@ -319,6 +321,7 @@
   height: 1.125rem;
 }
 
+/* De vaste hoogte voorkomt dat de footer verspringt als de melding verschijnt. */
 .site-footer__status {
   min-height: 1.5em;
   font-size: var(--step-small);
@@ -361,6 +364,7 @@
   text-align: center;
 }
 
+/* Decoratie: niet aan te klikken en niet te selecteren, zodat het de tekst erboven niet in de weg zit. */
 .hero__watermark {
   position: absolute;
   top: var(--space-8);
@@ -422,6 +426,7 @@
   letter-spacing: -0.01em;
 }
 
+/* Een container query, omdat de ruimte voor de kaarten telt en niet de breedte van het scherm. */
 .work > .container {
   container: work / inline-size;
 }
@@ -481,6 +486,7 @@
   gap: var(--space-7) var(--space-10);
 }
 
+/* display: flex zou het hidden-attribuut overschrijven. */
 .project-panel[hidden] {
   display: none;
 }
@@ -791,6 +797,7 @@
   padding-block: var(--section-space);
 }
 
+/* Meerdere onderdelen hebben een eigen display, en die zou het hidden-attribuut overschrijven. */
 .travel [hidden] {
   display: none !important;
 }
@@ -824,6 +831,7 @@
   gap: var(--space-5);
 }
 
+/* De vaste verhouding houdt de ruimte vrij, zodat de pagina niet verspringt als de kaart laadt. */
 .travel__map {
   position: relative;
   flex: 999 1 37.5rem;
@@ -842,6 +850,7 @@
   background: var(--color-card);
 }
 
+/* !important, omdat Google zelf position: relative op dit element zet. */
 .travel__canvas {
   position: absolute !important;
   inset: 0;
@@ -1078,6 +1087,7 @@
   margin-top: auto;
 }
 
+/* pan-y laat verticaal scrollen aan de browser over, zodat alleen een horizontale veeg van foto wisselt. */
 .carousel {
   position: relative;
   aspect-ratio: 4 / 5;
@@ -1157,6 +1167,7 @@
   opacity: 1;
 }
 
+/* Zonder muis is er geen hover, dus dan zijn de pijlen altijd zichtbaar. */
 @media (hover: none) {
   .carousel__arrow {
     opacity: 1;
@@ -1174,6 +1185,7 @@
   gap: 0.125rem;
 }
 
+/* Het klikvlak is 24 px, het minimum van WCAG 2.2. Alleen het zichtbare streepje is kleiner. */
 .carousel__dot {
   display: grid;
   place-items: center;

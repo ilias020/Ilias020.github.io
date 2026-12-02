@@ -75,6 +75,8 @@
   color: var(--color-accent);
 }
 
+/* Gedeeld door het menu en de taalschakelaar. De indicator schuift met transform, omdat de browser
+   de pagina dan niet opnieuw hoeft in te delen. Daarom zijn alle vakken even breed. */
 .segmented {
   --segmented-pad: 0.3125rem;
   --segmented-active: 0;
@@ -219,6 +221,7 @@
   --chip-tile: var(--color-bg);
 }
 
+/* De HTML geeft de merkkleur mee. Technieken zonder logo krijgen de accentkleur. */
 .chip {
   --logo: var(--brand, var(--color-accent));
 
@@ -474,6 +477,7 @@
   transition: transform var(--duration-base) var(--ease-out);
 }
 
+/* Op aanraakschermen blijft een hover-effect hangen na een tik. */
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .project-card:hover {
     transform: translateY(-6px);
@@ -492,6 +496,7 @@
   }
 }
 
+/* dvh telt de adresbalk op mobiel mee, zodat de onderkant van het venster zichtbaar blijft. */
 .modal {
   --modal-margin: clamp(0.75rem, 3vw, 2.5rem);
   --modal-pad: clamp(1.25rem, 3.5vw, 3rem);
@@ -526,6 +531,7 @@
   padding: var(--space-6) var(--modal-pad) var(--modal-pad);
 }
 
+/* Blijft in beeld bij het scrollen. De negatieve marge voorkomt dat de knop een eigen rij inneemt. */
 .modal__close {
   position: sticky;
   top: var(--space-4);
@@ -631,6 +637,7 @@
   color: var(--color-text);
 }
 
+/* Anders scrolt de pagina achter het venster mee. */
 html:has(.modal[open]) {
   overflow: hidden;
 }

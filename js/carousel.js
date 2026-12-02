@@ -8,6 +8,7 @@ import { localName, placeName, text } from "./travel-places.js";
 const SWIPE_THRESHOLD = 40;
 
 /**
+ * De carrousel met foto's. Via onChange weet de kaart welke stad in beeld is, zonder dat de carrousel de kaart kent.
  * @param {HTMLElement} root
  * @param {HTMLElement} dots
  * @param {{ onChange?: (city: Name) => void }} [options]
@@ -22,7 +23,10 @@ export function createCarousel(root, dots, { onChange } = {}) {
   let slides = [];
   let index = 0;
 
-  /** @type {(position: number) => void} */
+  /**
+   * Laadt een foto pas als hij nodig is, want een land heeft er al snel vijf.
+   * @type {(position: number) => void}
+   */
   const load = (position) => {
     if (!place) return;
     const img = slides[wrapIndex(position, slides.length)];
@@ -43,6 +47,7 @@ export function createCarousel(root, dots, { onChange } = {}) {
       img.setAttribute("aria-hidden", String(n !== index));
     });
     load(index);
+    // De volgende foto staat alvast klaar, zodat doorklikken niet hapert.
     if (slides.length > 1) load(index + 1);
     counter.textContent = `${index + 1} / ${slides.length}`;
     city.textContent = localName(place.photos[index].city);
@@ -109,6 +114,7 @@ export function createCarousel(root, dots, { onChange } = {}) {
   /** @type {number | null} */
   let startX = null;
   root.addEventListener("pointerdown", (event) => {
+    // Alleen vegen met een vinger of pen. Met de muis zijn er de pijlen.
     if (event.pointerType !== "mouse") startX = event.clientX;
   });
   root.addEventListener("pointerup", (event) => {

@@ -3,10 +3,17 @@ import { wrapIndex } from "./format.js";
 
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-/** @type {(element: Element) => HTMLElement} */
+/**
+ * aria-controls is nodig voor schermlezers en wijst ook hier het paneel of venster aan, zodat er één bron is.
+ * @type {(element: Element) => HTMLElement}
+ */
 const controlledBy = (element) => find(document, `#${element.getAttribute("aria-controls")}`);
 
-/** @param {HTMLElement} tablist */
+/**
+ * Volgt het toetsenbordpatroon van WAI-ARIA voor tabs: alleen de gekozen tab zit in de tabvolgorde, de rest
+ * bereik je met de pijltjes.
+ * @param {HTMLElement} tablist
+ */
 function initTabs(tablist) {
   /** @type {HTMLElement[]} */
   const tabs = [.../** @type {NodeListOf<HTMLElement>} */ (tablist.querySelectorAll('[role="tab"]'))];
@@ -31,6 +38,7 @@ function initTabs(tablist) {
       other.tabIndex = isActive ? 0 : -1;
       controlledBy(other).hidden = !isActive;
     }
+    // preventScroll, omdat bringIntoRow de kaart zelf netjes in de rij schuift.
     if (focus) tab.focus({ preventScroll: true });
     bringIntoRow(tab);
   };
@@ -73,6 +81,9 @@ function initTabs(tablist) {
   });
 }
 
+/**
+ * Gebruikt het dialog-element, omdat de browser dan zelf focus en Escape regelt.
+ */
 function initModals() {
   /** @type {HTMLElement | null} */
   let opener = null;
@@ -85,6 +96,7 @@ function initModals() {
       const dialog = /** @type {HTMLDialogElement} */ (controlledBy(openButton));
       opener = openButton;
       dialog.showModal();
+      // Anders opent het venster op de plek waar je het de vorige keer achterliet.
       dialog.scrollTop = 0;
       return;
     }
@@ -94,6 +106,7 @@ function initModals() {
       return;
     }
 
+    // Een klik op de achtergrond komt bij het dialog-element zelf aan. De inhoud vult het hele venster.
     if (target instanceof HTMLDialogElement && target.open) {
       target.close();
     }
@@ -107,6 +120,9 @@ function initModals() {
   }
 }
 
+/**
+ * Zet de projectkaarten en vensters aan. Het venster werkt los van de tabs.
+ */
 export function initProjects() {
   /** @type {HTMLElement | null} */
   const tablist = document.querySelector("[data-project-tabs]");

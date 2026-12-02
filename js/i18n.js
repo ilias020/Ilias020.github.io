@@ -19,7 +19,11 @@ let currentDict = null;
 /** @type {() => void} */
 let markReady;
 
-/** @type {Promise<void>} */
+/**
+ * Klaar zodra de teksten er zijn of het laden mislukt is. De reissectie wacht hierop, want die bouwt zijn
+ * teksten in JavaScript op. Ook bij een fout is ready klaar, anders zou die sectie leeg blijven.
+ * @type {Promise<void>}
+ */
 export const ready = new Promise((resolve) => {
   markReady = resolve;
 });
@@ -60,7 +64,11 @@ const remember = (lang) => {
   clearUrlLang();
 };
 
-/** @type {(lang: Lang) => Promise<Dict>} */
+/**
+ * Bewaart het verzoek in plaats van het resultaat, zodat twee snelle klikken hetzelfde bestand niet twee keer
+ * ophalen. Een mislukt verzoek gaat weg, zodat een nieuwe klik het opnieuw probeert.
+ * @type {(lang: Lang) => Promise<Dict>}
+ */
 const load = (lang) => {
   let request = dictionaries.get(lang);
   if (!request) {
@@ -84,7 +92,10 @@ const translate = (dict, key, params) => {
 /** @type {(selector: string) => NodeListOf<HTMLElement>} */
 const allElements = (selector) => document.querySelectorAll(selector);
 
-/** @type {(dict: Dict) => void} */
+/**
+ * Vervangt alleen teksten die gevonden zijn, zodat bij een ontbrekende sleutel de oude tekst blijft staan.
+ * @type {(dict: Dict) => void}
+ */
 const apply = (dict) => {
   for (const element of allElements("[data-i18n]")) {
     const value = translate(dict, element.dataset.i18n ?? "");
@@ -92,6 +103,7 @@ const apply = (dict) => {
   }
   for (const element of allElements("[data-i18n-html]")) {
     const value = translate(dict, element.dataset.i18nHtml ?? "");
+    // innerHTML is hier veilig, omdat de teksten alleen uit onze eigen JSON-bestanden komen.
     if (value !== null) element.innerHTML = value;
   }
   for (const element of allElements("[data-i18n-attr]")) {
@@ -118,11 +130,15 @@ const syncSwitch = (lang) => {
 
 export const getLang = () => currentLang;
 
-// t("travel.photo", { n: 1, total: 5 }) vult {n} en {total} in.
-/** @type {(key: string, params?: Params) => string | null} */
+/**
+ * t("travel.photo", { n: 1, total: 5 }) vult {n} en {total} in.
+ * Geeft null terug zolang de teksten nog laden.
+ * @type {(key: string, params?: Params) => string | null}
+ */
 export const t = (key, params) => (currentDict ? translate(currentDict, key, params) : null);
 
 /**
+ * Wisselt pas van taal als alle teksten binnen zijn, zodat de pagina nooit half vertaald is.
  * @param {string} value
  * @param {{ persist?: boolean }} [options]
  */
@@ -156,6 +172,9 @@ async function setLang(value, { persist = true } = {}) {
   }
 }
 
+/**
+ * Zet de taal bij het laden. De HTML is al Nederlands, dus voor die taal hoeft de pagina nergens op te wachten.
+ */
 export async function initI18n() {
   const group = document.querySelector("[data-lang-switch]");
   group?.addEventListener("click", (event) => {
@@ -163,6 +182,7 @@ export async function initI18n() {
     const button = /** @type {Element} */ (event.target).closest("[data-lang]");
     const lang = button?.dataset.lang;
     if (!lang) return;
+    // Wie via ?lang=en binnenkomt en op EN klikt, kiest die taal alsnog zelf.
     if (lang === requestedLang) remember(requestedLang);
     else setLang(lang);
   });

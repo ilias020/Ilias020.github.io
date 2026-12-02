@@ -1,3 +1,5 @@
+/* Eigen fontbestanden, zodat er voor de teksten geen verzoek naar een andere site nodig is.
+   Met swap is de tekst meteen leesbaar in het vervangfont. */
 @font-face {
   font-family: Fraunces;
   src: url("../assets/fonts/fraunces-latin-opsz-normal.woff2") format("woff2");
@@ -164,6 +166,7 @@ a {
   text-underline-offset: 0.2em;
 }
 
+/* Safari ziet een lijst zonder opsommingstekens niet als lijst. Daarom staat role="list" in de HTML. */
 ul[role="list"],
 ol[role="list"] {
   list-style: none;
@@ -175,6 +178,7 @@ ol[role="list"] {
   outline-offset: 3px;
 }
 
+/* De donkergroene rand valt weg op een donkere achtergrond. */
 .on-dark :focus-visible,
 .on-dark:focus-visible {
   outline-color: var(--color-accent-on-dark);
@@ -185,6 +189,8 @@ ol[role="list"] {
   color: var(--color-on-accent);
 }
 
+/* Verbergt de Nederlandse tekst tot het Engels geladen is. De animatie toont de pagina na 1,5 seconde
+   toch, zodat die niet leeg blijft als het script niet werkt. */
 .i18n-pending body {
   opacity: 0;
   animation: i18n-failsafe 0s 1.5s forwards;
@@ -201,6 +207,7 @@ ol[role="list"] {
   margin-inline: auto;
 }
 
+/* Met display: none zouden ook schermlezers de tekst overslaan. */
 .visually-hidden {
   position: absolute;
   width: 1px;

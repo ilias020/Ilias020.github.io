@@ -2,7 +2,11 @@ import { find } from "./dom.js";
 
 const NONE = -1;
 
-/** @param {HTMLElement} nav */
+/**
+ * Houdt de indicator in het menu gelijk met de sectie in beeld. IntersectionObserver hoeft daarvoor niet bij
+ * elke scroll posities te meten.
+ * @param {HTMLElement} nav
+ */
 function initIndicator(nav) {
   const pill = find(nav, ".segmented");
   const indicator = find(pill, ".segmented__indicator");
@@ -27,8 +31,10 @@ function initIndicator(nav) {
   const setActive = (index) => {
     if (index === current) return;
     if (current === NONE) {
+      // De eerste keer verschijnt de indicator meteen op zijn plek, in plaats van er vanaf links naartoe te schuiven.
       indicator.style.transition = "none";
       pill.style.setProperty("--segmented-active", String(Math.max(index, 0)));
+      // Dwingt de browser om de nieuwe plek te verwerken voordat de animatie weer aangaat.
       indicator.getBoundingClientRect();
       indicator.style.transition = "";
     } else if (index !== NONE) {
@@ -47,6 +53,7 @@ function initIndicator(nav) {
   let footerRatio = 0;
 
   const resolve = () => {
+    // Onderaan de pagina komt de footer soms niet tot de middellijn, dus telt hoeveel ervan in beeld is.
     if (contact && footerRatio >= 0.5) return contact.index;
     const visible = sections.filter(({ element }) => intersecting.has(element));
     return visible.length ? visible[visible.length - 1].index : NONE;
@@ -89,8 +96,10 @@ function initIndicator(nav) {
   links.forEach((link, index) => {
     link.addEventListener("click", () => {
       setActive(index);
+      // Anders springt de indicator tijdens het scrollen langs alle secties ertussen.
       locked = true;
       clearTimeout(unlockTimer);
+      // Niet elke browser kent scrollend, en zonder scrollen komt dat signaal niet.
       unlockTimer = setTimeout(unlock, 1200);
     });
   });
@@ -102,16 +111,20 @@ function initIndicator(nav) {
   }
 }
 
-// Toont een lijn onder de header zodra je scrolt. De meeste browsers doen dat met alleen CSS.
-/** @param {HTMLElement} header */
+/**
+ * Toont een lijn onder de header zodra je scrolt. De meeste browsers doen dat met alleen CSS.
+ * @param {HTMLElement} header
+ */
 function createDivider(header) {
   if (CSS.supports("animation-timeline: scroll()")) return () => {};
   return () => header.classList.toggle("is-scrolled", window.scrollY > 8);
 }
 
-// Op smalle schermen neemt de header twee rijen in. Hij schuift weg bij naar beneden scrollen en
-// komt terug zodra je omhoog scrolt, bovenaan de pagina of als er iets in de header focus krijgt.
-/** @param {HTMLElement} header */
+/**
+ * Op smalle schermen neemt de header twee rijen in. Hij schuift weg bij naar beneden scrollen en
+ * komt terug zodra je omhoog scrolt, bovenaan de pagina of als er iets in de header focus krijgt.
+ * @param {HTMLElement} header
+ */
 function createAutoHide(header) {
   const compact = window.matchMedia("(max-width: 64rem)");
   const THRESHOLD = 6;
@@ -129,13 +142,17 @@ function createAutoHide(header) {
       lastY = y;
       return;
     }
+    // Een kleine beweging van je vinger mag de header niet laten flikkeren.
     if (Math.abs(delta) < THRESHOLD) return;
     header.classList.toggle("is-hidden", delta > 0);
     lastY = y;
   };
 }
 
-/** @param {HTMLElement} header */
+/**
+ * Eén scroll-listener voor beide onderdelen, hoogstens één keer per beeld, zodat scrollen soepel blijft.
+ * @param {HTMLElement} header
+ */
 function initHeader(header) {
   const syncDivider = createDivider(header);
   const syncAutoHide = createAutoHide(header);
@@ -156,6 +173,9 @@ function initHeader(header) {
   syncDivider();
 }
 
+/**
+ * Zet het menu en de header aan. Ze werken los van elkaar, dus zonder de een werkt de ander nog.
+ */
 export function initNav() {
   /** @type {HTMLElement | null} */
   const nav = document.querySelector("[data-site-nav]");

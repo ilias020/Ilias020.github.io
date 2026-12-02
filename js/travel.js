@@ -12,9 +12,15 @@ const MAP_TIMEOUT = 10000;
 // Begin ruim voordat de reissectie in beeld komt met laden.
 const MAP_ROOT_MARGIN = "1200px 0px";
 
-/** @type {() => Promise<Partial<MapsConfig>>} */
+/**
+ * Dynamisch geladen, omdat het bestand lokaal en in CI mag ontbreken. Zonder sleutel verschijnt de landenlijst.
+ * @type {() => Promise<Partial<MapsConfig>>}
+ */
 const loadConfig = () => import("./maps-config.js").then(({ mapsConfig }) => mapsConfig).catch(() => ({}));
 
+/**
+ * Verbindt de kaart, de carrousel en de landenlijst. Die drie kennen elkaar niet, dus zonder kaart werkt de rest.
+ */
 export function initTravel() {
   /** @type {HTMLElement | null} */
   const section = document.querySelector("[data-travel]");
@@ -113,6 +119,7 @@ export function initTravel() {
       useFallback();
     };
     const timer = setTimeout(() => fail(new Error("Google Maps laadde niet op tijd")), MAP_TIMEOUT);
+    // Een geweigerde sleutel meldt Google alleen via deze functie, niet als gewone fout.
     window.gm_authFailure = () => fail(new Error("Google Maps weigerde de sleutel"));
     try {
       const created = await createMap(canvas, mapsConfig, {
@@ -138,6 +145,7 @@ export function initTravel() {
       useFallback();
       return;
     }
+    // De kaart is zwaar en staat ver naar beneden, dus hij laadt pas als je in de buurt komt.
     preconnect();
     const observer = new IntersectionObserver(
       ([entry]) => {

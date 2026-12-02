@@ -1,3 +1,4 @@
+/* Alle waarden staan op één plek, zodat een kleur of maat op de hele site tegelijk verandert. */
 :root {
   /* Kleuren */
   --color-bg: #f1f0eb;
@@ -93,6 +94,8 @@
   --gutter: clamp(1.25rem, 4vw, 3rem);
   --container-max: 77.5rem;
   --section-space: clamp(4rem, 2.5rem + 5vw, 6rem);
+
+  /* Ruimte boven een anker, zodat de vaste header de kop niet bedekt. */
   --header-offset: 6rem;
 
   /* Afronding */
@@ -104,6 +107,8 @@
 
   /* Randen en klikvlakken */
   --border-width: 1px;
+
+  /* 44 px, zodat knoppen ook met een vinger goed te raken zijn. */
   --target-min: 2.75rem;
   --header-control: 3rem;
 
@@ -123,6 +128,7 @@
   --z-modal: 50;
 }
 
+/* Wie minder beweging wil, krijgt overgangen zonder duur. De eindstand blijft gelijk. */
 @media (prefers-reduced-motion: reduce) {
   :root {
     --duration-fast: 0ms;

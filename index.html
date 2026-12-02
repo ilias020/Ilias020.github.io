@@ -2,7 +2,11 @@
 <html lang="nl">
   <head>
     <meta charset="utf-8">
+    <!-- GitHub Pages laat geen eigen HTTP-headers toe, dus de Content-Security-Policy staat hier.
+         De hash hoort bij het kleine script hieronder (check-i18n controleert dat). Google Maps heeft 'wasm-unsafe-eval',
+         blob-workers en inline stijlen nodig. De site gebruikt zelf ook inline stijlen, voor de merkkleuren. -->
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Ffwz+rdCqBGQqEhkuYuaKprn6rqFYs0SLsd6R6yzhLE=' 'wasm-unsafe-eval' https://maps.googleapis.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://*.googleapis.com https://*.gstatic.com https://*.google.com; connect-src 'self' https://*.googleapis.com https://*.gstatic.com https://*.google.com; worker-src blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
+    <!-- Niet no-referrer: de Maps-sleutel werkt alleen als Google het domein kan zien. -->
     <meta name="referrer" content="strict-origin-when-cross-origin">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title data-i18n="meta.title">Ilias Merbout · Full-stack developer</title>
@@ -26,6 +30,8 @@
     <meta property="og:locale" content="nl_NL">
     <meta property="og:locale:alternate" content="en_US">
     <meta name="twitter:card" content="summary_large_image">
+    <!-- Draait voor de eerste weergave, zodat een bezoeker in het Engels niet eerst Nederlands ziet.
+         De try is nodig omdat localStorage geblokkeerd kan zijn. -->
     <script>
       try {
         var lang = new URLSearchParams(location.search).get("lang");
@@ -36,6 +42,7 @@
         }
       } catch (error) {}
     </script>
+    <!-- De browser ontdekt fonts anders pas na de CSS. -->
     <link rel="preload" href="assets/fonts/fraunces-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="assets/fonts/fraunces-latin-opsz-italic.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="assets/fonts/hanken-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -44,6 +51,8 @@
     <link rel="stylesheet" href="css/components.css">
     <link rel="stylesheet" href="css/sections.css">
     <link rel="stylesheet" href="css/motion.css">
+    <!-- Zonder build-stap ontdekt de browser modules pas een voor een. Zo laden ze tegelijk.
+         maps-config.js staat er niet bij, omdat dat bestand lokaal mag ontbreken. -->
     <link rel="modulepreload" href="js/carousel.js">
     <link rel="modulepreload" href="js/contact.js">
     <link rel="modulepreload" href="js/dom.js">
@@ -69,6 +78,7 @@
           <span class="brand__name">Ilias Merbout<span class="brand__dot">.</span></span>
         </a>
 
+        <!-- Reizen heeft geen eigen menu-item. Met data-nav-also telt die sectie mee bij Over mij. -->
         <nav class="site-nav" aria-label="Hoofdnavigatie" data-i18n-attr="aria-label:a11y.mainNav" data-site-nav>
           <div class="segmented" data-active="none">
             <span class="segmented__indicator" aria-hidden="true"></span>
@@ -139,6 +149,7 @@
             <h2 id="work-title" class="section-head__title" data-i18n-html="work.title">Projecten waar ik <span class="accent">trots</span> op ben</h2>
           </div>
 
+          <!-- Echte tabs met ARIA, zodat schermlezers en toetsenbord de kaarten als één keuze behandelen. -->
           <div class="project-tabs" role="tablist" aria-label="Projecten" data-i18n-attr="aria-label:a11y.projects" data-project-tabs>
             <button class="project-card" data-reveal type="button" role="tab" id="tab-nimbus" aria-selected="true" aria-controls="panel-nimbus">
               <span class="project-card__stage">
@@ -462,6 +473,8 @@
           </div>
 
           <div class="travel__layout" data-reveal>
+            <!-- De knop is pas nodig na het inzoomen op een land, de lijst alleen als de kaart niet laadt.
+                 Daarom zijn beide eerst verborgen. -->
             <div class="travel__map" data-travel-map>
               <p class="travel__loading" data-i18n="travel.loading" data-travel-loading>Kaart laden…</p>
               <section class="travel__canvas" aria-label="Kaart met mijn reizen" data-i18n-attr="aria-label:travel.map" data-travel-canvas></section>
@@ -470,6 +483,7 @@
             </div>
 
             <article class="travel-card">
+              <!-- Een schermlezer hoort zo welk land gekozen is, ook na een klik op de kaart. -->
               <div class="travel-card__head" aria-live="polite">
                 <p class="kicker" data-travel-tag></p>
                 <h3 class="travel-card__title" data-travel-name>Kroatië</h3>

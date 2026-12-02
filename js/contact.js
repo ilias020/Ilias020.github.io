@@ -2,6 +2,9 @@ import { t } from "./i18n.js";
 
 const MESSAGE_TIME = 4000;
 
+/**
+ * De knop kopieert het e-mailadres. Kan dat niet, dan toont de melding het adres, zodat je het zelf kunt kopiëren.
+ */
 export function initContact() {
   /** @type {HTMLElement | null} */
   const button = document.querySelector("[data-copy-email]");
@@ -13,6 +16,7 @@ export function initContact() {
   /** @type {(message: string) => void} */
   const show = (message) => {
     status.textContent = message;
+    // Anders wist de timer van een eerdere klik de nieuwe melding te vroeg.
     clearTimeout(timer);
     timer = setTimeout(() => {
       status.textContent = "";
@@ -29,6 +33,7 @@ export function initContact() {
     }
   });
 
+  // Een melding in de oude taal zou na een wissel blijven staan.
   document.addEventListener("languagechange", () => {
     clearTimeout(timer);
     status.textContent = "";

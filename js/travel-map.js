@@ -27,7 +27,10 @@ const average = (cities) => ({
   lat: cities.reduce((sum, city) => sum + city.position.lat, 0) / cities.length,
   lng: cities.reduce((sum, city) => sum + city.position.lng, 0) / cities.length,
 });
-/** @type {(place: Place) => Position} */
+/**
+ * Het gemiddelde van de steden, tenzij een land een eigen plek voor de pin heeft.
+ * @type {(place: Place) => Position}
+ */
 const pinPosition = (place) => place.pin ?? average(place.cities);
 /** @type {(cities: City[]) => Bounds} */
 const boundsOf = (cities) => ({
@@ -37,6 +40,10 @@ const boundsOf = (cities) => ({
   west: Math.min(...cities.map((city) => city.position.lng)),
 });
 
+/**
+ * Legt de verbinding met Google alvast klaar. Dat gebeurt hier en niet in de HTML, omdat zonder sleutel geen
+ * verbinding nodig is.
+ */
 export const preconnect = () => {
   for (const href of MAPS_ORIGINS) {
     const link = document.createElement("link");
@@ -46,9 +53,11 @@ export const preconnect = () => {
   }
 };
 
-// Google kiest de taal van de kaartlabels bij het laden van het script en kan die daarna niet wisselen.
-// Na een taalwissel blijven de labels op de kaart dus in de eerste taal; de pinnen wisselen wel mee.
-/** @type {(apiKey: string) => Promise<void>} */
+/**
+ * Google kiest de taal van de kaartlabels bij het laden van het script en kan die daarna niet wisselen.
+ * Na een taalwissel blijven de labels op de kaart dus in de eerste taal; de pinnen wisselen wel mee.
+ * @type {(apiKey: string) => Promise<void>}
+ */
 const loadMapsApi = (apiKey) =>
   new Promise((resolve, reject) => {
     const callback = "__travelMapReady";
@@ -70,6 +79,8 @@ const lerp = (from, to, progress) => from + (to - from) * progress;
 const easeInOut = (progress) => (progress < 0.5 ? 4 * progress ** 3 : 1 - (-2 * progress + 2) ** 3 / 2);
 
 /**
+ * Bouwt de kaart en geeft alleen terug wat de reissectie nodig heeft. De kaart meldt klikken via de opties,
+ * zodat hij niets van de rest van de pagina hoeft te weten.
  * @param {HTMLElement} container
  * @param {MapsConfig} mapsConfig
  * @param {MapOptions} options
@@ -98,7 +109,10 @@ export async function createMap(container, mapsConfig, { onSelect, onCity, inset
 
   let frame = 0;
   let flying = false;
-  /** @type {(target: Camera) => void} */
+  /**
+   * Beweegt de kaart zelf, omdat Google bij een grote sprong zonder animatie verspringt.
+   * @type {(target: Camera) => void}
+   */
   const fly = (target) => {
     cancelAnimationFrame(frame);
     flying = false;
@@ -165,7 +179,10 @@ export async function createMap(container, mapsConfig, { onSelect, onCity, inset
   /** @type {(a: Name | null, b: Name | null) => boolean} */
   const sameCity = (a, b) => a !== null && b !== null && localName(a) === localName(b);
 
-  /** @type {(position: Position) => boolean} */
+  /**
+   * Zo beweegt de kaart niet onnodig als de stad al goed zichtbaar is.
+   * @type {(position: Position) => boolean}
+   */
   const isInView = (position) => {
     const bounds = map.getBounds();
     if (!bounds) return true;
@@ -219,12 +236,16 @@ export async function createMap(container, mapsConfig, { onSelect, onCity, inset
     path: [findPlace(HOME).cities[0].position, findPlace(SOON).cities[0].position],
     geodesic: true,
     clickable: false,
+    // Google kent geen stippellijn, dus de lijn is onzichtbaar en bestaat uit herhaalde streepjes.
     strokeOpacity: 0,
     icons: [{ icon: { path: "M 0,-1 0,1", strokeOpacity: 1, strokeColor: accent, scale: 2.5 }, offset: "0", repeat: "10px" }],
   });
 
   let routeFrame = 0;
   let inView = false;
+  /**
+   * De stippellijn loopt alleen als hij in beeld is en bewegen mag. Dat spaart rekenkracht en batterij.
+   */
   const animateRoute = () => {
     cancelAnimationFrame(routeFrame);
     if (!inView || reducedMotion.matches) return;
@@ -299,6 +320,7 @@ export async function createMap(container, mapsConfig, { onSelect, onCity, inset
   };
 
   translate();
+  // Pas klaar als de tegels er zijn, zodat de bezoeker geen halve kaart ziet.
   await loaded;
   return { showOverview, focus, highlight, selectCity, translate };
 }
