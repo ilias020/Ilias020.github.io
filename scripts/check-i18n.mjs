@@ -70,6 +70,24 @@ if (!csp) {
   }
 }
 
+// Elk project toont zijn technieken twee keer: in het paneel en in de modal.
+const chipsOf = (id) => {
+  const start = html.indexOf(`id="${id}"`);
+  if (start === -1) return null;
+  const end = html.slice(start + 1).search(/\sid="(?:panel|modal)-[a-z]+"/);
+  const part = end === -1 ? html.slice(start) : html.slice(start, start + 1 + end);
+  const stack = part.match(/<ul class="stack"[^>]*>([\s\S]*?)<\/ul>/)?.[1] ?? "";
+  return (stack.match(/<li[\s\S]*?<\/li>/g) ?? []).map((chip) => chip.replace(/\s+/g, " "));
+};
+const projects = [...html.matchAll(/\sid="panel-([^"]+)"/g)].map(([, project]) => project);
+if (!projects.length) errors.push("index.html heeft geen projectpanelen");
+for (const project of projects) {
+  const panel = chipsOf(`panel-${project}`);
+  const modal = chipsOf(`modal-${project}`);
+  if (!modal) errors.push(`index.html mist "modal-${project}"`);
+  else if (!panel.length || panel.join("\n") !== modal.join("\n")) errors.push(`index.html: de chips van "${project}" ontbreken of verschillen tussen paneel en modal`);
+}
+
 const DASH = new RegExp("[\\u2013\\u2014]");
 for (const lang of languages) {
   for (const [key, value] of dictionaries[lang]) {

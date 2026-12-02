@@ -79,12 +79,19 @@ test.describe("cv", () => {
 });
 
 test.describe("kopieerknop", () => {
-  test("zet het e-mailadres op het klembord", async ({ page, context }) => {
-    await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+  // Niet elke browser laat een test het klembord lezen, dus de test vangt de aanroep af.
+  test("zet het e-mailadres op het klembord", async ({ page }) => {
+    await page.addInitScript(() => {
+      window.copied = [];
+      Object.defineProperty(navigator, "clipboard", {
+        configurable: true,
+        value: { writeText: async (text) => void window.copied.push(text) },
+      });
+    });
     await page.goto("/");
     await page.locator("[data-copy-email]").click();
     await expect(page.locator("[data-copy-status]")).toHaveText("E-mailadres gekopieerd");
-    expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(EMAIL);
+    expect(await page.evaluate(() => window.copied)).toEqual([EMAIL]);
   });
 
   test("toont het adres als kopiëren niet lukt", async ({ page }) => {
@@ -118,5 +125,76 @@ test.describe("reizen zonder kaart", () => {
     await expect(spain).toHaveAttribute("aria-pressed", "true");
     await expect(page.locator("[data-travel-name]")).toHaveText("Spanje");
     await expect(page.locator("[data-carousel-counter]")).toHaveText(/^1 \/ \d+$/);
+  });
+});
+
+test.describe("404-pagina", () => {
+  test("verschijnt bij een onbekend adres en brengt je terug naar de homepage", async ({ page }) => {
+    const response = await page.goto("/bestaat-niet");
+    expect(response.status()).toBe(404);
+    await expect(page.locator("h1")).toHaveText("Deze pagina bestaat niet.");
+
+    await page.locator(".btn--primary").click();
+    await expect(page).toHaveURL(/localhost:\d+\/$/);
+    await expect(page.locator("#hero-title")).toBeVisible();
+  });
+});
+
+test.describe("header op mobiel", () => {
+  test.use({ viewport: { width: 390, height: 844 } });
+
+  test("schuift weg bij omlaag scrollen en komt terug bij omhoog scrollen", async ({ page }) => {
+    await page.goto("/");
+    const header = page.locator("[data-site-header]");
+    const scrollTo = (top) => page.evaluate((y) => window.scrollTo({ top: y, behavior: "instant" }), top);
+    await expect(header).toBeInViewport();
+
+    await scrollTo(1500);
+    await expect(header).not.toBeInViewport();
+
+    await scrollTo(1300);
+    await expect(header).toBeInViewport();
+  });
+});
+
+test.describe("skip-link", () => {
+  test("wordt zichtbaar bij focus en brengt je naar de inhoud", async ({ page, browserName }) => {
+    await page.goto("/");
+    const link = page.locator(".skip-link");
+    await expect(link).not.toBeInViewport();
+
+    // WebKit slaat links met Tab standaard over, dus daar krijgt de link rechtstreeks focus.
+    if (browserName === "webkit") await link.focus();
+    else await page.keyboard.press("Tab");
+    await expect(link).toBeFocused();
+    await expect(link).toBeInViewport({ ratio: 1 });
+
+    await page.keyboard.press("Enter");
+    await expect(page).toHaveURL(/#main$/);
+
+    // De volgende Tab gaat verder in de inhoud en niet in de header.
+    if (browserName !== "webkit") {
+      await page.keyboard.press("Tab");
+      await expect(page.locator("main :focus")).toHaveCount(1);
+    }
+  });
+});
+
+test.describe("reduced motion", () => {
+  test.use({ contextOptions: { reducedMotion: "reduce" } });
+
+  test("zet animaties uit en laat de inhoud meteen zien", async ({ page }) => {
+    await page.goto("/");
+    const state = await page.evaluate(() => ({
+      animations: document
+        .getAnimations()
+        .filter((animation) => animation.effect.getComputedTiming().duration > 0)
+        .map((animation) => animation.animationName ?? animation.transitionProperty),
+      reveals: document.querySelectorAll("[data-reveal]").length,
+      hidden: [...document.querySelectorAll("[data-reveal]")].filter((element) => getComputedStyle(element).opacity !== "1").length,
+      scroll: getComputedStyle(document.documentElement).scrollBehavior,
+    }));
+    expect(state.reveals).toBeGreaterThan(0);
+    expect(state).toMatchObject({ animations: [], hidden: 0, scroll: "auto" });
   });
 });

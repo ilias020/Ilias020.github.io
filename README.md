@@ -42,20 +42,20 @@ Eenmalig installeren:
 
 ```sh
 npm install
-npx playwright install chromium
+npx playwright install chromium webkit
 ```
 
 Daarna:
 
 | Opdracht | Wat het doet |
 | --- | --- |
-| `npm run check` | html-validate voor de HTML en check-i18n voor de vertalingen, paden en de hash in de Content-Security-Policy |
+| `npm run check` | html-validate voor de HTML en check-i18n voor de vertalingen, paden, chips en de hash in de Content-Security-Policy |
 | `npm run lint` | ESLint voor `js/`, `scripts/` en `tests/`, en Stylelint voor `css/` |
 | `npm test` | Unittests met Vitest en property-based tests met fast-check voor de pure functies in `js/format.js` en `js/map-camera.js` |
-| `npm run e2e` | End-to-end-tests met Playwright in Chromium, op desktop en mobiel: taal wisselen, projecten, de modal, de cv-link, de kopieerknop en de landenlijst |
+| `npm run e2e` | End-to-end-tests met Playwright in Chromium op desktop, WebKit (iPhone 15) en Chromium met Android-emulatie (Pixel 7). Ze testen onder meer de taal, de projecten, de navigatie en de landenlijst, en axe-core controleert de toegankelijkheid (WCAG 2.2 A en AA) |
 | `npm run monkey` | Een minuut willekeurige interactie met gremlins.js. De test faalt bij een fout in de console |
 
-Playwright start zelf een lokale server. De tests gebruiken een nepconfiguratie voor Maps en blokkeren al het verkeer naar buiten, dus er is geen sleutel nodig. De monkey-test gebruikt een vaste seed, een fout herhaal je met `MONKEY_SEED=<seed> npm run monkey` (in PowerShell: `$env:MONKEY_SEED=<seed>; npm run monkey`).
+Playwright start zelf een lokale server. De tests gebruiken een nepconfiguratie voor Maps en blokkeren al het verkeer naar buiten, dus er is geen sleutel nodig. De monkey-test gebruikt lokaal een vaste seed en in CI elke run een andere. De seed staat in de testnaam, een fout herhaal je met `MONKEY_SEED=<seed> npm run monkey` (in PowerShell: `$env:MONKEY_SEED=<seed>; npm run monkey`).
 
 ## Google Maps-sleutel
 
@@ -71,7 +71,7 @@ De sleutel werkt alleen op dit domein en alleen voor de Maps JavaScript API.
 Bij een push naar `main` draaien eerst de controles, en alleen als die slagen gaat de site live:
 
 - **html-validate** controleert `index.html` en `404.html`.
-- **check-i18n** controleert of `nl.json` en `en.json` dezelfde sleutels hebben, of de HTML overeenkomt met de Nederlandse teksten, of de assetpaden bestaan, of de hash in de Content-Security-Policy bij het inline script past en of er nergens op de site een lang gedachtestreepje staat.
+- **check-i18n** controleert of `nl.json` en `en.json` dezelfde sleutels hebben, of de HTML overeenkomt met de Nederlandse teksten, of de assetpaden bestaan, of de chips van elk project gelijk zijn in het paneel en de modal, of de hash in de Content-Security-Policy bij het inline script past en of er nergens op de site een lang gedachtestreepje staat.
 - **lychee** controleert interne links, ankers en assets. Externe links worden ook gecontroleerd, maar geven alleen een waarschuwing.
 - **Lint**, **unittests** en **end-to-end-tests** draaien als aparte jobs. Bij een fout in de end-to-end-tests wordt het Playwright-rapport bewaard.
 - De **monkey-test** geeft bij een fout alleen een waarschuwing en houdt de uitrol niet tegen.

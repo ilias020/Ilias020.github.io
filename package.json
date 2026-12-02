@@ -11,10 +11,11 @@
     "lint:js": "eslint .",
     "lint:css": "stylelint \"css/**/*.css\"",
     "test": "vitest run",
-    "e2e": "playwright test --project=desktop --project=mobiel",
+    "e2e": "playwright test --project=desktop --project=iphone --project=pixel",
     "monkey": "playwright test --project=monkey"
   },
   "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
     "@eslint/js": "10.0.1",
     "@playwright/test": "1.65.2",
     "eslint": "10.16.0",

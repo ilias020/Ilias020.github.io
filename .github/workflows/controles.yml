@@ -104,8 +104,8 @@ jobs:
 
       - run: npm ci
 
-      - name: Chromium installeren
-        run: npx playwright install --with-deps chromium
+      - name: Chromium en WebKit installeren
+        run: npx playwright install --with-deps chromium webkit
 
       - name: Playwright
         run: npm run e2e
@@ -121,6 +121,8 @@ jobs:
   monkey:
     name: Monkey-test
     runs-on: ubuntu-latest
+    env:
+      MONKEY_SEED: ${{ github.run_id }}
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
         with:
@@ -143,7 +145,7 @@ jobs:
 
       - name: Waarschuwing bij een fout
         if: steps.monkey.outcome == 'failure'
-        run: echo "::warning title=Monkey-test::De monkey-test vond een fout. Zie de log van deze job; met dezelfde seed is de fout lokaal te herhalen."
+        run: echo "::warning title=Monkey-test::De monkey-test vond een fout met seed $MONKEY_SEED. Zie de log van deze job; lokaal herhaal je de fout met MONKEY_SEED=$MONKEY_SEED npm run monkey."
 
       - name: Rapport bewaren bij een fout
         if: steps.monkey.outcome == 'failure'
