@@ -48,15 +48,6 @@
   color: var(--color-bg);
 }
 
-.btn--light {
-  background: var(--color-bg);
-  color: var(--color-ink);
-}
-
-.btn--light:hover {
-  background: var(--color-accent-on-dark);
-}
-
 .btn--outline-dark {
   border-color: var(--color-dark-line);
   color: var(--color-dark-heading);
