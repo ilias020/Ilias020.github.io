@@ -21,8 +21,9 @@
   font-size: var(--step-body);
   font-weight: var(--weight-semibold);
   line-height: 1.2;
+  text-align: center;
   text-decoration: none;
-  white-space: nowrap;
+  text-wrap: balance;
   transition:
     background-color var(--duration-fast) ease,
     border-color var(--duration-fast) ease,

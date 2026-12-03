@@ -246,6 +246,19 @@ test.describe("skip-link", () => {
   });
 });
 
+test.describe("smal scherm", () => {
+  test.use({ viewport: { width: 320, height: 640 } });
+
+  for (const lang of ["nl", "en"]) {
+    test(`heeft op 320 px geen horizontale overloop (${lang})`, async ({ page }) => {
+      await page.goto(`/?lang=${lang}`);
+      await expect(page.locator("html")).toHaveAttribute("lang", lang);
+      await page.evaluate(() => document.fonts.ready);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+    });
+  }
+});
+
 test.describe("reduced motion", () => {
   test.use({ contextOptions: { reducedMotion: "reduce" } });
 
