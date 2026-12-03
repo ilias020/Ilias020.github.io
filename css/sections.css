@@ -367,7 +367,8 @@
 /* Decoratie: niet aan te klikken en niet te selecteren, zodat het de tekst erboven niet in de weg zit. */
 .hero__watermark {
   position: absolute;
-  top: var(--space-8);
+  z-index: -1;
+  top: -0.274em;
   left: 50%;
   transform: translateX(-50%);
   font-family: var(--font-display);
@@ -381,6 +382,7 @@
 
 .hero__inner {
   position: relative;
+  isolation: isolate;
 }
 
 .hero__tags {
@@ -389,6 +391,10 @@
   justify-content: center;
   gap: var(--space-3);
   margin-bottom: var(--space-7);
+}
+
+.hero__heading {
+  position: relative;
 }
 
 .hero__title {

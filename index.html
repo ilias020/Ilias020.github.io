@@ -109,7 +109,6 @@
 
     <main id="main">
       <section id="top" class="hero" aria-labelledby="hero-title">
-        <p class="hero__watermark" aria-hidden="true">Developer</p>
         <div class="container hero__inner">
           <ul class="hero__tags" role="list">
             <li class="tag">
@@ -133,7 +132,10 @@
               <span data-i18n="hero.tags.data">Data</span>
             </li>
           </ul>
-          <h1 id="hero-title" class="hero__title" data-i18n-html="hero.title">Ik bouw software van <span class="accent">database</span> tot <span class="accent">interface.</span></h1>
+          <div class="hero__heading">
+            <p class="hero__watermark" aria-hidden="true">Developer</p>
+            <h1 id="hero-title" class="hero__title" data-i18n-html="hero.title">Ik bouw software van <span class="accent">database</span> tot <span class="accent">interface.</span></h1>
+          </div>
           <p class="hero__intro" data-i18n="hero.intro">Full-stack developer uit Amsterdam met een afgeronde HBO AD Software Development. Backends met C# en .NET, Node.js en FastAPI, frontends met React, Next.js en Angular. Mijn interesse ligt bij AI en cloud.</p>
           <div class="hero__actions">
             <a class="btn btn--primary" href="#werk" data-i18n="hero.ctaWork">Bekijk mijn werk</a>
