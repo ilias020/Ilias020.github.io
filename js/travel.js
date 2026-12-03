@@ -8,8 +8,10 @@ import { findPlace, localName, pinElement, pinVariant, placeName, placeTag, text
 /** @import { MapsConfig, TravelMap } from "./travel-map.js" */
 
 // Na zoveel tijd zonder geladen kaart tonen we de lijst met landen.
+// Uitgeprobeerd: een trage verbinding heeft zo genoeg tijd.
 const MAP_TIMEOUT = 10000;
 // Begin ruim voordat de reissectie in beeld komt met laden.
+// Uitgeprobeerd: zo zijn de beelden geladen voordat je ze ziet.
 const MAP_ROOT_MARGIN = "1200px 0px";
 
 /**

@@ -1,3 +1,4 @@
+// Uitgeprobeerd: met meer stappen moet het laatste element te lang wachten.
 const MAX_STAGGER = 5;
 
 /**

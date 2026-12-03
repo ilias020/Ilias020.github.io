@@ -49,6 +49,7 @@
     animation: rise var(--duration-slow) var(--ease-out) backwards;
   }
 
+  /* Zonder fade, want tekst met opacity 0 vertraagt de LCP. Zo zijn de titel en de intro meteen zichtbaar. */
   .hero__title,
   .hero__intro {
     animation: slide-up var(--duration-slow) var(--ease-out) backwards;

@@ -444,6 +444,7 @@
   }
 }
 
+/* Op een smal scherm past maar één kaart. Opzij schuiven houdt de sectie kort. */
 @media (max-width: 47.99rem) {
   .project-tabs {
     display: flex;
@@ -625,6 +626,7 @@
   font-size: var(--step-ui);
 }
 
+/* De merkkleuren van React en Vitest zijn te licht op de lichte tegel. */
 .skill[style*="61DAFB"] {
   --logo: #1a8fb0;
 }

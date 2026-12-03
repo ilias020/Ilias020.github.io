@@ -62,11 +62,15 @@ const photo = (file, city) => {
 export const HOME = "amsterdam";
 export const SOON = "london";
 export const CURRENT_YEAR = 2026;
+// Mijn meest recente reis.
 export const DEFAULT_PLACE = "kroatie";
 
 /** @type {Bounds} */
 export const OVERVIEW = { north: 57, south: 25, west: -19, east: 34 };
 
+// Een landpin staat op het gemiddelde van de steden, behalve bij drie landen met een eigen pin. Bij Kroatië en Italië
+// valt het gemiddelde in of vlak bij zee en liggen de pinnen in het overzicht bijna op elkaar.
+// Bij Marokko trekt Tetouan de pin naar het noorden, richting Spanje.
 /** @type {Place[]} */
 export const places = [
   {
