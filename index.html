@@ -5,7 +5,7 @@
     <!-- GitHub Pages laat geen eigen HTTP-headers toe, dus de Content-Security-Policy staat hier.
          De hash hoort bij het kleine script hieronder (check-i18n controleert dat). Google Maps heeft 'wasm-unsafe-eval',
          blob-workers en inline stijlen nodig. De site gebruikt zelf ook inline stijlen, voor de merkkleuren. -->
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Ffwz+rdCqBGQqEhkuYuaKprn6rqFYs0SLsd6R6yzhLE=' 'wasm-unsafe-eval' https://maps.googleapis.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://*.googleapis.com https://*.gstatic.com https://*.google.com; connect-src 'self' https://*.googleapis.com https://*.gstatic.com https://*.google.com; worker-src blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Ffwz+rdCqBGQqEhkuYuaKprn6rqFYs0SLsd6R6yzhLE=' 'wasm-unsafe-eval' https://maps.googleapis.com https://gc.zgo.at/count.v5.js; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://*.googleapis.com https://*.gstatic.com https://*.google.com; connect-src 'self' https://*.googleapis.com https://*.gstatic.com https://*.google.com https://ilias020.goatcounter.com/count; worker-src blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
     <!-- Niet no-referrer: de Maps-sleutel werkt alleen als Google het domein kan zien. -->
     <meta name="referrer" content="strict-origin-when-cross-origin">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -67,6 +67,8 @@
     <link rel="modulepreload" href="js/travel-map.js">
     <link rel="modulepreload" href="js/travel-places.js">
     <script type="module" src="js/main.js"></script>
+    <!-- Bezoekers tellen zonder cookies. Zonder dit script, bijvoorbeeld door een adblocker, werkt de site gewoon. -->
+    <script async src="https://gc.zgo.at/count.v5.js" data-goatcounter="https://ilias020.goatcounter.com/count" integrity="sha384-atnOLvQb9t+jTSipvd75X2yginT4PjVbqDdlJAmxMm+wYElFmeR6EmLP5bYeoRVQ" crossorigin="anonymous"></script>
   </head>
   <body>
     <a class="skip-link" href="#main" data-i18n="a11y.skip">Naar de inhoud</a>

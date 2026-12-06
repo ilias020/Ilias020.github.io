@@ -88,4 +88,8 @@ Bij een push naar `main` draaien eerst de controles, en alleen als die slagen ga
 
 CodeQL zoekt bij elke push naar `main`, bij elke pull request en elke week naar beveiligingsfouten in de JavaScript. Dat houdt de uitrol niet tegen.
 
-Na elke uitrol meet Lighthouse de live site. Een score onder 90 geeft een waarschuwing en houdt niets tegen.
+Na elke uitrol meet Lighthouse de live site. Een score onder 90 geeft een waarschuwing en houdt niets tegen. Lighthouse blokkeert daarbij GoatCounter, zodat de metingen niet als bezoek tellen.
+
+## Bezoekers tellen
+
+GoatCounter telt bezoeken, zonder cookies. Lokaal telt het script niets, en de tests en de monkey-test blokkeren alle verzoeken naar buiten. Zonder het script, bijvoorbeeld door een adblocker, werkt de site gewoon.

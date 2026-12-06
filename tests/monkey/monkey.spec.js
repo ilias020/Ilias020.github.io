@@ -8,12 +8,15 @@ const GREMLINS = require.resolve("gremlins.js/dist/gremlins.min.js");
 const SEED = Number(process.env.MONKEY_SEED ?? 20261201);
 const DURATION = Number(process.env.MONKEY_MS ?? 60_000);
 const DELAY = 50;
+const GOATCOUNTER = "https://gc.zgo.at/count.v5.js";
 
 test(`een minuut willekeurige interactie zonder fouten (seed ${SEED})`, async ({ page }) => {
   const errors = [];
   page.on("pageerror", (error) => errors.push(`onafgevangen fout: ${error.message}`));
   page.on("console", (message) => {
-    if (message.type() === "error") errors.push(`console.error: ${message.text()}`);
+    // Alleen de melding dat GoatCounter geblokkeerd is, zoals een adblocker dat ook doet. Elke andere fout telt.
+    const blocked = message.text().includes("ERR_BLOCKED_BY_CLIENT") && message.location().url === GOATCOUNTER;
+    if (message.type() === "error" && !blocked) errors.push(`console.error: ${message.text()}`);
   });
 
   // Geen verkeer naar buiten. Externe verzoeken krijgen een leeg antwoord in plaats van een
@@ -22,6 +25,8 @@ test(`een minuut willekeurige interactie zonder fouten (seed ${SEED})`, async ({
     route.fulfill({ contentType: "text/javascript", body: 'export const mapsConfig = { apiKey: "test", mapId: "test" };' }),
   );
   await page.route(/^https?:\/\/(?!localhost)/, (route) => route.fulfill({ status: 204, body: "" }));
+  // Een leeg antwoord zou de integrity-controle laten falen, dus GoatCounter wordt echt geblokkeerd.
+  await page.route(GOATCOUNTER, (route) => route.abort("blockedbyclient"));
 
   // De aap mag de pagina niet verlaten: links naar buiten, mailto en de cv-download doen niets.
   await page.addInitScript(() => {

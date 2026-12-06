@@ -2,7 +2,10 @@
   "ci": {
     "collect": {
       "url": ["https://ilias020.github.io/", "https://ilias020.github.io/404.html"],
-      "numberOfRuns": 3
+      "numberOfRuns": 3,
+      "settings": {
+        "blockedUrlPatterns": ["*gc.zgo.at*", "*goatcounter.com*"]
+      }
     },
     "assert": {
       "assertions": {
