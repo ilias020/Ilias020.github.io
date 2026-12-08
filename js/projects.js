@@ -98,6 +98,8 @@ function initModals() {
       dialog.showModal();
       // Anders opent het venster op de plek waar je het de vorige keer achterliet.
       dialog.scrollTop = 0;
+      // Hier en niet met data-goatcounter-click: dat telt ook een rechtsklik, en dan opent er niets.
+      window.goatcounter?.count?.({ path: `project-${dialog.id.replace(/^modal-/, "")}`, event: true });
       return;
     }
 

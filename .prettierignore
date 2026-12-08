@@ -2,3 +2,5 @@
 *.html
 *.md
 package-lock.json
+# Een exacte kopie van het script van GoatCounter: elke wijziging breekt de integrity-controle.
+tests/fixtures/

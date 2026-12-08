@@ -1,0 +1,40 @@
+name: GoatCounter-script
+
+# De tests gebruiken een vaste kopie van count.v5.js. Deze controle merkt het als het echte bestand online verandert,
+# want dan klopt de integrity in de HTML niet meer en telt de site niets. Bij een verschil faalt de workflow en stuurt
+# GitHub een mail. Hij staat los van de uitrol, dus de site gaat gewoon live.
+on:
+  schedule:
+    - cron: "0 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  integrity:
+    name: Integrity van count.v5.js
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Vergelijken
+        run: |
+          if ! curl -fsSL -o "$RUNNER_TEMP/count.v5.js" https://gc.zgo.at/count.v5.js; then
+            echo "::error title=GoatCounter::count.v5.js kon niet worden opgehaald. Probeer het later opnieuw met Run workflow."
+            exit 1
+          fi
+          online="sha384-$(openssl dgst -sha384 -binary "$RUNNER_TEMP/count.v5.js" | openssl base64 -A)"
+          echo "Online: $online"
+          status=0
+          for file in index.html 404.html; do
+            expected=$(grep -o 'integrity="sha384-[^"]*"' "$file" | cut -d '"' -f 2)
+            echo "$file: $expected"
+            [ "$expected" = "$online" ] || status=1
+          done
+          if [ "$status" -ne 0 ]; then
+            echo "::error title=GoatCounter::count.v5.js is online veranderd. Pas de integrity in index.html en 404.html aan, en de kopie in tests/fixtures. Zie de log van deze job."
+          fi
+          exit $status

@@ -93,3 +93,9 @@ Na elke uitrol meet Lighthouse de live site. Een score onder 90 geeft een waarsc
 ## Bezoekers tellen
 
 GoatCounter telt bezoeken, zonder cookies. Lokaal telt het script niets, en de tests en de monkey-test blokkeren alle verzoeken naar buiten. Zonder het script, bijvoorbeeld door een adblocker, werkt de site gewoon.
+
+Naast paginaweergaven telt GoatCounter een paar gebeurtenissen: de cv downloaden (`cv-nl`, `cv-en`), een projectvenster openen (`project-nimbus` enzovoort), het e-mailadres kopiëren (`email-kopieren`), een mailto-link (`email`) en de links naar LinkedIn (`linkedin`), GitHub (`github`) en de GitHub-repo's (`github-projecten`). De meeste tellen via het attribuut `data-goatcounter-click`. Een projectvenster telt in `js/projects.js`, op het moment dat het echt opent.
+
+Met `?ref=` in een link naar de site, bijvoorbeeld `?ref=linkedin`, toont GoatCounter die bron bij het bezoek. Dat werkt ook samen met `?lang=en`.
+
+De tests gebruiken een kopie van het script in `tests/fixtures/`. Elke week controleert een workflow of het script online nog dezelfde hash heeft als de integrity in de HTML. Bij een verschil faalt die workflow en stuurt GitHub een mail. De workflow staat los van de uitrol, dus de site gaat gewoon live.

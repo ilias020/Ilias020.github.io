@@ -18,7 +18,8 @@
     "contact": "Contact",
     "cv": "CV",
     "cvLabel": "Download CV (PDF)",
-    "cvHref": "assets/cv/CV_Ilias_Merbout_EN.pdf"
+    "cvHref": "assets/cv/CV_Ilias_Merbout_EN.pdf",
+    "cvEvent": "cv-en"
   },
   "hero": {
     "tags": {
