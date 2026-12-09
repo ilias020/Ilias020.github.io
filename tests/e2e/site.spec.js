@@ -233,6 +233,9 @@ test.describe("header op mobiel", () => {
     const header = page.locator("[data-site-header]");
     const scrollTo = (top) => page.evaluate((y) => window.scrollTo({ top: y, behavior: "instant" }), top);
     await expect(header).toBeInViewport();
+    // Een font dat later binnenkomt verandert de hoogte van de tekst, en scroll anchoring verschuift de pagina dan
+    // een paar pixels. Dat lijkt voor de header op scrollen.
+    await page.evaluate(() => document.fonts.ready.then(() => true));
 
     await scrollTo(1500);
     await expect(header).not.toBeInViewport();

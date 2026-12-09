@@ -69,6 +69,10 @@ test.describe("GoatCounter", () => {
     await page.locator(".site-footer [href*='linkedin.com']").click();
     await page.locator(".site-footer [href='https://github.com/ilias020']").click();
     await page.locator("[data-copy-email]").click();
+    // Op een smal scherm is de header na het omlaag scrollen weggeschoven. Een gebruiker scrolt eerst omhoog om
+    // erbij te kunnen; zonder dat hangt de klik af van hoe ver Playwright toevallig scrolt.
+    await page.evaluate(() => window.scrollBy({ top: -200, behavior: "instant" }));
+    await expect(page.locator("[data-site-header]")).toBeInViewport({ ratio: 1 });
     await page.locator('[data-lang="en"]').click();
     await expect(page.locator("html")).toHaveAttribute("lang", "en");
     await page.locator(".cv-button").click();
