@@ -243,6 +243,56 @@ test.describe("header op mobiel", () => {
     await scrollTo(1300);
     await expect(header).toBeInViewport();
   });
+
+  test("reageert niet op een verschuiving door een font dat later binnenkomt", async ({ page, browserName }) => {
+    let releaseFont = () => {};
+    const fontArrived = new Promise((resolve) => {
+      releaseFont = resolve;
+    });
+    await page.route("**/fraunces-latin-opsz-normal.woff2", async (route) => {
+      await fontArrived;
+      await route.continue();
+    });
+    // Niet wachten op load: dat wacht ook op het voorgeladen font.
+    await page.goto("/", { waitUntil: "domcontentloaded" });
+    const header = page.locator("[data-site-header]");
+    const scrollTo = (top) => page.evaluate((y) => window.scrollTo({ top: y, behavior: "instant" }), top);
+
+    await scrollTo(1500);
+    await expect(header).not.toBeInViewport();
+    await scrollTo(1300);
+    await expect(header).toBeInViewport({ ratio: 1 });
+
+    // Het font maakt de tekst erboven hoger. De browser schuift de pagina mee, zonder dat de gebruiker scrolt.
+    releaseFont();
+    await page.evaluate(() => document.fonts.ready.then(() => true));
+    // In WebKit verschuift de pagina hier zeker. Chromium kiest een ander ankerpunt en verschuift niet altijd.
+    if (browserName === "webkit") await expect.poll(() => page.evaluate(() => window.scrollY)).not.toBe(1300);
+    await page.evaluate(() => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+    await expect(header).not.toHaveClass(/is-hidden/);
+  });
+
+  test("blijft weg terwijl er onderdelen in beeld schuiven", async ({ page }) => {
+    await page.goto("/");
+    await page.evaluate(() => document.fonts.ready.then(() => true));
+    const header = page.locator("[data-site-header]");
+    const scrollTo = (top) => page.evaluate((y) => window.scrollTo({ top: y, behavior: "instant" }), top);
+
+    await scrollTo(1500);
+    await expect(header).not.toBeInViewport();
+    // Hier komen de skills in beeld, met de animatie rise.
+    await scrollTo(3000);
+    await expect(page.locator(".skills__group.is-visible").first()).toBeVisible();
+    await page.evaluate(() =>
+      Promise.all(
+        [...document.querySelectorAll(".skills__group")].flatMap((group) =>
+          group.getAnimations({ subtree: true }).map((animation) => animation.finished),
+        ),
+      ),
+    );
+    expect(await page.evaluate(() => window.scrollY)).toBe(3000);
+    await expect(header).toHaveClass(/is-hidden/);
+  });
 });
 
 test.describe("skip-link", () => {

@@ -134,8 +134,23 @@ function createAutoHide(header) {
   header.addEventListener("focusin", show);
   compact.addEventListener("change", show);
 
+  // Wordt de pagina hoger of lager, bijvoorbeeld door een font dat later binnenkomt, dan verschuift de browser de
+  // pagina zelf, zodat wat je ziet op zijn plek blijft (scroll anchoring). Die verschuiving is hoogstens zo groot als
+  // de hoogteverandering en gaat dezelfde kant op. Echt scrollen is bijna altijd groter, en telt dan gewoon.
+  const TOLERANCE = 2;
+  let frameY = window.scrollY;
+  let frameHeight = document.documentElement.scrollHeight;
+
   return () => {
     const y = window.scrollY;
+    const height = document.documentElement.scrollHeight;
+    const shift = y - frameY;
+    const grown = height - frameHeight;
+    frameY = y;
+    frameHeight = height;
+    // De verschuiving van de browser telt niet mee als scrollen.
+    if (shift !== 0 && Math.sign(shift) === Math.sign(grown) && Math.abs(shift) <= Math.abs(grown) + TOLERANCE) lastY += shift;
+
     const delta = y - lastY;
     if (!compact.matches || y <= header.offsetHeight || header.contains(document.activeElement)) {
       show();

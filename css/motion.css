@@ -98,6 +98,12 @@
     animation-delay: calc(var(--reveal-index, 0) * 80ms);
   }
 
+  /* WebKit volgt bij scroll anchoring ook de transform van rise en scrolt de pagina dan zelf een stukje mee.
+     Zo kiest de browser een element dat niet beweegt. */
+  .reveal-ready [data-reveal] {
+    overflow-anchor: none;
+  }
+
   .reveal-ready .skills__group.is-visible .skill {
     animation: rise 500ms var(--ease-out) backwards;
     animation-delay: calc(var(--reveal-index, 0) * 80ms + var(--skill-index, 1) * 45ms);
