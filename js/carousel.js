@@ -75,6 +75,9 @@ export function createCarousel(root, dots, { onChange } = {}) {
     slides = place.photos.map(() => {
       const img = document.createElement("img");
       img.className = "carousel__slide";
+      // De carrousel staat al bij het laden klaar, ver onder in de pagina. Zo laden de foto's pas in de buurt,
+      // ook als de kaart niet laadt en de landenlijst verschijnt.
+      img.loading = "lazy";
       img.decoding = "async";
       img.alt = "";
       return img;

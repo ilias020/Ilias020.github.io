@@ -192,6 +192,25 @@ test.describe("reizen zonder kaart", () => {
     await expect.poll(() => slide.evaluate((img) => img.naturalWidth)).toBeGreaterThan(0);
     await expect(slide).toHaveAttribute("srcset", /-480\.webp 480w, .+\.webp \d+w$/);
   });
+
+  test("laadt de foto's pas als de reissectie in de buurt komt", async ({ page }) => {
+    /** @type {string[]} */
+    const photos = [];
+    page.on("request", (request) => {
+      if (request.url().includes("/assets/reizen/")) photos.push(request.url());
+    });
+    await page.goto("/");
+    // De carrousel is opgebouwd en de foto's hebben hun adres, maar staan nog ver onder in beeld.
+    await expect(page.locator("[data-carousel-counter]")).toHaveText(/^1 \/ \d+$/);
+    await expect(page.locator(".carousel__slide.is-active")).toHaveAttribute("src", /assets\/reizen\//);
+    // Zonder lazy loading zou het verzoek hiervoor al vertrokken zijn.
+    await page.waitForLoadState("networkidle");
+    expect(photos).toEqual([]);
+
+    await page.locator("#reizen").scrollIntoViewIfNeeded();
+    const slide = page.locator(".carousel__slide.is-active");
+    await expect.poll(() => slide.evaluate((img) => img.naturalWidth)).toBeGreaterThan(0);
+  });
 });
 
 test.describe("404-pagina", () => {
