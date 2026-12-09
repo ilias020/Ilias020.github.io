@@ -98,8 +98,8 @@
     animation-delay: calc(var(--reveal-index, 0) * 80ms);
   }
 
-  /* WebKit volgt bij scroll anchoring ook de transform van rise en scrolt de pagina dan zelf een stukje mee.
-     Zo kiest de browser een element dat niet beweegt. */
+  /* WebKit volgt bij scroll anchoring ook de transform van rise en scrolt de pagina dan zelf een stukje mee,
+     waardoor de header op een smal scherm denkt dat je omhoog scrolt. Zo kiest de browser een element dat niet beweegt. */
   .reveal-ready [data-reveal] {
     overflow-anchor: none;
   }
