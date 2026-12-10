@@ -100,6 +100,12 @@ test.describe("GoatCounter", () => {
     const opener = page.locator("#panel-nimbus [data-modal-open]");
     const dialog = page.locator("#modal-nimbus");
 
+    // De reveal-animatie start pas als het paneel in beeld komt en schuift de knop tijdens de klik omhoog. Dan valt het
+    // loslaten naast de knop en opent het venster niet.
+    const detail = page.locator(".project-detail");
+    await detail.scrollIntoViewIfNeeded();
+    await expect(page.locator(".reveal-ready .project-detail[data-reveal]:not(.is-visible)")).toHaveCount(0);
+    await detail.evaluate((element) => Promise.all(element.getAnimations({ subtree: true }).map((animation) => animation.finished)));
     await opener.click();
     await expect(dialog).toBeVisible();
     await page.keyboard.press("Escape");
