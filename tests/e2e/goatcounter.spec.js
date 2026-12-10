@@ -114,8 +114,15 @@ test.describe("GoatCounter", () => {
     await opener.click({ button: "middle" });
     await expect(dialog).toBeHidden();
 
-    await page.evaluate(() => new Promise((resolve) => setTimeout(resolve, 300)));
-    expect(events(hits)).toEqual(["project-nimbus", "project-nimbus", "project-nimbus"]);
+    // Na een middenklik slikt de browser de eerstvolgende klik of toets in. Escape vangt die op; er staat geen venster
+    // open, dus verder doet die niets.
+    await page.keyboard.press("Escape");
+    // Een ander venster openen als laatste stap: zodra dat geteld is, was een telling van de rechts- of middenklik
+    // er al geweest.
+    await page.locator("#tab-pipeline").click();
+    await page.locator("#panel-pipeline [data-modal-open]").click();
+    await expect.poll(() => events(hits)).toContain("project-pipeline");
+    expect(events(hits)).toEqual(["project-nimbus", "project-nimbus", "project-nimbus", "project-pipeline"]);
   });
 
   test("zonder GoatCounter werkt alles zonder fouten", async ({ page, baseURL }) => {

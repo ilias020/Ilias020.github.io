@@ -26,18 +26,21 @@ test.describe("taal", () => {
       await held;
       await route.continue();
     });
+    await page.addInitScript(() => {
+      window.languageChanges = [];
+      document.addEventListener("languagechange", (event) => window.languageChanges.push(event.detail.lang));
+    });
     await page.goto("/");
-    const english = page.waitForResponse("**/i18n/en.json");
     await page.locator('[data-lang="en"]').click();
     await page.locator('[data-lang="nl"]').click();
     await expect(page.locator("html")).toHaveAttribute("lang", "nl");
 
     release();
-    await (await english).finished();
-    await page.evaluate(() => new Promise((resolve) => setTimeout(resolve, 100)));
-    await expect(page.locator("html")).toHaveAttribute("lang", "nl");
-    await expect(page.locator("#hero-title")).toContainText("Ik bouw software");
-    expect(await page.evaluate(() => localStorage.getItem("lang"))).toBe("nl");
+    // Een nieuwe klik op EN wacht op hetzelfde verzoek en is pas na de oude klik aan de beurt. Staat de pagina daarna
+    // in het Engels, dan heeft het late antwoord voor de oude klik zijn kans gehad, en die mocht niets doen.
+    await page.locator('[data-lang="en"]').click();
+    await expect(page.locator("html")).toHaveAttribute("lang", "en");
+    expect(await page.evaluate(() => window.languageChanges)).toEqual(["nl", "en"]);
   });
 
   test("opent in het Engels met ?lang=en zonder de opgeslagen keuze te veranderen", async ({ page }) => {
