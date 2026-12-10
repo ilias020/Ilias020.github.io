@@ -213,6 +213,20 @@ test.describe("reizen zonder kaart", () => {
   });
 });
 
+test.describe("hobbyfoto's", () => {
+  // check-i18n controleert alleen paden uit de JSON. Een typfout in srcset zou anders niet opvallen.
+  test("laden allemaal, in een van de drie formaten", async ({ page }) => {
+    await page.goto("/");
+    await page.locator(".hobbies").scrollIntoViewIfNeeded();
+    const photos = page.locator(".hobby-card__media img");
+    await expect(photos).toHaveCount(4);
+    for (const photo of await photos.all()) {
+      await expect.poll(() => photo.evaluate((img) => img.naturalWidth)).toBeGreaterThan(0);
+      expect(await photo.evaluate((img) => img.currentSrc)).toMatch(/assets\/hobby\/[a-z]+(-280|-560)?\.webp$/);
+    }
+  });
+});
+
 test.describe("404-pagina", () => {
   test("verschijnt bij een onbekend adres en brengt je terug naar de homepage", async ({ page }) => {
     const response = await page.goto("/bestaat-niet");
