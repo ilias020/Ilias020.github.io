@@ -1,7 +1,7 @@
 // Namen, labels en pinnen van de plekken, gedeeld door de kaart, de carrousel en de landenlijst.
-import { formatYears } from "./format.js";
+import { formatYears, latestYear } from "./format.js";
 import { getLang, t } from "./i18n.js";
-import { CURRENT_YEAR, places } from "./travel-data.js";
+import { places } from "./travel-data.js";
 
 /** @import { Params } from "./format.js" */
 /** @import { Name, Place } from "./travel-data.js" */
@@ -47,11 +47,15 @@ export const placeTag = (place) => {
  * @type {(place: Place) => string}
  */
 export const placeLabel = (place) => `${placeName(place)}, ${placeTag(place)}`;
+// Uit de gegevens berekend, zodat een nieuwe reis vanzelf "recent" wordt en niemand een jaartal hoeft bij te werken.
+const LATEST_YEAR = latestYear(places);
+
 /**
  * De soort pin. De kaart en de landenlijst gebruiken dezelfde, zodat de kleuren overal hetzelfde betekenen.
+ * Recent zijn de plekken uit het jaar van mijn laatste reis.
  * @type {(place: Place) => string}
  */
-export const pinVariant = (place) => place.kind ?? (place.years?.includes(CURRENT_YEAR) ? "recent" : "past");
+export const pinVariant = (place) => place.kind ?? (LATEST_YEAR !== null && place.years?.includes(LATEST_YEAR) ? "recent" : "past");
 
 /**
  * De stip zit in een groter element, zodat het klikvlak groter kan zijn dan de stip.

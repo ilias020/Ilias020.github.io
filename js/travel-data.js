@@ -61,7 +61,6 @@ const photo = (file, city) => {
 
 export const HOME = "amsterdam";
 export const SOON = "london";
-export const CURRENT_YEAR = 2026;
 // Mijn meest recente reis.
 export const DEFAULT_PLACE = "kroatie";
 

@@ -41,3 +41,13 @@ export const wrapIndex = (position, length) => ((position % length) + length) % 
  */
 export const formatYears = (years, lang) =>
   new Intl.ListFormat(lang === "en" ? "en-GB" : "nl", { type: "conjunction" }).format(years.map(String));
+
+/**
+ * Het jaar van mijn laatste reis: het hoogste jaar van alle plekken. Thuis en de reis die nog komt tellen niet mee,
+ * want dat zijn geen gemaakte reizen. Zonder jaren is er geen laatste jaar, en dan geeft de functie null.
+ * @type {(places: { kind?: string, years?: number[] }[]) => number | null}
+ */
+export const latestYear = (places) => {
+  const years = places.filter((place) => place.kind !== "home" && place.kind !== "soon").flatMap((place) => place.years ?? []);
+  return years.length ? Math.max(...years) : null;
+};
