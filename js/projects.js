@@ -30,14 +30,19 @@ function initTabs(tablist) {
     else if (tablist.scrollLeft < end) tablist.scrollTo({ left: end, behavior: scrollBehavior() });
   };
 
-  /** @type {(tab: HTMLElement, options?: { focus?: boolean }) => void} */
-  const select = (tab, { focus = false } = {}) => {
+  /** @type {(tab: HTMLElement) => void} */
+  const activate = (tab) => {
     for (const other of tabs) {
       const isActive = other === tab;
       other.setAttribute("aria-selected", String(isActive));
       other.tabIndex = isActive ? 0 : -1;
       controlledBy(other).hidden = !isActive;
     }
+  };
+
+  /** @type {(tab: HTMLElement, options?: { focus?: boolean }) => void} */
+  const select = (tab, { focus = false } = {}) => {
+    activate(tab);
     // preventScroll, omdat bringIntoRow de kaart zelf netjes in de rij schuift.
     if (focus) tab.focus({ preventScroll: true });
     bringIntoRow(tab);
@@ -51,6 +56,10 @@ function initTabs(tablist) {
       panel.scrollIntoView({ block: "nearest", behavior: scrollBehavior() });
     }
   };
+
+  // De HTML verbergt geen panelen, zodat ze zonder JavaScript allemaal te zien zijn. De CSS toont tot hier alleen het eerste.
+  activate(tabs[0]);
+  controlledBy(tabs[0]).parentElement?.setAttribute("data-tabs-ready", "");
 
   tablist.addEventListener("click", (event) => {
     /** @type {HTMLElement | null} */

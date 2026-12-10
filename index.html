@@ -256,7 +256,7 @@
               </div>
             </div>
 
-            <div class="project-panel" role="tabpanel" id="panel-pipeline" aria-labelledby="tab-pipeline" hidden>
+            <div class="project-panel" role="tabpanel" id="panel-pipeline" aria-labelledby="tab-pipeline">
               <div class="project-panel__media">
                 <div class="device laptop laptop--large">
                   <div class="laptop__screen"><img src="assets/projecten/pipeline-laptop.webp" srcset="assets/projecten/pipeline-laptop-480.webp 480w, assets/projecten/pipeline-laptop-960.webp 960w, assets/projecten/pipeline-laptop.webp 1580w" sizes="(max-width: 63.9rem) 75vw, (max-width: 83rem) 38vw, 506px" alt="Samenvatting van een liftinspectierapport met de acht stappen van de pipeline" width="1580" height="988" loading="lazy" decoding="async" data-i18n-attr="alt:projects.pipeline.alt.summary"></div>
@@ -286,7 +286,7 @@
               </div>
             </div>
 
-            <div class="project-panel" role="tabpanel" id="panel-pbn" aria-labelledby="tab-pbn" hidden>
+            <div class="project-panel" role="tabpanel" id="panel-pbn" aria-labelledby="tab-pbn">
               <div class="project-panel__media">
                 <div class="device phone phone--large">
                   <img src="assets/projecten/pbn.webp" alt="Startscherm van de PBN-voorraadapp" width="368" height="800" loading="lazy" decoding="async" data-i18n-attr="alt:projects.pbn.alt.home">
@@ -312,7 +312,7 @@
               </div>
             </div>
 
-            <div class="project-panel" role="tabpanel" id="panel-avennex" aria-labelledby="tab-avennex" hidden>
+            <div class="project-panel" role="tabpanel" id="panel-avennex" aria-labelledby="tab-avennex">
               <div class="project-panel__media">
                 <div class="device laptop laptop--large">
                   <div class="laptop__screen laptop__screen--center"><img src="assets/projecten/avennex.webp" srcset="assets/projecten/avennex-480.webp 480w, assets/projecten/avennex-960.webp 960w, assets/projecten/avennex.webp 1600w" sizes="(max-width: 63.9rem) 75vw, (max-width: 83rem) 38vw, 506px" alt="Cloudarchitectuur van AvenNex Ember op Azure" width="1600" height="1000" loading="lazy" decoding="async" data-i18n-attr="alt:projects.avennex.alt.architecture"></div>
@@ -485,6 +485,7 @@
                  Daarom zijn beide eerst verborgen. -->
             <div class="travel__map" data-travel-map>
               <p class="travel__loading" data-i18n="travel.loading" data-travel-loading>Kaart laden…</p>
+              <noscript><p class="travel__noscript">De kaart met mijn reizen heeft JavaScript nodig.</p></noscript>
               <section class="travel__canvas" aria-label="Kaart met mijn reizen" data-i18n-attr="aria-label:travel.map" data-travel-canvas></section>
               <button class="travel__back" type="button" hidden data-travel-back><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg> <span data-i18n="travel.back">Alle landen</span></button>
               <ul class="travel__list" role="list" aria-label="Landen" hidden data-i18n-attr="aria-label:travel.countries" data-travel-list></ul>

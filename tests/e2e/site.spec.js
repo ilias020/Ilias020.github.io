@@ -168,6 +168,44 @@ test.describe("kopieerknop", () => {
   });
 });
 
+test.describe("zonder JavaScript", () => {
+  test.use({ javaScriptEnabled: false });
+
+  test("toont alle projecten onder elkaar en geen eeuwige laadtekst bij de reizen", async ({ page }) => {
+    await page.goto("/");
+    for (const id of ["panel-nimbus", "panel-pipeline", "panel-pbn", "panel-avennex"]) {
+      await expect(page.locator(`#${id}`)).toBeVisible();
+    }
+    await expect(page.locator("[data-travel-loading]")).toBeHidden();
+    await expect(page.locator(".travel__noscript")).toBeVisible();
+  });
+});
+
+test.describe("projecten tijdens het laden", () => {
+  test("toont alleen het eerste paneel zolang de scripts nog niet gedraaid hebben", async ({ page }) => {
+    /** @type {() => void} */
+    let release = () => {};
+    const scriptsMayRun = new Promise((resolve) => (release = () => resolve(undefined)));
+    await page.route("**/js/main.js", async (route) => {
+      await scriptsMayRun;
+      await route.continue();
+    });
+
+    await page.goto("/", { waitUntil: "commit" });
+    await expect(page.locator("#panel-nimbus")).toBeVisible();
+    for (const id of ["panel-pipeline", "panel-pbn", "panel-avennex"]) {
+      await expect(page.locator(`#${id}`)).toBeHidden();
+    }
+
+    release();
+    await expect(page.locator(".project-detail")).toHaveAttribute("data-tabs-ready", "");
+    await expect(page.locator("#panel-pipeline")).toBeHidden();
+    await page.locator("#tab-pipeline").click();
+    await expect(page.locator("#panel-pipeline")).toBeVisible();
+    await expect(page.locator("#panel-nimbus")).toBeHidden();
+  });
+});
+
 test.describe("reizen zonder kaart", () => {
   test("toont de landenlijst en werkt de reiskaart bij na een klik", async ({ page }) => {
     await page.goto("/");

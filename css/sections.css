@@ -498,6 +498,20 @@
   display: none;
 }
 
+/* Zonder JavaScript staan alle panelen onder elkaar. Met JavaScript is tot de tabs klaar zijn alleen het eerste
+   zichtbaar, zodat er bij het laden niets flitst of verspringt. */
+@media (scripting: none) {
+  .project-panel + .project-panel {
+    margin-top: var(--space-10);
+  }
+}
+
+@media (scripting: enabled) {
+  .project-detail:not([data-tabs-ready]) .project-panel + .project-panel {
+    display: none;
+  }
+}
+
 .project-panel__media {
   display: flex;
   justify-content: center;
@@ -888,6 +902,24 @@
 .travel__map.is-ready .travel__loading,
 .travel__map.is-fallback .travel__loading {
   display: none;
+}
+
+.travel__noscript {
+  margin: 0;
+  padding: var(--space-6);
+  color: var(--color-text-subtle);
+}
+
+@media (scripting: none) {
+  .travel__map {
+    aspect-ratio: auto;
+    background: var(--color-card);
+  }
+
+  .travel__loading,
+  .travel-card {
+    display: none;
+  }
 }
 
 @media (prefers-reduced-motion: no-preference) {
