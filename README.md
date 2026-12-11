@@ -25,9 +25,9 @@ Gebouwd met HTML, CSS en JavaScript, zonder framework en zonder build-stap. De s
 | `i18n/` | Alle teksten in `nl.json` en `en.json` |
 | `assets/` | Fonts, foto's, projectbeelden, logo's van technieken, cv's en de deelafbeelding |
 | `scripts/` | Controles voor de vertalingen en de samenvatting van Lighthouse |
-| `tests/` | Unittests (`unit/`), end-to-end-tests (`e2e/`) en de monkey-test (`monkey/`) |
+| `tests/` | Unittests (`unit/`), end-to-end-tests (`e2e/`), de monkey-test (`monkey/`) en de kopie van het GoatCounter-script (`fixtures/`) |
 | `types/` | Types voor wat TypeScript niet zelf kan zien, zoals de Maps-configuratie |
-| `.github/workflows/` | Controles, uitrol en Lighthouse |
+| `.github/workflows/` | Controles, uitrol, Lighthouse, CodeQL en de wekelijkse controle van het GoatCounter-script |
 
 De site zelf heeft geen dependencies. `package.json` bevat alleen ontwikkeltools voor controles, linting en tests, die komen niet op de live site.
 
@@ -56,7 +56,7 @@ Daarna:
 | `npm run format` | Zet de opmaak van CSS, JavaScript, JSON en YAML goed met Prettier. `npm run format:check` controleert alleen |
 | `npm run knip` | Zoekt ongebruikte bestanden, exports en pakketten |
 | `npm test` | Unittests met Vitest en property-based tests met fast-check voor de pure functies in `js/format.js` en `js/map-camera.js` |
-| `npm run e2e` | End-to-end-tests met Playwright in Chromium op desktop, WebKit (iPhone 15) en Chromium met Android-emulatie (Pixel 7). Ze testen onder meer de taal, de projecten, de navigatie en de landenlijst, en axe-core controleert de toegankelijkheid (WCAG 2.2 A en AA) |
+| `npm run e2e` | End-to-end-tests met Playwright in Chromium op desktop, WebKit (iPhone 15) en Chromium met Android-emulatie (Pixel 7). Ze testen onder meer de taal, de projecten, de navigatie, de landenlijst, de kaart met een nep-Google Maps, de tellingen van GoatCounter en de site zonder JavaScript, en axe-core controleert de toegankelijkheid (WCAG 2.2 A en AA) |
 | `npm run monkey` | Een minuut willekeurige interactie met gremlins.js. De test faalt bij een fout in de console |
 
 Playwright start zelf een lokale server. De tests gebruiken een nepconfiguratie voor Maps en blokkeren al het verkeer naar buiten, dus er is geen sleutel nodig. De monkey-test gebruikt lokaal een vaste seed en in CI elke run een andere. De seed staat in de testnaam, een fout herhaal je met `MONKEY_SEED=<seed> npm run monkey` (in PowerShell: `$env:MONKEY_SEED=<seed>; npm run monkey`).
@@ -77,7 +77,7 @@ De sleutel werkt alleen op dit domein en alleen voor de Maps JavaScript API.
 Bij een push naar `main` draaien eerst de controles, en alleen als die slagen gaat de site live:
 
 - **html-validate** controleert `index.html` en `404.html`.
-- **check-i18n** controleert of `nl.json` en `en.json` dezelfde sleutels hebben, of de HTML overeenkomt met de Nederlandse teksten, of de assetpaden bestaan, of de chips van elk project gelijk zijn in het paneel en de modal, of de hash in de Content-Security-Policy bij het inline script past en of er nergens op de site een lang gedachtestreepje staat.
+- **check-i18n** controleert of `nl.json` en `en.json` dezelfde sleutels hebben, of de HTML overeenkomt met de Nederlandse teksten, of de assetpaden bestaan, of de chips van elk project gelijk zijn in het paneel en de modal, of de hash in de Content-Security-Policy bij het inline script past, of er nergens op de site een lang gedachtestreepje staat en of `nl.json` geen afgebroken opsommingen bevat, waarin een woorddeel op een koppelteken eindigt en de rest van het woord pas verderop in de opsomming staat.
 - **lychee** controleert interne links, ankers en assets. Externe links worden ook gecontroleerd, maar geven alleen een waarschuwing.
 - **Typecheck** controleert de types in `js/` met TypeScript.
 - **Prettier** controleert de opmaak en **Knip** zoekt ongebruikte code.
