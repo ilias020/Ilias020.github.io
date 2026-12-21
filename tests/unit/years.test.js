@@ -38,18 +38,18 @@ describe("lijst met jaartallen (formatYears)", () => {
 });
 
 describe("jaar van de laatste reis (latestYear)", () => {
-  it("neemt het hoogste jaar en slaat thuis en de komende reis over", () => {
-    const places = [{ kind: "home", years: [2030] }, { kind: "soon", years: [2029] }, { years: [2023, 2024, 2025] }, { years: [2026] }, {}];
+  it("neemt het hoogste jaar en slaat thuis over", () => {
+    const places = [{ kind: "home", years: [2030] }, { years: [2023, 2024, 2025] }, { years: [2026] }, {}];
     expect(latestYear(places)).toBe(2026);
   });
 
   it("geeft null zonder gemaakte reizen", () => {
     expect(latestYear([])).toBeNull();
-    expect(latestYear([{ kind: "home", years: [2026] }, { kind: "soon" }, { years: [] }])).toBeNull();
+    expect(latestYear([{ kind: "home", years: [2026] }, { years: [] }])).toBeNull();
   });
 
   it("is altijd een jaar van een gemaakte reis, en geen enkele reis is later", () => {
-    const place = fc.record({ kind: fc.constantFrom(undefined, "home", "soon"), years: fc.option(years, { nil: undefined }) });
+    const place = fc.record({ kind: fc.constantFrom(undefined, "home"), years: fc.option(years, { nil: undefined }) });
     fc.assert(
       fc.property(fc.array(place, { maxLength: 10 }), (list) => {
         const trips = list.filter((p) => p.kind === undefined).flatMap((p) => p.years ?? []);

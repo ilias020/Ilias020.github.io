@@ -34,12 +34,11 @@ export const localName = (name) => (typeof name === "string" ? name : (name[getL
  */
 export const placeName = (place) => text(`travel.places.${place.id}.name`);
 /**
- * De jaren van een reis, of een eigen label voor thuis en voor een reis die nog komt.
+ * De jaren van een reis, of een eigen label voor thuis.
  * @type {(place: Place) => string}
  */
 export const placeTag = (place) => {
   if (place.kind === "home") return text("travel.home");
-  if (place.kind === "soon") return text("travel.soon");
   return formatYears(place.years ?? [], getLang());
 };
 /**

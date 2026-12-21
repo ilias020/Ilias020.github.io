@@ -1040,22 +1040,6 @@
   box-shadow: 0 0 0 4px var(--color-card);
 }
 
-.map-pin--soon .map-pin__dot {
-  border: 3px solid var(--color-accent);
-  background: var(--color-card);
-  box-shadow: none;
-}
-
-.map-pin--soon::before {
-  content: "";
-  position: absolute;
-  width: 0.875rem;
-  height: 0.875rem;
-  border-radius: 50%;
-  background: var(--color-accent);
-  opacity: 0;
-}
-
 .map-pin.is-dimmed {
   opacity: 0.55;
   transition: opacity var(--duration-fast) ease;
@@ -1069,21 +1053,6 @@
   box-shadow:
     0 0 0 3px var(--color-card),
     0 0 0 5px var(--color-ink);
-}
-
-.map-pin__label {
-  position: absolute;
-  bottom: calc(100% - var(--space-1));
-  left: 50%;
-  translate: -50% 0;
-  padding: 0.375rem 0.625rem;
-  border-radius: var(--radius-pill);
-  background: var(--color-accent);
-  color: var(--color-on-accent);
-  font-size: var(--step-label);
-  font-weight: var(--weight-semibold);
-  white-space: nowrap;
-  pointer-events: none;
 }
 
 .travel-card {

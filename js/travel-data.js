@@ -2,7 +2,7 @@
 /** @typedef {string | { nl: string, en: string }} Name */
 /** @typedef {{ name: Name, position: Position }} City */
 /** @typedef {{ src: string, srcSmall: string, width: number, height: number, city: Name }} Photo */
-/** @typedef {{ id: string, kind?: "home" | "soon", years?: number[], pin?: Position, cities: City[], photos: Photo[] }} Place */
+/** @typedef {{ id: string, kind?: "home", years?: number[], pin?: Position, cities: City[], photos: Photo[] }} Place */
 
 // Breedte en hoogte van elke foto. De browser kiest daarmee tussen de volle en de kleine versie.
 /** @type {Record<string, [width: number, height: number]>} */
@@ -32,6 +32,11 @@ const PHOTO_SIZES = {
   "kroatie-rovinj-1": [768, 1024],
   "kroatie-split-1": [768, 1024],
   "kroatie-zadar-1": [768, 1024],
+  "londen-big-ben": [768, 1024],
+  "londen-buckingham-palace": [768, 1024],
+  "londen-harrods": [1200, 1600],
+  "londen-regent-street": [768, 1024],
+  "londen-tower-bridge": [768, 1024],
   "marokko-marrakech-jemaa": [1152, 890],
   "marokko-marrakech-mural": [1152, 1180],
   "marokko-ouarzazate": [1152, 1500],
@@ -59,10 +64,8 @@ const photo = (file, city) => {
   return { src: `assets/reizen/${file}.webp`, srcSmall: `assets/reizen/${file}-${SMALL_WIDTH}.webp`, width, height, city };
 };
 
-export const HOME = "amsterdam";
-export const SOON = "london";
 // Mijn meest recente reis.
-export const DEFAULT_PLACE = "kroatie";
+export const DEFAULT_PLACE = "london";
 
 /** @type {Bounds} */
 export const OVERVIEW = { north: 57, south: 25, west: -19, east: 34 };
@@ -86,9 +89,11 @@ export const places = [
   },
   {
     id: "london",
-    kind: "soon",
+    years: [2026],
     cities: [{ name: { nl: "Londen", en: "London" }, position: { lat: 51.51, lng: -0.13 } }],
-    photos: [],
+    photos: ["big-ben", "tower-bridge", "buckingham-palace", "regent-street", "harrods"].map((spot) =>
+      photo(`londen-${spot}`, { nl: "Londen", en: "London" }),
+    ),
   },
   {
     id: "marokko",

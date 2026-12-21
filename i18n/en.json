@@ -182,10 +182,9 @@
   },
   "travel": {
     "kicker": "Travel",
-    "title": "Where I have been,<br><span class=\"accent\">and where I am going</span>",
-    "intro": "Every pin is a trip. Click a place to see the photos, and keep an eye on London.",
+    "title": "Where I <span class=\"accent\">have been</span>",
+    "intro": "Every pin is a trip. Click a place to see the photos.",
     "home": "Home",
-    "soon": "Coming soon",
     "back": "All countries",
     "map": "Map of my travels",
     "loading": "Loading map…",
@@ -208,8 +207,14 @@
       },
       "london": {
         "name": "London",
-        "text": "The next destination. The photos will appear here after the trip.",
-        "alts": []
+        "text": "Big Ben and the Houses of Parliament, Tower Bridge over the Thames, Buckingham Palace, a red double-decker on Regent Street and Harrods in the evening.",
+        "alts": [
+          "Big Ben and the Houses of Parliament under a grey sky",
+          "Tower Bridge over the Thames, with HMS Belfast moored at the quay",
+          "Buckingham Palace with the red forecourt in front of it",
+          "Red double-decker bus with a Regent Street sign",
+          "The facade of Harrods covered in lights, with its name in illuminated letters"
+        ]
       },
       "marokko": {
         "name": "Morocco",

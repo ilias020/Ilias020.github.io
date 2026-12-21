@@ -221,6 +221,10 @@ test.describe("reizen zonder kaart", () => {
 
     const countries = page.locator(".travel__country");
     await expect(countries).toHaveCount(9);
+    // Mijn meest recente reis staat standaard open.
+    await expect(countries.filter({ hasText: "Londen" })).toHaveAttribute("aria-pressed", "true");
+    await expect(page.locator("[data-travel-name]")).toHaveText("Londen");
+    await expect(page.locator("[data-carousel-counter]")).toHaveText("1 / 5");
 
     const spain = countries.filter({ hasText: "Spanje" });
     await spain.click();

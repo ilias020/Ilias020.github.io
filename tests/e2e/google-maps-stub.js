@@ -31,18 +31,6 @@ export function googleMapsStub() {
     }
   }
 
-  class Polyline {
-    constructor(options) {
-      this.options = options;
-    }
-    get(key) {
-      return this.options[key];
-    }
-    set(key, value) {
-      this.options[key] = value;
-    }
-  }
-
   class AdvancedMarkerElement extends EventTarget {
     constructor({ map, content, title = "" }) {
       super();
@@ -70,7 +58,7 @@ export function googleMapsStub() {
 
   window.google = {
     maps: {
-      importLibrary: async (name) => (name === "maps" ? { Map, Polyline } : { AdvancedMarkerElement }),
+      importLibrary: async (name) => (name === "maps" ? { Map } : { AdvancedMarkerElement }),
       ControlPosition: { RIGHT_TOP: 0 },
       event: { addListenerOnce: (map, event, handler) => setTimeout(handler) },
     },

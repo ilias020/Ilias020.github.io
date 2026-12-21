@@ -1,7 +1,7 @@
 import { getLang } from "./i18n.js";
 import { MAX_FOCUS_ZOOM, PIN_CLEARANCE, cameraFor as cameraForSize } from "./map-camera.js";
-import { HOME, OVERVIEW, SOON, places } from "./travel-data.js";
-import { findPlace, localName, pinElement, pinVariant, placeLabel, text } from "./travel-places.js";
+import { OVERVIEW, places } from "./travel-data.js";
+import { localName, pinElement, pinVariant, placeLabel } from "./travel-places.js";
 
 /** @import { Bounds, Camera, CameraOptions, Position } from "./map-camera.js" */
 /** @import { City, Name, Place } from "./travel-data.js" */
@@ -19,7 +19,6 @@ const MAX_CITIES_ZOOM = 9;
 // Centreer de marker op zijn positie, zodat het klikvlak precies over de stip valt.
 const PIN_ANCHOR = "-50%";
 const FLY_DURATION = 1100;
-const ROUTE_SPEED = 0.03;
 const MAPS_ORIGINS = ["https://maps.googleapis.com", "https://maps.gstatic.com"];
 
 /** @type {(cities: City[]) => Position} */
@@ -87,10 +86,7 @@ const easeInOut = (progress) => (progress < 0.5 ? 4 * progress ** 3 : 1 - (-2 * 
  */
 export async function createMap(container, mapsConfig, { onSelect, onCity, insetTop = () => 0 }) {
   await loadMapsApi(mapsConfig.apiKey);
-  const [{ Map, Polyline }, { AdvancedMarkerElement }] = await Promise.all([
-    google.maps.importLibrary("maps"),
-    google.maps.importLibrary("marker"),
-  ]);
+  const [{ Map }, { AdvancedMarkerElement }] = await Promise.all([google.maps.importLibrary("maps"), google.maps.importLibrary("marker")]);
 
   /** @type {(bounds: Bounds, options?: CameraOptions) => Camera} */
   const cameraFor = (bounds, options) => cameraForSize({ width: container.clientWidth, height: container.clientHeight }, bounds, options);
@@ -139,19 +135,8 @@ export async function createMap(container, mapsConfig, { onSelect, onCity, inset
     frame = requestAnimationFrame(step);
   };
 
-  /** @type {HTMLElement[]} */
-  const soonLabels = [];
-  const soonLabel = () => {
-    const label = document.createElement("span");
-    label.className = "map-pin__label";
-    label.textContent = text("travel.soon");
-    soonLabels.push(label);
-    return label;
-  };
-
   const countryMarkers = places.map((place) => {
     const content = pinElement(pinVariant(place));
-    if (place.id === SOON) content.append(soonLabel());
     const marker = new AdvancedMarkerElement({
       map,
       position: pinPosition(place),
@@ -221,48 +206,11 @@ export async function createMap(container, mapsConfig, { onSelect, onCity, inset
   };
 
   const clearCities = () => {
-    cityMarkers.forEach(({ marker, content }) => {
+    cityMarkers.forEach(({ marker }) => {
       marker.map = null;
-      /** @type {HTMLElement | null} */
-      const label = content.querySelector(".map-pin__label");
-      if (label) soonLabels.splice(soonLabels.indexOf(label), 1);
     });
     cityMarkers = [];
   };
-
-  const accent = getComputedStyle(document.documentElement).getPropertyValue("--color-accent").trim();
-  const route = new Polyline({
-    map,
-    path: [findPlace(HOME).cities[0].position, findPlace(SOON).cities[0].position],
-    geodesic: true,
-    clickable: false,
-    // Google kent geen stippellijn, dus de lijn is onzichtbaar en bestaat uit herhaalde streepjes.
-    strokeOpacity: 0,
-    icons: [{ icon: { path: "M 0,-1 0,1", strokeOpacity: 1, strokeColor: accent, scale: 2.5 }, offset: "0", repeat: "10px" }],
-  });
-
-  let routeFrame = 0;
-  let inView = false;
-  /**
-   * De stippellijn loopt alleen als hij in beeld is en bewegen mag. Dat spaart rekenkracht en batterij.
-   */
-  const animateRoute = () => {
-    cancelAnimationFrame(routeFrame);
-    if (!inView || reducedMotion.matches) return;
-    /** @type {(now: number) => void} */
-    const tick = (now) => {
-      const icons = route.get("icons");
-      icons[0].offset = `${(now * ROUTE_SPEED) % 10}px`;
-      route.set("icons", icons);
-      routeFrame = requestAnimationFrame(tick);
-    };
-    routeFrame = requestAnimationFrame(tick);
-  };
-  new IntersectionObserver(([entry]) => {
-    inView = entry.isIntersecting;
-    animateRoute();
-  }).observe(container);
-  reducedMotion.addEventListener("change", animateRoute);
 
   const showOverview = () => {
     clearCities();
@@ -276,8 +224,7 @@ export async function createMap(container, mapsConfig, { onSelect, onCity, inset
     showCountries(place);
     cityMarkers = place.cities.map((city) => {
       const content = pinElement(pinVariant(place));
-      if (place.id === SOON) content.append(soonLabel());
-      else content.classList.add("map-pin--city");
+      content.classList.add("map-pin--city");
       const marker = new AdvancedMarkerElement({
         map,
         position: city.position,
@@ -308,9 +255,6 @@ export async function createMap(container, mapsConfig, { onSelect, onCity, inset
   };
 
   const translate = () => {
-    soonLabels.forEach((label) => {
-      label.textContent = text("travel.soon");
-    });
     countryMarkers.forEach(({ place, marker }) => {
       marker.title = placeLabel(place);
     });

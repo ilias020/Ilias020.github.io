@@ -41,6 +41,8 @@ test.describe("toegankelijkheid (WCAG 2.2 A en AA)", () => {
     await expect(page.locator("[data-travel-map]")).toHaveClass(/is-fallback/);
     await page.locator(".travel__country").filter({ hasText: "Spanje" }).click();
     await expect(page.locator("[data-travel-name]")).toHaveText("Spanje");
+    // Na de klik kan een knop half onder de vaste header staan, en dan telt axe die als te klein.
+    await page.locator("[data-travel-list]").evaluate((list) => list.scrollIntoView({ block: "center" }));
     await expectAccessible(page);
   });
 

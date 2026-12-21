@@ -61,8 +61,15 @@ test.describe("reiskaart", () => {
   test('de knop "Alle landen" brengt je terug naar het overzicht', async ({ page }) => {
     const canvas = page.locator("[data-travel-canvas]");
     const back = page.locator("[data-travel-back]");
+    const croatia = canvas.locator('gmp-advanced-marker[title^="Kroatië,"]');
+    // Op desktop rekt de kaart mee met de tekst van het gekozen land, en de zoom van het overzicht dus ook.
+    // Daarom meten we het overzicht pas als Kroatië al gekozen is. Zonder animatie staat de kaart meteen stil.
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await croatia.click();
+    await back.click();
     const overview = await zoom(page);
-    await canvas.locator('gmp-advanced-marker[title^="Kroatië,"]').click();
+    await page.emulateMedia({ reducedMotion: "no-preference" });
+    await croatia.click();
     await expect(canvas.locator("gmp-advanced-marker:has(.map-pin--city)")).toHaveCount(5);
     await expect.poll(() => zoom(page)).toBeGreaterThan(overview);
 

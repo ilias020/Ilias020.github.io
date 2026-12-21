@@ -182,10 +182,9 @@
   },
   "travel": {
     "kicker": "Reizen",
-    "title": "Waar ik ben geweest,<br><span class=\"accent\">en waar ik heen ga</span>",
-    "intro": "Elke pin is een reis. Klik op een plek voor de foto's, en houd Londen in de gaten.",
+    "title": "Waar ik <span class=\"accent\">ben geweest</span>",
+    "intro": "Elke pin is een reis. Klik op een plek voor de foto's.",
     "home": "Thuis",
-    "soon": "Binnenkort",
     "back": "Alle landen",
     "map": "Kaart met mijn reizen",
     "loading": "Kaart laden…",
@@ -208,8 +207,14 @@
       },
       "london": {
         "name": "Londen",
-        "text": "De volgende bestemming. Na de reis verschijnen hier de foto's.",
-        "alts": []
+        "text": "Big Ben en het parlement, Tower Bridge over de Theems, Buckingham Palace, een rode dubbeldekker in Regent Street en Harrods bij avond.",
+        "alts": [
+          "De Big Ben en het parlementsgebouw onder een grijze lucht",
+          "Tower Bridge over de Theems, met de HMS Belfast aan de kade",
+          "Buckingham Palace met het rode plein ervoor",
+          "Rode dubbeldekker met het bord Regent Street",
+          "De gevel van Harrods vol lichtjes, met de naam in lichtletters"
+        ]
       },
       "marokko": {
         "name": "Marokko",
